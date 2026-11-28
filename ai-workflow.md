@@ -38,7 +38,7 @@ AI에게 "예쁘게 만들어줘"라고 하면 매번 다른 색·간격·컴포
 
 | 항목 | 역할 | 우리 상태 |
 |---|---|---|
-| **CLAUDE.md** | 이 repo에서 Claude가 항상 지킬 규칙(토큰만 사용, HEX 금지, 로드 순서, 수정 후 `a11y_check.py`·`build_yeobaek.py` 실행) | ⬜ — README "Claude에게 요청하는 법"에 흩어져 있음 |
+| **CLAUDE.md** | 이 repo에서 Claude가 항상 지킬 규칙(토큰만 사용, HEX 금지, 로드 순서, 수정 후 `a11y_check.py`·`build_yeobaek.py` 실행) | ✅ [`CLAUDE.md`](CLAUDE.md) (2026-11-28) — "자주 틀리는 것" 칸 포함 |
 | **DESIGN.md** | 다른 프로젝트에 복사해 두는 "이 프로젝트는 여백 DS를 쓴다" 요약(원칙 5개·토큰 이름·컴포넌트 목록·말투) | 🟡 [design-system.md](design-system.md)가 기준서 역할 |
 | **에이전트(Agents)** | 역할별 하위 작업자 — 예: 컴포넌트 구현, QA, 접근성 점검 | ⬜ |
 | **Figma MCP** | Claude가 피그마 파일을 읽고(디자인 → 코드) 쓰는(코드 → 디자인) 연결 | ⬜ (Claude 세션에서 연결 가능) |
@@ -106,7 +106,7 @@ AI에게 "예쁘게 만들어줘"라고 하면 매번 다른 색·간격·컴포
 
 ## 우선순위 (백로그 → [roadmap.md](roadmap.md) Phase 9)
 
-1. **CLAUDE.md** — 이 repo 작업 규칙 (가장 싸고 효과 큼)
+1. ~~**CLAUDE.md** — 이 repo 작업 규칙~~ ✅ 완료
 2. **DESIGN.md** — 다른 프로젝트에 복사하는 한 장 요약
 3. **피그마 베리어블** — `tokens.css` → 피그마 Variables(라이트/다크 모드) 동기화
 4. 쇼케이스 자동 생성 — CSS 스캔으로 showcase 갱신

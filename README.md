@@ -41,6 +41,7 @@
 
 | 파일 | 역할 |
 |---|---|
+| [`CLAUDE.md`](CLAUDE.md) | Claude 작업 규칙 — 이 repo에서 Claude가 자동으로 읽는 규칙서(토큰만 사용, 검토 뒤 본체 반영, 수정 후 점검 순서, 자주 틀리는 것) |
 | [`design-system.md`](design-system.md) | 원칙 + 토큰 + 컴포넌트 규칙 (기준서) |
 | [`tokens.css`](tokens.css) | 웹/HTML용 CSS 변수 |
 | [`tokens.py`](tokens.py) | Python(GUI·HTML 생성)용 상수 |

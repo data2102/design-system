@@ -109,7 +109,7 @@ UI 이름 사전을 영역별로 훑어 나온 빈칸. 실제 도구에서 필�
 - [ ] (선택) 여러 폴더를 한 번에 갱신하는 중앙 업데이터
 
 ### Phase 9 — AI 워크플로우 (Claude Code × Figma MCP) → [`ai-workflow.md`](ai-workflow.md)
-- [ ] `CLAUDE.md` — 이 repo 작업 규칙(토큰만, HEX 금지, 수정 후 a11y_check·build_yeobaek)
+- [x] `CLAUDE.md` — 이 repo 작업 규칙(토큰만, HEX 금지, 수정 후 a11y_check·build_yeobaek, 자주 틀리는 것)
 - [ ] `DESIGN.md` — 다른 프로젝트에 복사하는 한 장 요약
 - [ ] 피그마 Variables 동기화 (tokens.css → 라이트/다크 모드)
 - [ ] 쇼케이스 자동 생성 (CSS 스캔)
