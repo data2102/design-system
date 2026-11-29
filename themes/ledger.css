@@ -1,20 +1,20 @@
 /* ============================================================
-   여백 DS 테마 — ledger (가계부)  ※ 초안
+   여백 DS 테마 — ledger (가계부)
    tokens.css 다음에 불러온다. 뼈대는 그대로, 얼굴만 바꾼다.
-   바꾸는 것: 바탕을 따뜻한 크림으로, 누르는 것의 색을 진녹색으로, 회색을 따뜻한 쪽으로.
-   값의 출처: 지금 가계부 로그인 화면에서 잰 값(2026-11-29) — 바탕·글자·링크 색은 그대로 옮기고,
-   나머지(hover·틴트·경계)는 같은 결로 채웠다. 안쪽 화면을 본 뒤 조정한다.
-   라이트만 있다. 다크는 아직 없음(다크를 켜면 여백 기본 다크가 나온다).
+   값의 원본은 가계부 앱이다: data2102/idea 의 gagyebu/src/styles.css (2026-11-28 「먹색 + 딥그린」).
+   따뜻한 흰 바탕(60) · 먹색 글자와 버튼(30) · 딥그린 포인트(10). 그린은 고른 것·링크·그래프에만.
+   가계부는 자기 CSS 를 쓰므로 이 파일을 불러오지 않는다. 같은 결의 새 화면(소개 쪽 등)을 여백 부품으로 만들 때 쓴다.
+   라이트만 있다(가계부의 다크 값은 앱 쪽에 있다).
    ============================================================ */
 :root {
-  /* 행동 — 진녹색 하나 */
-  --accent:            #14805f;   /* 경계·아이콘·선택 표시 (글자 바탕으로는 쓰지 않는다) */
-  --accent-hover:      #0e6b4f;
-  --accent-pressed:    #094a37;
-  --accent-bg:         #e2f0ea;
-  --accent-strong:     #0a5a43;   /* 링크·채운 버튼 바탕 — 가계부에서 잰 값 */
+  /* 행동 — 채운 버튼은 먹색, 고른 것·링크는 딥그린 */
+  --accent:            #0b6b4f;   /* 고른 것, 그래프, 경계 */
+  --accent-hover:      #0a5a43;
+  --accent-pressed:    #084a37;
+  --accent-bg:         #e4f0ea;
+  --accent-strong:     #0a5a43;   /* 링크·글자 */
   --on-accent:         #ffffff;
-  --info:              #14805f;  --info-bg: #e2f0ea;
+  --info:              #0b6b4f;  --info-bg: #e4f0ea;
 
   /* 글자 — 살짝 따뜻한 먹색 */
   --text-primary:      #1c1e1b;
@@ -22,12 +22,15 @@
   --text-tertiary:     #666b63;
   --text-disabled:     #a9ada5;
 
-  /* 표면 — 크림 */
+  /* 표면 — 따뜻한 흰색 */
   --bg:                #f6f4ef;
   --surface:           #ffffff;
-  --surface-sunken:    #f1eee7;
-  --border:            #e9e5dc;
+  --surface-sunken:    #f2f0ea;
+  --border:            #e6e3da;
   --border-strong:     #cfcabf;
 
-  --shadow-focus:      0 0 0 3px rgba(20,128,95,0.35);
+  --shadow-focus:      0 0 0 3px rgba(11,107,79,0.35);
 }
+/* 가계부는 채운 버튼이 먹색이다. 「누르는 곳」과 「상태색(초록)」이 섞이지 않게. */
+.ds-btn-primary { background: var(--text-primary); color: var(--surface); }
+.ds-btn-primary:hover { background: #2c2f2b; }
