@@ -16,6 +16,7 @@
   - [`research/weekly/`](research/weekly/): 주간 AI 활용 리서치 요약 (매주 월요일 자동 추가)
   - [`research/audits/refloworks-2026-11-27.md`](research/audits/refloworks-2026-11-27.md): refloworks.com 구조·문구 점검
 ### Added
+- **리플로 전체 점검** [`research/audits/refloworks-2026-11-29-전체점검.md`](research/audits/refloworks-2026-11-29-전체점검.md) — 16쪽을 재서 후보별로 사이트 적용 여부 확인, 본체와 사이트 CSS 차이, 새로 보인 것 8가지. 후보 R-041 추가
 - [`references.md`](references.md)에 **완성된 작업물을 보는 곳**(Behance · Dribbble · 노트폴리오 · Squarespace) 추가 — 무엇을 볼 때 쓰는지와 주의점
 - **진행 중인 사이트 점검** [`research/audits/sites-2026-11-29.md`](research/audits/sites-2026-11-29.md) — 리플로·가계부를 열어 재고, DS에 주는 시사점 5가지. 검토 후보 R-035~R-040 추가(대기), 기존 후보 8개에 근거 덧붙임
 - **[`CLAUDE.md`](CLAUDE.md)** — Claude 작업 규칙서. 파일 지도(본체·생성물·조사), 꼭 지킬 것 9가지, 수정 후 점검 순서, 자주 틀리는 것
