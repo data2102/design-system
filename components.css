@@ -16,12 +16,13 @@
 
 /* ---- 텍스트 입력 / textarea ---------------------------- */
 .ds-input, .ds-textarea, .ds-select select {
+  box-sizing:border-box;   /* 페이지에 전역 reset 이 없어도 width:100% + padding 이 카드를 넘지 않게 */
   width:100%; font-family:var(--font-sans); font-size:var(--fs-body); color:var(--text-primary);
   background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius-md);
   transition:border-color .15s, box-shadow .15s, background .15s;
   -webkit-appearance:none; appearance:none;
 }
-.ds-input   { height:48px; padding:0 var(--sp-4); }
+.ds-input, .ds-select select { height:48px; padding:0 var(--sp-4); }
 .ds-textarea{ min-height:104px; padding:var(--sp-3) var(--sp-4); line-height:var(--lh-body); resize:vertical; }
 .ds-input::placeholder, .ds-textarea::placeholder { color:var(--text-tertiary); }
 

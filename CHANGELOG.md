@@ -3,6 +3,14 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Changed — 리플로 사이트와 맞춤 (2026-11-29, 채택 R-001 · 002 · 012 · 013 · 014 · 016 · 018 · 020 · 035)
+사이트에서 먼저 쓰고 16쪽에서 확인한 것을 본체가 받아들였다. 근거: [`research/audits/refloworks-2026-11-29-전체점검.md`](research/audits/refloworks-2026-11-29-전체점검.md)
+- `marketing.css`: 알약 버튼 색 그림자 제거(R-001), 히어로·CTA 밴드 그라디언트 → 단색(R-002), 제목 한 구절 색칠 없앰(R-012), eyebrow 알약 → 글씨만, 아이콘 둥근 상자 제거(R-013)
+- `marketing.css` 새 부품: 허브 `.ds-hub` · `.ds-hub-search` · `.ds-hub-chip` · `.ds-tile`(R-018), 사이트 공통 틀 `.ds-site-nav` · `.ds-site-foot`, 머리 옆 화면 `.ds-hub-split`, 진행 절차 `ol.ds-steps`(R-020). 사이트 이름(`.ds-search` · `.ds-chip` · `.site-nav` · `.site-foot`)은 `components.css` 와 겹치거나 접두사가 없어 본체에서 바꿈
+- `tokens.css`: 한글 줄바꿈 기본값(R-014), `::selection` · `overflow-wrap` · 새 창 글 링크 ↗(R-016, 빼려면 `class="no-ext"`)
+- **테마 구조**(R-035): [`themes/reflo.css`](themes/reflo.css)(Pretendard), [`themes/ledger.css`](themes/ledger.css)(크림·진녹색 초안). `tokens.css` 다음에 불러온다. 기본 화면은 그대로. `a11y_check.py` 가 테마도 검사
+- fix: `.ds-input` · `.ds-textarea` · `select` 에 `box-sizing:border-box`, `select` 높이 48px — 전역 reset 이 없는 쪽에서 입력칸이 카드를 넘고 셀렉트가 납작해지던 문제
+- [`handoff/`](handoff/) 추가 — 사이트 세션에 넘기는 안내서(리플로 · 가계부)
 ### Changed — 검토에서 채택 (2026-11-28, [`research/review.md`](research/review.md) R-009 · R-010 · R-011)
 - `--text-tertiary` #8b95a1 → **#5f6a78**. 안내 문장에 쓰면 흰 바탕 대비가 3.0 : 1 이었다 → 5.5 : 1 (R-009)
 - `--warm` #c96f4c → **#a8522f**. 글자·흰 글자 바탕 모두 3.1~3.6 : 1 → 5.4 : 1 (R-010). `--viz-4` 는 그대로

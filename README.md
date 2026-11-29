@@ -45,6 +45,8 @@
 | [`design-system.md`](design-system.md) | 원칙 + 토큰 + 컴포넌트 규칙 (기준서) |
 | [`tokens.css`](tokens.css) | 웹/HTML용 CSS 변수 |
 | [`tokens.py`](tokens.py) | Python(GUI·HTML 생성)용 상수 |
+| [`themes/`](themes/) | 제품별 테마 — 뼈대는 그대로, 얼굴(강조색·바탕·글꼴)만 바꿈. `reflo.css`(Pretendard), `ledger.css`(크림·진녹색 초안). tokens.css 다음에 로드 |
+| [`handoff/`](handoff/) | 사이트 세션에 넘기는 안내서 — 리플로·가계부에 DS를 적용하는 순서와 남은 문제 |
 | [`components.css`](components.css) | 컴포넌트 (폼·피드백·오버레이). tokens.css 다음에 로드 |
 | [`components.md`](components.md) | 컴포넌트 사용법 문서 |
 | [`foundations.md`](foundations.md) | 토대 규칙 (상호작용 상태·모션·아이콘·접근성·데이터viz) |

@@ -12,6 +12,8 @@
 | **본체(문서)** | `design-system.md` `foundations.md` `components.md` | 위와 같음 |
 | **생성물** | `yeobaek.py` `scaffold/yeobaek.py` | **직접 편집 금지** — `build_yeobaek.py`가 만든다 |
 | **손으로 맞추는 사본** | `tokens.py` | `tokens.css` 값을 바꾸면 같이 바꾼다 |
+| **테마** | `themes/*.css` | 뼈대(간격·모서리·글자 단계)는 건드리지 않고 색·글꼴 변수만. 고친 뒤 `a11y_check.py` 통과 |
+| **넘기는 안내서** | `handoff/` | 본체가 바뀌면 같이 고친다. 사이트 적용은 각 사이트 세션에서 |
 | **가이드** | `ui-dictionary.md` `effects.md` `ai-workflow.md` `references.md` `roadmap.md` | 자유롭게 보강 |
 | **조사(검토 전)** | `research/` | 자유롭게 추가. DS 규칙이 아님 |
 | **예시·소개 화면** | `index.html` `examples.html` `showcase.html` `marketing-example.html` `여백-디자인시스템-*.html` | 날짜 붙은 파일은 보관본이라 건드리지 않는다 |
@@ -40,6 +42,8 @@
 
 - **`<span>`에 width/height가 안 먹는다.** 막대·트랙처럼 크기가 필요한 인라인 요소는 CSS에서 `display:block`을 준다(가로 막대 차트가 안 보였던 원인).
 - **`.ds-hero`가 두 군데 있다.** `tokens.css`(카드의 큰 숫자)와 `marketing.css`(랜딩 히어로)가 같은 이름을 쓴다. 두 파일을 한 페이지에 같이 불러오면 큰 숫자가 가운데 정렬된다. 새 클래스 이름을 지을 때 `grep`으로 중복부터 확인한다.
+- **사이트에서 온 이름이 본체와 겹친다.** 리플로의 `.ds-search` · `.ds-chip`은 `components.css`에 이미 다른 모양으로 있었다. 사이트에서 부품을 들여올 때 이름 중복을 먼저 `grep`하고, `ds-` 접두사를 붙인다.
+- **부품이 전역 reset에 기댄다.** `width:100%` + padding인 부품은 `box-sizing:border-box`를 스스로 가져야 한다(입력칸이 카드를 넘쳤던 원인).
 - **`scaffold/yeobaek.py`를 빼먹는다.** `build_yeobaek.py`는 루트 파일만 만든다. 사본 복사까지가 한 세트다.
 - **연한 원색 위에 흰 글자.** `--accent`·`--warm` 같은 밝은 원색은 글자 바탕으로 쓰면 대비가 부족하다. 글자를 얹는 채운 버튼은 `--accent-strong` 등 `-strong` 토큰을 쓴다.
 - **예시 HTML 속 옛 색.** `index.html`·`examples.html`에는 스타일이 직접 들어 있어 토큰을 바꿔도 자동으로 안 따라온다. 토큰 값을 바꿨으면 예시 화면에 옛 값이 남았는지 `grep`한다.
@@ -50,6 +54,10 @@
 - 테마를 먼저 정한다: 업무 도구·보고서·랜딩은 라이트, 모니터링·자동화 콘솔은 다크(`.theme-dark`).
 - 있는 컴포넌트로 조립한다. 없으면 "DS에 먼저 추가할까요?"를 묻고, 임시로 만들 땐 토큰만 써서 만든다.
 - 다 만든 뒤 스스로 점검: HEX 하드코딩 없음 · primary 버튼 하나 · 포커스 링 살아 있음 · 말투 규칙 · AI 티 체크리스트(`research/ai-tells.md`).
+
+## 사이트에 적용할 때
+
+이 저장소에서는 DS만 올린다. 리플로·가계부 같은 실제 사이트 적용은 그 사이트의 세션에서 [`handoff/`](handoff/) 안내서를 읽고 한다. 사이트에서 먼저 고쳐 본 것은 `research/review.md`에 후보로 돌아온다.
 
 ## Git
 

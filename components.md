@@ -325,3 +325,57 @@
 ```
 - 격자 `--border`(옅게), 선 `--accent`, 영역 `--accent-bg`, 끝점 `--accent` 강조. 축 라벨은 `--text-tertiary` 12px.
 - 여러 계열이면 선마다 `--viz-N` + 범례. **색만으로 구분 금지** — 필요 시 점선/마커 병행.
+
+---
+
+## 마케팅 · 사이트 틀 (`marketing.css`)
+
+랜딩·사업자 사이트용. `tokens.css` 다음에 불러온다. refloworks.com에서 먼저 써 본 것이다.
+
+### 허브 — 찾기 + 갈래 칩 + 타일
+
+```html
+<div class="ds-hub">
+  <div class="ds-hub-head"><h1>이런 순간, 있으셨죠</h1><p>누르면 바로 쓸 수 있는 것으로 가요.</p></div>
+  <label class="ds-hub-search"><i class="ti ti-search"></i><input type="search" placeholder="찾기 (예: 인수인계)"></label>
+  <div class="ds-hub-chips">
+    <button class="ds-hub-chip" aria-pressed="true">전체</button>
+    <button class="ds-hub-chip" aria-pressed="false">양식</button>
+    <span class="count">9개</span>
+  </div>
+  <div class="ds-tiles">
+    <a class="ds-tile" href="#"><div class="pic"><img src="…" alt=""></div>
+      <div class="txt"><b>직원이 갑자기 그만뒀는데 관리자 계정을 아무도 몰라요</b><span>업무 인수인계서 · 엑셀</span></div></a>
+  </div>
+</div>
+```
+- 큰 히어로 대신 「바로 찾게」 하는 첫 화면. 칩의 선택 상태는 `aria-pressed`.
+- 폼의 `.ds-search` · 필터 `.ds-chip`(components.css)과는 다른 부품이다 — 이름을 섞지 않는다.
+- 타일 그림은 **실제 화면**을 넣는다. 없을 때의 모양은 아직 정하지 않았다(R-036).
+
+### 사이트 공통 틀
+
+```html
+<header class="ds-site-nav">
+  <a class="brand" href="/"><span class="mark">R</span> 리플로</a>
+  <nav><a href="/tools/" aria-current="page">무료 도구</a><a href="/works/">만든 것</a></nav>
+  <a class="ds-site-nav-cta" href="/#contact">맡기기 문의</a>
+</header>
+<footer class="ds-site-foot"><div class="ds-site-foot-in">…</div></footer>
+```
+- 모든 쪽에 같은 메뉴·같은 맨 아래. 지금 있는 쪽은 `aria-current="page"`.
+
+### 머리 옆 화면 · 진행 절차
+
+```html
+<div class="ds-hub-split"><div>…제목·버튼…</div>
+  <a class="ds-hub-shot" href="#"><img src="…" alt="팀 업무 화면"><span>예시 데이터 · 눌러서 써 보기</span></a></div>
+
+<ol class="ds-steps"><li><b>하는 일을 한두 줄 적어 보내요</b>파일은 없어도 돼요.</li><li>…</li></ol>
+```
+- `ol.ds-steps`는 **실제로 차례가 있는 것**에만. 진행 상태를 보여 주는 `.ds-stepper`와는 다르다.
+
+### 바뀐 규칙
+
+- 히어로·CTA 밴드는 단색. 알약 버튼에 색 그림자 없음. 제목 한 구절만 색칠하지 않는다(`.accent`는 색이 없다).
+

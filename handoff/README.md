@@ -1,0 +1,34 @@
+# handoff — 사이트 세션에 넘기는 안내서
+
+여백 DS는 **이 저장소에서 올리고**, 실제 화면 적용은 **각 사이트의 작업 세션**에서 한다.
+이 폴더는 그 세션이 읽고 그대로 따라 할 수 있게 정리한 것이다. DS가 바뀌면 여기도 같이 고친다.
+
+| 파일 | 대상 | 상태 |
+|---|---|---|
+| [`reflo.md`](reflo.md) | refloworks.com (리플로 사업자 사이트) | 본체 ↔ 사이트 맞추기 + 남은 문제 |
+| [`ledger.md`](ledger.md) | 가계부 (idea-ecru-seven.vercel.app) | 여백 DS 처음 들이기 (테마 초안) |
+
+## 사이트 세션에서 시작하는 말 (복붙)
+
+```
+여백 디자인 시스템(github.com/data2102/design-system)의 handoff/○○.md 를 읽고,
+거기 적힌 순서대로 이 사이트에 적용해 줘.
+- 먼저 저장소의 CLAUDE.md 와 handoff/○○.md 를 읽기
+- 한 번에 한 단계씩 하고, 단계마다 바뀐 화면을 PC·휴대폰으로 확인
+- DS에 없는 것이 필요하면 임시로 만들지 말고 "DS에 올릴 후보"로 적어 두기
+```
+
+## 공통 규칙
+
+1. **DS 파일은 받아서 쓰고, 사이트에서 고치지 않는다.** `tokens.css` · `components.css` · `marketing.css` · `themes/*.css`는 본체에서 받은 그대로 둔다. 사이트만의 모양은 사이트 전용 CSS 파일에 쓴다.
+2. **불러오는 순서:** `tokens.css` → `themes/○○.css` → `components.css`(쓰면) → `marketing.css`(쓰면) → 사이트 전용 CSS.
+3. **사이트에서 먼저 고쳐 본 것은 기록한다.** 본체와 달라진 점을 적어 이 저장소의 `research/review.md`에 후보로 올린다. 그래야 다음에 본체가 따라온다.
+4. **값은 토큰으로.** 스케일 밖 글자 크기(12.5 · 13.5 · 16.5px 같은)와 모서리(3 · 7 · 9 · 10px)는 쓰지 않는다.
+5. **받아 오는 주소**
+   ```
+   https://raw.githubusercontent.com/data2102/design-system/main/tokens.css
+   https://raw.githubusercontent.com/data2102/design-system/main/components.css
+   https://raw.githubusercontent.com/data2102/design-system/main/marketing.css
+   https://raw.githubusercontent.com/data2102/design-system/main/themes/reflo.css
+   https://raw.githubusercontent.com/data2102/design-system/main/themes/ledger.css
+   ```

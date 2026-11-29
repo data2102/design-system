@@ -39,6 +39,13 @@
 - **오버레이**: 모달은 `role="dialog" aria-modal="true"`, ESC 닫기, 포커스 트랩, 열기 전 요소로 포커스 복귀.
 - **색만으로 정보 전달 금지**: 상태는 색 + 아이콘/텍스트 함께.
 
+## 줄바꿈 · 링크 (tokens.css 기본값)
+
+- 제목(`h1`~`h3`)은 `text-wrap: balance`, 본문(`p` · `li`)은 `text-wrap: pretty`. 둘 다 `word-break: keep-all` — 한글은 낱말 중간에서 끊지 않는다.
+- `body`는 `overflow-wrap: break-word` — 긴 주소가 화면 밖으로 넘치지 않게.
+- 새 창으로 열리는 글 링크(`target="_blank"`)에는 ↗가 저절로 붙는다. 버튼·타일은 빠지고, 따로 빼려면 `class="no-ext"`.
+- 버튼·링크 글 끝에 「→」를 붙이지 않는다(메뉴 경로 안내 「설정 → 기능」은 괜찮다).
+
 ## z-index 스케일
 
 `--z-dropdown:1000` · `--z-sticky:1100` · `--z-overlay:1200` · `--z-modal:1300` · `--z-toast:1400` · `--z-tooltip:1500`.

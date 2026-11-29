@@ -183,6 +183,17 @@ TOKENS = r"""
 .ds-badge-danger  { background: var(--danger-bg);  color: var(--danger-strong); }
 
 :focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+/* ---- 한글 줄바꿈 기본값 (R-014) ----
+   제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 낱말만 남지 않게. 낱말 중간에서는 끊지 않는다. */
+h1, h2, h3 { text-wrap: balance; word-break: keep-all; }
+p, li { text-wrap: pretty; word-break: keep-all; }
+body { overflow-wrap: break-word; }   /* 긴 영어 낱말·주소가 화면 밖으로 넘치지 않게 */
+
+/* ---- 작은 마무리 (R-016) ---- */
+::selection { background: var(--accent-strong); color: var(--on-accent); }
+/* 새 창으로 열리는 글 링크에만 ↗. 버튼·타일·카드처럼 덩어리로 누르는 것은 뺀다. 빼고 싶은 링크엔 class="no-ext". */
+a[target="_blank"]:not(.no-ext):not(.ds-btn):not(.ds-btn-pill):not(.ds-tile):not(.ds-nav-item):not(.ds-hub-shot)::after { content: "\00a0↗"; font-size: .9em; }
 """
 
 COMPONENTS = r"""
@@ -204,12 +215,13 @@ COMPONENTS = r"""
 
 /* ---- 텍스트 입력 / textarea ---------------------------- */
 .ds-input, .ds-textarea, .ds-select select {
+  box-sizing:border-box;   /* 페이지에 전역 reset 이 없어도 width:100% + padding 이 카드를 넘지 않게 */
   width:100%; font-family:var(--font-sans); font-size:var(--fs-body); color:var(--text-primary);
   background:var(--surface); border:1px solid var(--border-strong); border-radius:var(--radius-md);
   transition:border-color .15s, box-shadow .15s, background .15s;
   -webkit-appearance:none; appearance:none;
 }
-.ds-input   { height:48px; padding:0 var(--sp-4); }
+.ds-input, .ds-select select { height:48px; padding:0 var(--sp-4); }
 .ds-textarea{ min-height:104px; padding:var(--sp-3) var(--sp-4); line-height:var(--lh-body); resize:vertical; }
 .ds-input::placeholder, .ds-textarea::placeholder { color:var(--text-tertiary); }
 

@@ -4,8 +4,11 @@ a11y_check.py — 여백 DS 색 대비(WCAG) 자동 점검.
 tokens.css 의 라이트/다크 값을 읽어, 주요 텍스트·배경 쌍의 명도 대비를 계산하고
 WCAG AA 기준(본문 4.5:1, 큰 글자/UI 3:1) 통과 여부를 표로 출력한다.
 
+themes/*.css 가 있으면 테마마다(기본 라이트 값 위에 덮어써서) 같은 쌍을 다시 본다.
+
 실행:  python a11y_check.py
 """
+import glob
 import os
 import re
 
@@ -61,8 +64,15 @@ def run():
     light = parse_vars(css, r":root")
     dark = parse_vars(css, r"\.theme-dark[^{]*")
 
+    modes = [("라이트", light), ("다크", dark)]
+    for path in sorted(glob.glob(os.path.join(BASE, "themes", "*.css"))):
+        over = parse_vars(open(path, encoding="utf-8").read(), r":root")
+        if over:  # 색을 바꾸는 테마만 (글꼴만 바꾸는 테마는 건너뜀)
+            name = os.path.splitext(os.path.basename(path))[0]
+            modes.append((f"테마 {name} (라이트)", {**light, **over}))
+
     fails = 0
-    for mode, vals in (("라이트", light), ("다크", dark)):
+    for mode, vals in modes:
         print(f"\n=== {mode} ===")
         print(f"{'쌍':<26}{'대비':>7}  기준  판정  설명")
         for fg, bg, thr, desc in PAIRS:
