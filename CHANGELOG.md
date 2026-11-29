@@ -10,7 +10,7 @@
 - `tokens.css`: 한글 줄바꿈 기본값(R-014), `::selection` · `overflow-wrap` · 새 창 글 링크 ↗(R-016, 빼려면 `class="no-ext"`)
 - **테마 구조**(R-035): [`themes/reflo.css`](themes/reflo.css)(Pretendard), [`themes/ledger.css`](themes/ledger.css)(크림·진녹색 초안). `tokens.css` 다음에 불러온다. 기본 화면은 그대로. `a11y_check.py` 가 테마도 검사
 - fix: `.ds-input` · `.ds-textarea` · `select` 에 `box-sizing:border-box`, `select` 높이 48px — 전역 reset 이 없는 쪽에서 입력칸이 카드를 넘고 셀렉트가 납작해지던 문제
-- [`handoff/`](handoff/) 추가 — 사이트 세션에 넘기는 안내서(리플로 · 가계부)
+- [`handoff/`](handoff/) 추가 — 사이트별 적용 순서(리플로 · 가계부). 디자인 작업과 그 배포는 이 세션에서 한다(`CLAUDE.md` 「사이트에 적용할 때」)
 ### Changed — 검토에서 채택 (2026-11-28, [`research/review.md`](research/review.md) R-009 · R-010 · R-011)
 - `--text-tertiary` #8b95a1 → **#5f6a78**. 안내 문장에 쓰면 흰 바탕 대비가 3.0 : 1 이었다 → 5.5 : 1 (R-009)
 - `--warm` #c96f4c → **#a8522f**. 글자·흰 글자 바탕 모두 3.1~3.6 : 1 → 5.4 : 1 (R-010). `--viz-4` 는 그대로

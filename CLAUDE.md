@@ -57,7 +57,19 @@
 
 ## 사이트에 적용할 때
 
-이 저장소에서는 DS만 올린다. 리플로·가계부 같은 실제 사이트 적용은 그 사이트의 세션에서 [`handoff/`](handoff/) 안내서를 읽고 한다. 사이트에서 먼저 고쳐 본 것은 `research/review.md`에 후보로 돌아온다.
+디자인 작업은 **이 세션에서** 한다(2026-11-29 사용자 결정). DS 본체를 올리는 것과 사이트에 입히는 것을 한곳에서 해서, 두 세션이 같은 파일을 따로 고치다 엇갈리는 일을 막는다. 순서는 [`handoff/`](handoff/) 안내서.
+
+**리플로 (refloworks.com)**
+- 원본은 `data2102/claudesetting`의 `docs/사이트/`, 배포 저장소는 `data2102/reflo_site`. **원본을 고친다** — 배포 저장소를 직접 고치면 다음 배포 때 덮어써진다.
+- 이 세션이 맡는 것: `tokens.css` · `marketing.css` · `tools/tools.css`와 쪽의 모양(배치·색·글꼴·여백). 글·양식·콘텐츠·방향은 리플로 세션의 일이다 — 고칠 것이 보이면 고치지 않고 사용자에게 말한다.
+- 일하기 전에 `claudesetting`의 `CLAUDE.md` · `PROGRESS.md` · `docs/함께-지키는-규칙.md` · `docs/디자인-시스템.md`를 읽고 그 규칙을 따른다(위 메뉴·맨 아래는 `apply_frame.py`로만, 첫 화면 머리의 검색 확인 태그 두 줄은 지우지 않기 등).
+- 고치기 전에 두 저장소의 **최신을 먼저 받아 온다.** 리플로 세션도 글·양식을 고칠 때 같은 파일을 만진다.
+- 배포: 무엇이 바뀌는지 먼저 보여 주고(`python3 tools/site-build/deploy_site.py`), 사용자가 「배포하자」고 한 뒤에 `--push`. 배포 저장소는 공개라 커밋 메시지에 회사·개인 이야기를 쓰지 않는다. 배포 전 `ux_check.js` · `link_check.py`.
+- 디자인을 고쳤으면 `claudesetting`의 `docs/디자인-시스템.md`와 `PROGRESS.md`에도 남긴다.
+
+**가계부** — `data2102/idea`의 `gagyebu/` (React + Vite, Vercel). 스타일은 `src/styles.css`.
+
+사이트에서 먼저 고쳐 본 것은 `research/review.md`에 후보로 돌아온다.
 
 ## Git
 
