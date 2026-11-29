@@ -20,7 +20,7 @@ DS 본체 = `tokens.css` `components.css` `dashboard.css` `marketing.css` `chart
 | R-001 | 알약 버튼 `.ds-btn-pill.primary` 의 파란 색 그림자 제거 | [ai-tells](ai-tells.md) V11 · refloworks 사본에 먼저 적용(11/26) · [전체점검 11/29](audits/refloworks-2026-11-29-전체점검.md) 사이트 16쪽 적용 확인 | marketing.css | 채택 | 2026-11-29 | 사이트 16쪽에서 이미 쓰고 있어 본체를 맞춤(동기화) |
 | R-002 | 히어로 `.ds-hero-wrap` 틴트 그라디언트를 선택 옵션으로 (기본은 단색) | V1 · refloworks 사본은 단색으로 바꿈(11/27, `.ds-cta-band` 도) · [전체점검 11/29](audits/refloworks-2026-11-29-전체점검.md) 사이트 16쪽 적용 확인 | marketing.css | 채택 | 2026-11-29 | 사이트 16쪽에서 이미 쓰고 있어 본체를 맞춤(동기화). 옵션으로 남기지 않고 단색만 |
 | R-003 | `.ds-feature-card` 기본 그림자 제거, 테두리만. 주인공 카드 변형(`--lead`) 추가 | V4, V7 · [sites 11/29](audits/sites-2026-11-29.md) #2 — 카드 9장 격자 그대로 · [전체점검 11/29](audits/refloworks-2026-11-29-전체점검.md) 사이트에서도 아직 안 함 | marketing.css | 대기 | | |
-| R-004 | 마케팅 섹션 제목 정렬 기본을 왼쪽으로 (가운데는 옵션) | V6 · [sites 11/29](audits/sites-2026-11-29.md) #3 — 한 페이지 안에서 왼쪽·가운데 섞임 · [전체점검 11/29](audits/refloworks-2026-11-29-전체점검.md) 사이트에서도 아직 안 함 — 12쪽에서 가운데·왼쪽 섞임 | marketing.css | 대기 | | |
+| R-004 | 마케팅 섹션 제목 정렬 기본을 왼쪽으로 (가운데는 옵션) | V6 · [sites 11/29](audits/sites-2026-11-29.md) #3 — 한 페이지 안에서 왼쪽·가운데 섞임 · [전체점검 11/29](audits/refloworks-2026-11-29-전체점검.md) 사이트에서도 아직 안 함 — 12쪽에서 가운데·왼쪽 섞임 · **리플로에서 정함(11/29 배포)**: 「기본을 왼쪽으로」가 아니라 **「제목은 아래 본문을 따른다」** — 머리·마무리 띠는 가운데, 본문이 왼쪽에서 시작하는 섹션은 제목도 왼쪽(`.ds-mkt-section.is-left`). 실제로 어긋난 곳은 12쪽이 아니라 4쪽이었다 | marketing.css | 대기 | | |
 | R-005 | 제목 전용 굵기·자간 토큰(또는 제목 서체) 분리 | V2 | tokens.css | 대기 | | |
 | R-006 | "갱신 날짜" 표기 패턴 (카드·표 위 기준일 한 줄) 컴포넌트화 | T3, T4 · [ASAP 리더보드](https://asapai.co.kr/leaderboard/) | components.css, components.md | 대기 | | |
 | R-007 | 화면 완성 전 점검 단계로 AI 티 체크리스트를 foundations 에 연결 | ai-tells 전체 | foundations.md | 대기 | | |
