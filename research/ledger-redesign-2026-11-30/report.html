@@ -1,0 +1,106 @@
+<!doctype html><meta charset="utf-8"><style>:root {
+  --s4: #eda100; --s5: #8a63d2; --s6: #d6539b; --s7: #6b7a8f; --s8: #9a7b4f;
+  /* 먹색 + 딥그린: 따뜻한 흰 바탕(60) · 먹색 글자와 버튼(30) · 딥그린 포인트(10). 그린은 고른 것·링크·그래프에만 */
+  --bg: #f6f4ef; --surface: #ffffff; --surface-2: #f2f0ea; --hover: rgba(0,0,0,.035); --line: #e6e3da;
+  --text: #1c1e1b; --text-2: #4d524b; --muted: #666b63;
+  --accent: #0b6b4f; --accent-ink: #0a5a43; --accent-soft: #e4f0ea; --on-accent: #fff;
+  --btn: #1c1e1b; --on-btn: #fff;
+  --s1: #0f7a5a; --s2: #eb6834; --s3: #2a78d6;
+  --good: #0ca30c; --critical: #c53030; --over: #e2664a; --caution: #d98a00; --warn-bg: #fff4d6; --warn-ink: #6b4b00;
+  --radius: 16px; --shadow: 0 1px 3px rgba(0,0,0,.04);
+  /* 글자 크기 9단계 (2026-11-29). 0.5px 단계와 12px 아래를 없앴다. 새 크기를 만들지 말고 이 가운데서 고른다.
+     12 뱃지·축·달력 / 13 보조 설명·라벨 / 14 표·칩·버튼 / 15 본문 / 16 입력칸(아이폰 확대 방지) / 18 소제목 / 22 쪽 제목 / 26 큰 금액 / 34 숫자판
+     칸 폭에 맞춰 줄어드는 큰 숫자(.heronum .tri b .tri3 b)는 clamp 를 그대로 쓴다. */
+  /* 모서리 (2026-11-29). 새 값을 만들지 말고 이 가운데서 고른다.
+     6 태그·코드 / 8 칸 고르기·안내 상자·작은 버튼 / 12 버튼·입력 / 16(--radius) 카드·시트 / pill 알약·칩
+     그래프 표시는 따로: --r-mark 범례·색 점 / --r-bar 막대 끝 */
+  --r-6: 6px; --r-8: 8px; --r-12: 12px; --r-pill: 999px; --r-mark: 3px; --r-bar: 4px;
+  --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-15: 15px; --fs-16: 16px; --fs-18: 18px; --fs-22: 22px; --fs-26: 26px; --fs-34: 34px;
+  --t1-bg: #e4f0ea; --t1-ink: #0a5a43; --t2-bg: #e1edfb; --t2-ink: #184f95; --t3-bg: #dcf3ec; --t3-ink: #0b6b4a;
+  --t4-bg: #fbefd2; --t4-ink: #7a5200; --t5-bg: #fde6dc; --t5-ink: #9c3d14; --t6-bg: #fbe3ee; --t6-ink: #9a2755;
+  --t7-bg: #e3f1dc; --t7-ink: #2f6b1f; --t8-bg: #e8e9ef; --t8-ink: #3d4256; --t9-bg: #fde3e3; --t9-ink: #a32626;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:var(--fs-15)/1.5 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;width:390px;padding:16px 16px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.top h1{font-size:var(--fs-22);font-weight:700}
+.month{display:flex;align-items:center;gap:6px;font-size:var(--fs-15);font-weight:500;color:var(--text-2)}
+.month b{font-weight:500;color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:12px}
+.lab{font-size:var(--fs-13);color:var(--muted)}
+.hero{font-size:var(--fs-34);font-weight:700;letter-spacing:-.6px;line-height:1.2;margin:4px 0 10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-14);color:var(--text-2)}
+.facts span b{color:var(--text);font-weight:500}
+.delta{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:4px 10px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-14);font-weight:500}
+.delta.up{background:var(--t5-bg);color:var(--t5-ink)}
+.chart{width:100%;height:auto;margin-top:14px;font-size:9px;fill:var(--muted)}
+.legend{display:flex;gap:14px;font-size:var(--fs-12);color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--s1);vertical-align:middle;margin-right:5px}
+.legend i.d{border-top:2px dashed var(--text-2)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sec h2{font-size:var(--fs-18);font-weight:700}
+.sec a{font-size:var(--fs-14);color:var(--accent-ink);text-decoration:none}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:0}
+.row .n{font-size:var(--fs-15)}
+.row .s{font-size:var(--fs-13);color:var(--muted);margin-top:2px}
+.row .v{font-size:var(--fs-16);font-weight:600;text-align:right;white-space:nowrap}
+.row .v small{display:block;font-size:var(--fs-12);font-weight:400;color:var(--muted)}
+.bud{padding:12px 0;border-top:1px solid var(--line)}
+.bud:first-of-type{border-top:0;padding-top:0}
+.bud .h{display:flex;justify-content:space-between;align-items:baseline}
+.bud .h .v{font-size:var(--fs-16);font-weight:600}
+.bud .meter{height:8px;margin:8px 0 6px}
+.bud .s{font-size:var(--fs-13);color:var(--muted)}
+.ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-13);font-weight:600;flex:none;margin-right:12px}
+.l{display:flex;align-items:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three div{background:var(--surface-2);border-radius:var(--r-12);padding:12px}
+.three b{display:block;font-size:var(--fs-16);margin-top:2px}
+.seg{display:flex;background:var(--surface-2);border-radius:var(--r-12);padding:4px;margin-bottom:14px}
+.seg span{flex:1;text-align:center;padding:8px 0;font-size:var(--fs-14);color:var(--text-2);border-radius:var(--r-8)}
+.seg span.on{background:var(--surface);color:var(--text);font-weight:600;box-shadow:var(--shadow)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:140px;margin:20px 0 6px;position:relative}
+.bars div{flex:1;text-align:center;font-size:var(--fs-12);color:var(--muted)}
+.bars i{display:block;background:var(--line);border-radius:var(--r-bar) var(--r-bar) 0 0;margin-bottom:6px}
+.bars div.on i{background:var(--s1)}
+.bars div.on{color:var(--text);font-weight:600}
+.avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--text-2)}
+.cat .meter{height:6px;margin:6px 0 0}
+.link{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:var(--fs-15)}
+.link:first-of-type{border-top:0;padding-top:0}
+.link span{color:var(--muted);font-size:var(--fs-14)}
+.tabs{position:fixed;left:0;bottom:0;width:390px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:8px 0 14px}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--fs-12);color:var(--muted)}
+.tabs div.on{color:var(--accent-ink);font-weight:500}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs .plus span{width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--on-btn);display:grid;place-items:center;margin-top:-18px;font-size:24px}
+.meter{height:8px;background:var(--surface-2);border-radius:var(--r-pill);overflow:hidden}.meter i{display:block;height:100%;background:var(--s1);border-radius:var(--r-pill)}
+.note{font-size:var(--fs-13);color:var(--muted);margin-top:10px}
+</style>
+<div class="top"><h1>리포트</h1></div>
+<div class="seg"><span>3개월</span><span class="on">6개월</span><span>1년</span><span>올해</span></div>
+<div class="card">
+ <div class="lab">11월 지출</div>
+ <div class="hero">284.8만 원</div>
+ <div class="facts"><span>6개월 평균 <b>295.6만 원</b></span><span>최고 <b>7월 309.6만 원</b></span></div>
+ <div class="delta">▼ 평균 대비 4% 감소</div>
+ <div class="bars"><div class="avg" style="bottom:128px"></div><div class=""><i style="height:90px"></i>289만<br>6월</div><div class=""><i style="height:97px"></i>310만<br>7월</div><div class=""><i style="height:93px"></i>298만<br>8월</div><div class=""><i style="height:91px"></i>291만<br>9월</div><div class=""><i style="height:94px"></i>301만<br>10월</div><div class="on"><i style="height:89px"></i>285만<br>11월</div></div>
+ <div class="legend"><span><i class="d"></i>6개월 평균</span></div>
+</div>
+<div class="card">
+ <div class="sec"><h2>11월 수입·지출</h2></div>
+ <div class="three"><div><span class="lab">수입</span><b>700만</b></div><div><span class="lab">지출</span><b>284.8만</b></div><div><span class="lab">남은 돈</span><b>415.2만</b></div></div>
+ <div class="note">단위 원 · 지출은 고정지출·생활비·변동지출 합계</div>
+</div>
+<div class="card">
+ <div class="sec"><h2>분류별 지출</h2><a>전체 7개 ›</a></div>
+ <div class="row cat"><div class="l" style="flex:1"><span class="ic" style="background:var(--t7-bg);color:var(--t7-ink)">식</span><div style="flex:1;margin-right:14px"><div class="n">식재료</div><div class="meter"><i style="width:100.0%"></i></div></div></div><div class="v">204.4만 원</div></div><div class="row cat"><div class="l" style="flex:1"><span class="ic" style="background:var(--t8-bg);color:var(--t8-ink)">생</span><div style="flex:1;margin-right:14px"><div class="n">생필품</div><div class="meter"><i style="width:40.60665362035225%"></i></div></div></div><div class="v">83.0만 원</div></div><div class="row cat"><div class="l" style="flex:1"><span class="ic" style="background:var(--t5-bg);color:var(--t5-ink)">외</span><div style="flex:1;margin-right:14px"><div class="n">외식</div><div class="meter"><i style="width:34.19765166340509%"></i></div></div></div><div class="v">69.9만 원</div></div><div class="row cat"><div class="l" style="flex:1"><span class="ic" style="background:var(--t2-bg);color:var(--t2-ink)">교</span><div style="flex:1;margin-right:14px"><div class="n">교통/차량</div><div class="meter"><i style="width:33.268101761252446%"></i></div></div></div><div class="v">68.0만 원</div></div><div class="row cat"><div class="l" style="flex:1"><span class="ic" style="background:var(--t6-bg);color:var(--t6-ink)">배</span><div style="flex:1;margin-right:14px"><div class="n">배달</div><div class="meter"><i style="width:32.240704500978474%"></i></div></div></div><div class="v">65.9만 원</div></div>
+</div>
+<div class="card">
+ <div class="link">많이 쓴 가게 TOP 10<span>이마트 101.3만 원 ›</span></div>
+ <div class="link">월별 상세 표<span>6개월 ›</span></div>
+ <div class="link">변동지출·목적저축 사용<span>193.7만 원 ›</span></div>
+</div>
+<nav class="tabs"><div class=""><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>홈</div><div class=""><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>내역</div><div class="plus"><span>+</span>입력</div><div class="on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>리포트</div><div class=""><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>계획</div></nav>

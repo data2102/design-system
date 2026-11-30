@@ -1,0 +1,107 @@
+<!doctype html><meta charset="utf-8"><style>:root {
+  --s4: #eda100; --s5: #8a63d2; --s6: #d6539b; --s7: #6b7a8f; --s8: #9a7b4f;
+  /* 먹색 + 딥그린: 따뜻한 흰 바탕(60) · 먹색 글자와 버튼(30) · 딥그린 포인트(10). 그린은 고른 것·링크·그래프에만 */
+  --bg: #f6f4ef; --surface: #ffffff; --surface-2: #f2f0ea; --hover: rgba(0,0,0,.035); --line: #e6e3da;
+  --text: #1c1e1b; --text-2: #4d524b; --muted: #666b63;
+  --accent: #0b6b4f; --accent-ink: #0a5a43; --accent-soft: #e4f0ea; --on-accent: #fff;
+  --btn: #1c1e1b; --on-btn: #fff;
+  --s1: #0f7a5a; --s2: #eb6834; --s3: #2a78d6;
+  --good: #0ca30c; --critical: #c53030; --over: #e2664a; --caution: #d98a00; --warn-bg: #fff4d6; --warn-ink: #6b4b00;
+  --radius: 16px; --shadow: 0 1px 3px rgba(0,0,0,.04);
+  /* 글자 크기 9단계 (2026-11-29). 0.5px 단계와 12px 아래를 없앴다. 새 크기를 만들지 말고 이 가운데서 고른다.
+     12 뱃지·축·달력 / 13 보조 설명·라벨 / 14 표·칩·버튼 / 15 본문 / 16 입력칸(아이폰 확대 방지) / 18 소제목 / 22 쪽 제목 / 26 큰 금액 / 34 숫자판
+     칸 폭에 맞춰 줄어드는 큰 숫자(.heronum .tri b .tri3 b)는 clamp 를 그대로 쓴다. */
+  /* 모서리 (2026-11-29). 새 값을 만들지 말고 이 가운데서 고른다.
+     6 태그·코드 / 8 칸 고르기·안내 상자·작은 버튼 / 12 버튼·입력 / 16(--radius) 카드·시트 / pill 알약·칩
+     그래프 표시는 따로: --r-mark 범례·색 점 / --r-bar 막대 끝 */
+  --r-6: 6px; --r-8: 8px; --r-12: 12px; --r-pill: 999px; --r-mark: 3px; --r-bar: 4px;
+  --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-15: 15px; --fs-16: 16px; --fs-18: 18px; --fs-22: 22px; --fs-26: 26px; --fs-34: 34px;
+  --t1-bg: #e4f0ea; --t1-ink: #0a5a43; --t2-bg: #e1edfb; --t2-ink: #184f95; --t3-bg: #dcf3ec; --t3-ink: #0b6b4a;
+  --t4-bg: #fbefd2; --t4-ink: #7a5200; --t5-bg: #fde6dc; --t5-ink: #9c3d14; --t6-bg: #fbe3ee; --t6-ink: #9a2755;
+  --t7-bg: #e3f1dc; --t7-ink: #2f6b1f; --t8-bg: #e8e9ef; --t8-ink: #3d4256; --t9-bg: #fde3e3; --t9-ink: #a32626;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:var(--fs-15)/1.5 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;width:390px;padding:16px 16px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.top h1{font-size:var(--fs-22);font-weight:700}
+.month{display:flex;align-items:center;gap:6px;font-size:var(--fs-15);font-weight:500;color:var(--text-2)}
+.month b{font-weight:500;color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:12px}
+.lab{font-size:var(--fs-13);color:var(--muted)}
+.hero{font-size:var(--fs-34);font-weight:700;letter-spacing:-.6px;line-height:1.2;margin:4px 0 10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-14);color:var(--text-2)}
+.facts span b{color:var(--text);font-weight:500}
+.delta{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:4px 10px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-14);font-weight:500}
+.delta.up{background:var(--t5-bg);color:var(--t5-ink)}
+.chart{width:100%;height:auto;margin-top:14px;font-size:9px;fill:var(--muted)}
+.legend{display:flex;gap:14px;font-size:var(--fs-12);color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--s1);vertical-align:middle;margin-right:5px}
+.legend i.d{border-top:2px dashed var(--text-2)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sec h2{font-size:var(--fs-18);font-weight:700}
+.sec a{font-size:var(--fs-14);color:var(--accent-ink);text-decoration:none}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:0}
+.row .n{font-size:var(--fs-15)}
+.row .s{font-size:var(--fs-13);color:var(--muted);margin-top:2px}
+.row .v{font-size:var(--fs-16);font-weight:600;text-align:right;white-space:nowrap}
+.row .v small{display:block;font-size:var(--fs-12);font-weight:400;color:var(--muted)}
+.bud{padding:12px 0;border-top:1px solid var(--line)}
+.bud:first-of-type{border-top:0;padding-top:0}
+.bud .h{display:flex;justify-content:space-between;align-items:baseline}
+.bud .h .v{font-size:var(--fs-16);font-weight:600}
+.bud .meter{height:8px;margin:8px 0 6px}
+.bud .s{font-size:var(--fs-13);color:var(--muted)}
+.ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-13);font-weight:600;flex:none;margin-right:12px}
+.l{display:flex;align-items:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three div{background:var(--surface-2);border-radius:var(--r-12);padding:12px}
+.three b{display:block;font-size:var(--fs-16);margin-top:2px}
+.seg{display:flex;background:var(--surface-2);border-radius:var(--r-12);padding:4px;margin-bottom:14px}
+.seg span{flex:1;text-align:center;padding:8px 0;font-size:var(--fs-14);color:var(--text-2);border-radius:var(--r-8)}
+.seg span.on{background:var(--surface);color:var(--text);font-weight:600;box-shadow:var(--shadow)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin:16px 0 6px;position:relative}
+.bars div{flex:1;text-align:center;font-size:var(--fs-12);color:var(--muted)}
+.bars i{display:block;background:var(--surface-2);border-radius:var(--r-bar) var(--r-bar) 0 0;margin-bottom:6px}
+.bars div.on i{background:var(--s1)}
+.bars div.on{color:var(--text);font-weight:600}
+.avg{position:absolute;left:0;right:0;border-top:1.5px dashed var(--text-2)}
+.cat .meter{height:6px;margin:6px 0 0}
+.link{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:var(--fs-15)}
+.link:first-of-type{border-top:0;padding-top:0}
+.link span{color:var(--muted);font-size:var(--fs-14)}
+.tabs{position:fixed;left:0;bottom:0;width:390px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:8px 0 14px}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--fs-12);color:var(--muted)}
+.tabs div.on{color:var(--accent-ink);font-weight:500}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs .plus span{width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--on-btn);display:grid;place-items:center;margin-top:-18px;font-size:24px}
+.meter{height:8px;background:var(--surface-2);border-radius:var(--r-pill);overflow:hidden}.meter i{display:block;height:100%;background:var(--s1);border-radius:var(--r-pill)}
+.note{font-size:var(--fs-13);color:var(--muted);margin-top:10px}
+</style>
+<div class="top"><h1>11월</h1><div class="month">‹ <b>2026년 11월</b> ›</div></div>
+<div class="card">
+ <div class="lab">쓸 수 있는 돈</div>
+ <div class="hero">448,700원</div>
+ <div class="facts"><span>남은 기간 <b>1일</b></span><span>일 가용액 <b>44.9만 원</b></span></div>
+ <div class="delta">▼ 지난달 대비 지출 14% 감소</div>
+ <svg class="chart" viewBox="0 0 320 150" role="img" aria-label="날짜별 누적 지출"><g><line x1="44" x2="312" y1="128" y2="128" stroke="var(--line)" stroke-width="1" opacity="1"></line><text x="38" y="132" text-anchor="end">0</text></g><g><line x1="44" x2="312" y1="88.66666666666667" y2="88.66666666666667" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4" opacity="0.8"></line><text x="38" y="92.66666666666667" text-anchor="end">50만</text></g><g><line x1="44" x2="312" y1="49.33333333333334" y2="49.33333333333334" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4" opacity="0.8"></line><text x="38" y="53.33333333333334" text-anchor="end">100만</text></g><g><line x1="44" x2="312" y1="10" y2="10" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4" opacity="0.8"></line><text x="38" y="14" text-anchor="end">150만</text></g><text x="44" y="144" text-anchor="middle">11/1</text><text x="90.20689655172413" y="144" text-anchor="middle">11/6</text><text x="136.41379310344826" y="144" text-anchor="middle">11/11</text><text x="182.6206896551724" y="144" text-anchor="middle">11/16</text><text x="228.82758620689654" y="144" text-anchor="middle">11/21</text><text x="275.0344827586207" y="144" text-anchor="middle">11/26</text><defs><linearGradient id="gpldssv" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--s1)" stop-opacity="0.22"></stop><stop offset="100%" stop-color="var(--s1)" stop-opacity="0"></stop></linearGradient></defs><g opacity="1"><path d="M44.0,125.6 L53.2,122.7 L62.5,119.0 L71.7,115.0 L81.0,108.5 L90.2,108.5 L99.4,108.5 L108.7,108.0 L117.9,104.5 L127.2,93.0 L136.4,88.8 L145.7,87.5 L154.9,87.5 L164.1,87.3 L173.4,85.1 L182.6,80.7 L191.9,80.7 L201.1,77.7 L210.3,71.4 L219.6,71.4 L228.8,71.4 L238.1,71.4 L247.3,69.7 L256.6,65.1 L265.8,59.4 L275.0,51.1 L284.3,49.2 L293.5,49.2 L302.8,49.2 L312.0,49.2 L312.0,128 L44.0,128 Z" fill="url(#gpldssv)" stroke="none"></path><path d="M44.0,125.6 L53.2,122.7 L62.5,119.0 L71.7,115.0 L81.0,108.5 L90.2,108.5 L99.4,108.5 L108.7,108.0 L117.9,104.5 L127.2,93.0 L136.4,88.8 L145.7,87.5 L154.9,87.5 L164.1,87.3 L173.4,85.1 L182.6,80.7 L191.9,80.7 L201.1,77.7 L210.3,71.4 L219.6,71.4 L228.8,71.4 L238.1,71.4 L247.3,69.7 L256.6,65.1 L265.8,59.4 L275.0,51.1 L284.3,49.2 L293.5,49.2 L302.8,49.2 L312.0,49.2" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="312" cy="49.23106666666666" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle></g><g opacity="0.7"><path d="M44.0,124.2 L53.2,120.4 L62.5,116.6 L71.7,112.8 L81.0,109.0 L90.2,105.2 L99.4,101.4 L108.7,97.6 L117.9,93.8 L127.2,90.0 L136.4,86.2 L145.7,82.4 L154.9,78.6 L164.1,74.8 L173.4,71.0 L182.6,67.2 L191.9,63.4 L201.1,59.6 L210.3,55.8 L219.6,52.0 L228.8,48.2 L238.1,44.4 L247.3,40.5 L256.6,36.7 L265.8,32.9 L275.0,29.1 L284.3,25.3 L293.5,21.5 L302.8,17.7 L312.0,13.9" fill="none" stroke="var(--text-2)" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round"></path></g><g opacity="0.7"></g><rect x="39.53333333333333" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="48.77471264367816" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="58.01609195402298" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="67.25747126436781" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="76.49885057471263" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="85.74022988505746" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="94.9816091954023" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="104.22298850574713" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="113.46436781609195" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="122.70574712643678" y="0" width="8.933333333333323" height="150" fill="transparent" style="cursor: default;"></rect><rect x="131.9471264367816" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="141.1885057471264" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="150.42988505747127" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="159.6712643678161" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="168.91264367816092" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="178.15402298850574" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="187.39540229885057" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="196.6367816091954" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="205.87816091954022" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="215.11954022988505" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="224.36091954022987" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="233.6022988505747" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="242.84367816091952" y="0" width="8.933333333333337" height="150" fill="transparent" style="cursor: default;"></rect><rect x="252.08505747126438" y="0" width="8.933333333333309" height="150" fill="transparent" style="cursor: default;"></rect><rect x="261.32643678160923" y="0" width="8.93333333333328" height="150" fill="transparent" style="cursor: default;"></rect><rect x="270.56781609195406" y="0" width="8.93333333333328" height="150" fill="transparent" style="cursor: default;"></rect><rect x="279.8091954022989" y="0" width="8.93333333333328" height="150" fill="transparent" style="cursor: default;"></rect><rect x="289.0505747126437" y="0" width="8.93333333333328" height="150" fill="transparent" style="cursor: default;"></rect><rect x="298.29195402298853" y="0" width="8.93333333333328" height="150" fill="transparent" style="cursor: default;"></rect><rect x="307.53333333333336" y="0" width="8.93333333333328" height="150" fill="transparent" style="cursor: default;"></rect></svg>
+
+ <div class="legend"><span><i></i>이번 달 지출 100.1만 원</span><span><i class="d"></i>적정 속도</span></div>
+</div>
+<div class="card">
+ <div class="sec"><h2>예산</h2><a>전체 보기 ›</a></div>
+ <div class="bud"><div class="h"><span>생활비</span><span class="v">14.5만 원 남음</span></div><div class="meter"><i style="width:85.5%"></i></div><div class="s">85.5만 / 100만 원 · 월말 예상</div></div>
+ <div class="bud"><div class="h"><span>변동지출</span><span class="v">30.4만 원 남음</span></div><div class="meter"><i style="width:32.4%"></i></div><div class="s">14.6만 / 45만 원 · 월말 예상</div></div>
+ <div class="bud"><div class="h"><span>목적저축 사용</span><span class="v">59만 원 남음</span></div><div class="meter"><i style="width:37.9%"></i></div><div class="s">36만 / 95만 원</div></div>
+</div>
+<div class="card">
+ <div class="sec"><h2>최근 내역</h2><a>전체 보기 ›</a></div>
+ <div class="row"><div class="l"><span class="ic" style="background:var(--t5-bg);color:var(--t5-ink)">배</span><div><div class="n">쿠팡이츠</div><div class="s">11/27 · 배달</div></div></div><div class="v">24,300원</div></div>
+ <div class="row"><div class="l"><span class="ic" style="background:var(--t4-bg);color:var(--t4-ink)">카</span><div><div class="n">편의점</div><div class="s">11/26 · 카페/간식</div></div></div><div class="v">3,900원</div></div>
+ <div class="row"><div class="l"><span class="ic" style="background:var(--t2-bg);color:var(--t2-ink)">교</span><div><div class="n">주유</div><div class="s">11/26 · 교통/차량</div></div></div><div class="v">50,000원</div></div>
+</div>
+<div class="card">
+ <div class="link">다가오는 결제<span>이번 달 없음 ›</span></div>
+</div>
+<nav class="tabs"><div class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg>홈</div><div class=""><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>내역</div><div class="plus"><span>+</span>입력</div><div class=""><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>리포트</div><div class=""><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>계획</div></nav>
