@@ -67,7 +67,10 @@
 - 배포: 무엇이 바뀌는지 먼저 보여 주고(`python3 tools/site-build/deploy_site.py`), 사용자가 「배포하자」고 한 뒤에 `--push`. 배포 저장소는 공개라 커밋 메시지에 회사·개인 이야기를 쓰지 않는다. 배포 전 `ux_check.js` · `link_check.py`.
 - 디자인을 고쳤으면 `claudesetting`의 `docs/디자인-시스템.md`와 `PROGRESS.md`에도 남긴다.
 
-**가계부** — `data2102/idea`의 `gagyebu/` (React + Vite, Vercel). 스타일은 `src/styles.css`.
+**가계부** — `data2102/idea`의 `gagyebu/` (React + Vite, `main`에 올리면 Vercel이 배포).
+- 일을 나눈다(2026-11-30 사용자 결정): **디자인**(`src/styles.css`, 화면 모양)은 이 세션, **기능**은 가계부 세션. 규칙과 변수 표는 `gagyebu/CLAUDE.md`.
+- 고치기 전에 `main`의 최신을 받아 온다(기능 세션이 하루에도 여러 번 올린다). `main`에는 사용자가 「합치자」고 한 뒤에 올린다.
+- 가계부의 얼굴(먹색 + 딥그린)은 가계부 것이다. 여백 DS 본체 CSS를 갈아 끼우지 않고, 뼈대(글자 단계·모서리·누르는 자리·대비)만 맞춘다.
 
 사이트에서 먼저 고쳐 본 것은 `research/review.md`에 후보로 돌아온다.
 
