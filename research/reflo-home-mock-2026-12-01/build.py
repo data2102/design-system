@@ -123,6 +123,6 @@ B=f'''
 <section class="end" id="contact"><h2>어디서부터 정리할지<br>같이 봐요</h2><div class="acts"><a class="btn pri" href="#">맡기기 문의</a><a class="btn" href="#">reflo2026@naver.com</a></div></section>
 </div>'''
 note='리플로 홈 시안이에요. 실제 사이트가 아니에요. 문장은 지금 사이트 글을 옮겼고, 새로 쓴 곳은 리플로 세션에서 다듬어요.'
-open('a.html','w',encoding='utf-8').write(page('리플로 홈 시안 A — 정석 사업자형',note+' · <a href="b.html">시안 B 보기</a>',A_CSS,A))
-open('b.html','w',encoding='utf-8').write(page('리플로 홈 시안 B — 질문 장면형',note+' · <a href="a.html">시안 A 보기</a>',B_CSS,B))
+open('a.html','w',encoding='utf-8').write(page('리플로 홈 시안 A — 정석 사업자형',note+' · <a href="b.html">시안 B 보기</a> · <a href="layout.html">뼈대 레이아웃</a>',A_CSS,A))
+open('b.html','w',encoding='utf-8').write(page('리플로 홈 시안 B — 질문 장면형',note+' · <a href="a.html">시안 A 보기</a> · <a href="layout.html">뼈대 레이아웃</a>',B_CSS,B))
 print('ok')
