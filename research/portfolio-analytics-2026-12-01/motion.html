@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>분석 대시보드 — 발표 모드</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+/* 발표 모드: 한 장에 한 곳만 움직인다. 움직임은 시선을 옮길 때만 쓰고, 줄인 움직임 설정이면 바로 끝 상태로 */
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:var(--font-sans);line-height:var(--lh-body)}
+.wrap{max-width:1120px;margin:0 auto;padding:var(--sp-6) var(--sp-5) var(--sp-10)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--sp-4);flex-wrap:wrap;margin-bottom:var(--sp-4)}
+.top h1{font-size:var(--fs-title);font-weight:var(--fw-bold);margin:0}
+.top p{margin:var(--sp-1) 0 0;color:var(--text-secondary);font-size:var(--fs-caption)}
+.stage{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--sp-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:var(--sp-5);aspect-ratio:16/9;min-height:420px}
+@media(max-width:760px){.stage{grid-template-columns:1fr;aspect-ratio:auto}.toc{display:none}}
+/* 목차 포인터 */
+.toc{position:relative;list-style:none;margin:0;padding:var(--sp-2) 0 0 var(--sp-5);display:grid;align-content:start;gap:var(--sp-1)}
+.toc li{padding:var(--sp-2) var(--sp-3);border-radius:var(--radius-md);color:var(--text-tertiary);font-size:var(--fs-caption);transition:color var(--dur-base) var(--ease-standard)}
+.toc li.on{color:var(--text-primary);font-weight:var(--fw-medium)}
+.toc li b{font-family:var(--font-mono);font-weight:var(--fw-regular);margin-right:var(--sp-2)}
+.ptr{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--accent);transition:transform var(--dur-slow) var(--ease-out)}
+/* 장면 */
+.scene{display:none;grid-template-rows:auto auto auto 1fr auto;gap:var(--sp-2);min-width:0;height:100%}
+.scene.on{display:grid}
+.scene .no{font-family:var(--font-mono);font-size:var(--fs-caption);color:var(--text-tertiary)}
+.scene h2{margin:0;font-size:var(--fs-heading);font-weight:var(--fw-bold)}
+.scene .q{margin:0;color:var(--text-secondary);font-size:var(--fs-caption)}
+.fig{position:relative;min-height:260px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:var(--font-sans);font-size:12px;fill:var(--text-secondary)}
+.fig .v{font-weight:var(--fw-bold);fill:var(--text-primary)}
+.fig .grid{stroke:var(--border)}
+.concl{min-height:34px}
+.chip{display:inline-block;padding:var(--sp-1) var(--sp-3);border-radius:var(--radius-pill);background:var(--accent-bg);color:var(--accent-strong);font-size:var(--fs-caption);font-weight:var(--fw-medium);opacity:0;transform:translateY(6px);transition:opacity var(--dur-base),transform var(--dur-base) var(--ease-out)}
+.s2 .chip{opacity:1;transform:none}
+/* 움직임 1: 그리기 — 막대는 아래에서, 선은 앞에서부터 */
+.bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .6s var(--ease-out)}
+.vbar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .6s var(--ease-out)}
+.s1 .bar,.s1 .vbar{transform:none}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1s var(--ease-out)}
+.s1 .draw{stroke-dashoffset:0}
+.late{opacity:0;transition:opacity var(--dur-base)}.s1 .late{opacity:1;transition-delay:.6s}
+/* 움직임 2: 한 곳 조명 — 나머지를 흐리게 */
+.dim{transition:opacity var(--dur-slow)}
+.s2 .dim{opacity:.22}
+/* 움직임 3: 연필 원 — 결론 자리에 손으로 그린 듯한 원 */
+.pencil{fill:none;stroke:var(--text-primary);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .7s var(--ease-out) .2s}
+.s2 .pencil{stroke-dashoffset:0}
+/* 조작 */
+.ctl{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-4);flex-wrap:wrap}
+.ctl button{min-height:44px;padding:0 var(--sp-4);border-radius:var(--radius-md);border:1px solid var(--border-strong);background:var(--surface);color:var(--text-primary);font:inherit;cursor:pointer}
+.ctl button.pri{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
+.ctl button:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+.ctl .st{color:var(--text-tertiary);font-size:var(--fs-caption);margin-left:auto}
+.foot{margin-top:var(--sp-6);color:var(--text-tertiary);font-size:var(--fs-caption)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style></head><body><main class="wrap">
+<div class="top"><div><h1>분석 대시보드 — 발표 모드</h1><p>한 장에 한 곳만 움직여요. 차트를 그리고 → 볼 곳만 남기고 → 결론에 원을 그려요.</p><p><a href="index.html" style="color:var(--accent-strong)">‹ 전체 대시보드</a></p></div></div>
+<section class="stage" aria-live="polite">
+  <ol class="toc" id="toc"><span class="ptr" id="ptr"></span>
+    <li><b>01</b>퍼널</li><li><b>02</b>리텐션</li><li><b>03</b>파레토</li><li><b>04</b>A/B 테스트</li>
+  </ol>
+  <div id="scenes"></div>
+</section>
+<div class="ctl">
+  <button id="prev">이전</button><button class="pri" id="next">다음</button><button id="auto" aria-pressed="false">자동 넘기기</button>
+  <span class="st" id="st"></span>
+</div>
+<p class="foot">모든 숫자는 가상 데이터예요. 방향키 ← → 로도 넘겨요.</p>
+</main>
+<script>
+{
+const S = [
+ {no:'01',t:'퍼널',q:'단계마다 몇 명이 남나',c:'가입 → 첫 결제에서 70%가 빠짐',svg:()=>{
+   const st=[['방문',10000],['가입',3200],['첫 결제',960],['재결제',410]];let h='';
+   st.forEach(([l,v],i)=>{const y=20+i*58,w=Math.max(30,v/10000*420);const key=i===2;
+     h+=`<g class="${key?'':'dim'}"><text x="0" y="${y+26}">${l}</text><rect class="bar" style="transition-delay:${i*.12}s" x="90" y="${y}" width="${w}" height="40" rx="6" fill="var(--accent)" opacity="${1-i*.18}"/><text class="v" x="${100+w}" y="${y+26}">${v.toLocaleString()}</text></g>`;
+     if(i) h+=`<text class="${key?'v':'dim'}" x="560" y="${y+26}" text-anchor="end">전 단계의 ${Math.round(v/st[i-1][1]*100)}%</text>`;});
+   h+=`<ellipse class="pencil" style="--len:330" cx="505" cy="${20+2*58+22}" rx="70" ry="24" transform="rotate(-4 505 ${20+2*58+22})"/>`;return h;}},
+ {no:'02',t:'리텐션',q:'시간이 지나며 몇 %가 남나',c:'4주차부터 25% 안팎에서 안정',svg:()=>{
+   const v=[100,46,34,29,27,26,25],X=i=>60+i*80,Y=p=>220-p*1.9;let h='';
+   [0,25,50,75,100].forEach(g=>h+=`<line class="grid" x1="60" x2="540" y1="${Y(g)}" y2="${Y(g)}"/><text x="50" y="${Y(g)+4}" text-anchor="end">${g}%</text>`);
+   const d=v.map((p,i)=>`${i?'L':'M'}${X(i)},${Y(p)}`).join('');
+   h+=`<path class="draw" style="--len:700" d="${d}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+   v.forEach((p,i)=>h+=`<g class="${i>=4?'':'dim'}"><circle class="late" cx="${X(i)}" cy="${Y(p)}" r="4" fill="var(--accent)"/><text x="${X(i)}" y="245" text-anchor="middle">${i?i+'주':'가입'}</text></g>`);
+   h+=`<ellipse class="pencil" style="--len:400" cx="${X(5)}" cy="${Y(26)}" rx="100" ry="22" transform="rotate(-2 ${X(5)} ${Y(26)})"/><text class="v late" x="${X(5)}" y="${Y(26)-34}" text-anchor="middle">여기부터 안정</text>`;return h;}},
+ {no:'03',t:'파레토',q:'적은 몇 개가 대부분을 차지하나',c:'상위 3개 강좌 = 매출의 77%',svg:()=>{
+   const p=[420,310,190,90,70,45,35,40],tot=p.reduce((a,b)=>a+b,0),bw=60;let h='',c=0,pts=[];
+   const Y=r=>220-r*200;
+   [.5,.8,1].forEach(g=>h+=`<line class="grid" x1="20" x2="510" y1="${Y(g)}" y2="${Y(g)}" ${g===.8?'stroke-dasharray="4 4"':''}/><text x="520" y="${Y(g)+4}">${g*100}%</text>`);
+   p.forEach((v,i)=>{const hh=v/p[0]*200,x=24+i*bw;c+=v;pts.push(`${x+22},${Y(c/tot)}`);
+     h+=`<rect class="vbar ${i<3?'':'dim'}" style="transition-delay:${i*.06}s" x="${x}" y="${220-hh}" width="44" height="${hh}" rx="5" fill="${i<3?'var(--accent)':'var(--border-strong)'}"/>`;});
+   h+=`<polyline class="draw" style="--len:600;transition-delay:.4s" points="${pts.join(' ')}" fill="none" stroke="var(--text-primary)" stroke-width="2.2"/>`;
+   const [x3,y3]=pts[2].split(',').map(Number);
+   h+=`<ellipse class="pencil" style="--len:260" cx="${x3}" cy="${y3}" rx="46" ry="22"/><text class="v late" x="${x3+52}" y="${y3+30}">누적 77%</text>`;return h;}},
+ {no:'04',t:'A/B 테스트',q:'바꾼 쪽이 정말 나은가',c:'B가 4.1%p 높음 · 95% 구간이 겹치지 않음',svg:()=>{
+   const ab=[['A · 기존',8.2,1.1,'var(--border-strong)'],['B · 바꾼 것',12.3,1.3,'var(--accent)']],Y=v=>230-v*13;let h='';
+   [0,5,10,15].forEach(g=>h+=`<line class="grid" x1="80" x2="520" y1="${Y(g)}" y2="${Y(g)}"/><text x="70" y="${Y(g)+4}" text-anchor="end">${g}%</text>`);
+   ab.forEach(([l,v,e,col],i)=>{const x=170+i*180;
+     h+=`<g class="${i?'':'dim'}"><rect class="vbar" style="transition-delay:${i*.15}s" x="${x}" y="${Y(v)}" width="100" height="${Y(0)-Y(v)}" rx="6" fill="${col}"/><g class="late"><line x1="${x+50}" x2="${x+50}" y1="${Y(v+e)}" y2="${Y(v-e)}" stroke="var(--text-primary)" stroke-width="1.5"/><line x1="${x+40}" x2="${x+60}" y1="${Y(v+e)}" y2="${Y(v+e)}" stroke="var(--text-primary)" stroke-width="1.5"/><line x1="${x+40}" x2="${x+60}" y1="${Y(v-e)}" y2="${Y(v-e)}" stroke="var(--text-primary)" stroke-width="1.5"/><text class="v" x="${x+50}" y="${Y(v+e)-10}" text-anchor="middle">${v}%</text></g><text x="${x+50}" y="250" text-anchor="middle">${l}</text></g>`;});
+   h+=`<ellipse class="pencil" style="--len:300" cx="400" cy="${Y(13.6)-14}" rx="58" ry="24" transform="rotate(-5 400 ${Y(13.6)-14})"/>`;return h;}},
+];
+const scenes=document.getElementById('scenes'),toc=[...document.querySelectorAll('#toc li')],ptr=document.getElementById('ptr'),st=document.getElementById('st');
+scenes.innerHTML=S.map(s=>`<article class="scene"><span class="no">${s.no}</span><h2>${s.t}</h2><p class="q">${s.q}</p><div class="fig"><svg viewBox="0 0 580 260" role="img" aria-label="${s.t}">${s.svg()}</svg></div><p class="concl"><span class="chip">${s.c}</span></p></article>`).join('');
+const els=[...scenes.children];
+let i=0,step=0,timer=null;
+const show=()=>{els.forEach((e,k)=>{e.classList.toggle('on',k===i);e.classList.toggle('s1',k===i&&step>=1);e.classList.toggle('s2',k===i&&step>=2)});
+  toc.forEach((li,k)=>li.classList.toggle('on',k===i));
+  const li=toc[i];ptr.style.transform=`translateY(${li.offsetTop+li.offsetHeight/2-5}px)`;
+  st.textContent=`${i+1} / ${S.length} · ${['차트 그리기 전','차트','결론'][step]}`;};
+// 장면에 들어오면 한 박자 뒤 그리기, 다음 누르면 결론, 또 누르면 다음 장면
+const enter=()=>{step=0;show();requestAnimationFrame(()=>requestAnimationFrame(()=>{step=1;show()}))};
+const next=()=>{if(step<2){step=2;show()}else{i=(i+1)%S.length;enter()}};
+const prev=()=>{i=(i-1+S.length)%S.length;enter()};
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+const ab=document.getElementById('auto');
+ab.onclick=()=>{if(timer){clearInterval(timer);timer=null;ab.setAttribute('aria-pressed','false');ab.textContent='자동 넘기기'}else{timer=setInterval(next,1800);ab.setAttribute('aria-pressed','true');ab.textContent='멈추기'}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()});
+enter();
+}
+</script></body></html>
