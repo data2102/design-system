@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리플로 홈 시안 B — 질문 장면형</title><style>@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap");@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* ============================================================
+   여백(Yeobaek) Design System — tokens.css
+   토스류 미니멀(기본) + 다크 모니터링(옵션) 하이브리드
+   사용법: <link rel="stylesheet" href="tokens.css">  또는  @import "tokens.css";
+   그 다음 값은 var(--이름) 으로 참조.  절대 하드코딩 색을 쓰지 말 것.
+   ============================================================ */
+
+/* ---- 폰트 (Noto Sans KR: 부드럽고 인간적, 무료) ---- */
+
+
+:root {
+  /* ===== 색: 브랜드 / 행동 (파랑은 "누를 수 있는 것"에만) ===== */
+  --accent:            #3182f6;   /* 기본 액션색 (토스 블루) */
+  --accent-hover:      #2b74dc;
+  --accent-pressed:    #2264c4;
+  --accent-bg:         #e8f3ff;   /* 연한 배경 틴트 (아이콘칩, 선택 상태) */
+  --on-accent:         #ffffff;   /* 파란 버튼 위 글자 */
+
+  /* 따뜻한 포인트(개인 도구/기억비서용 보조 액센트, 선택) */
+  --warm:              #a8522f;   /* 글자·흰 글자 바탕 모두 4.5 넘게 (R-010, 전: #c96f4c) */
+  --warm-bg:           #faece7;
+
+  /* ===== 색: 텍스트 (무채색으로 조용히) ===== */
+  --text-primary:      #191f28;   /* 본문/제목 */
+  --text-secondary:    #4e5968;   /* 보조 설명 */
+  --text-tertiary:     #5f6a78;   /* 힌트/메타/캡션 — 문장에 써도 4.5 넘게 (R-009, 전: #8b95a1) */
+  --text-disabled:     #b0b8c1;
+
+  /* ===== 색: 표면 / 배경 ===== */
+  --bg:                #f2f4f6;   /* 페이지 바탕 (살짝 회색) */
+  --surface:           #ffffff;   /* 카드 */
+  --surface-sunken:    #f9fafb;   /* 카드 안 살짝 눌린 영역 */
+
+  /* ===== 색: 경계선 ===== */
+  --border:            #eef1f4;   /* 기본 hairline */
+  --border-strong:     #d1d6db;   /* 강조 구분선 */
+
+  /* ===== 색: 상태 (의미가 있을 때만) ===== */
+  --success:           #12b886;  --success-bg: #e6fcf5;
+  --warning:           #f59f00;  --warning-bg: #fff9db;
+  --danger:            #f03e3e;  --danger-bg:  #fff0f0;
+  --info:              #3182f6;  --info-bg:    #e8f3ff;
+
+  /* 진한 텍스트용(연한 배경 위 글자·채운 버튼) — WCAG AA 대비 확보 */
+  --accent-strong:     #1d63c9;   /* 흰 글자 버튼 배경 */
+  --success-strong:    #0a7350;
+  --warning-strong:    #7a5300;
+  --danger-strong:     #c0261e;
+
+  /* ===== 타이포 ===== */
+  --font-sans: "Noto Sans KR", "Pretendard", -apple-system, "Malgun Gothic", "맑은 고딕", sans-serif;
+  --font-mono: "JetBrains Mono", "D2Coding", Consolas, monospace;
+
+  --fs-display:  30px;  /* 화면당 주인공 숫자 하나 */
+  --fs-title:    22px;
+  --fs-heading:  18px;
+  --fs-subhead:  16px;
+  --fs-body:     15px;
+  --fs-caption:  13px;
+  --fs-footnote: 12px;
+
+  --fw-regular:  400;
+  --fw-medium:   500;   /* 기본 강조는 500 (700은 아껴서) */
+  --fw-bold:     700;
+
+  --lh-tight:   1.3;    /* 큰 숫자/제목 */
+  --lh-body:    1.6;    /* 본문 */
+  --ls-tight:  -0.4px;  /* 한글 큰 숫자는 살짝 좁혀야 예쁨 */
+
+  /* ===== 간격 (4px 배수 스케일) ===== */
+  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
+  --sp-5: 20px;  --sp-6: 24px;  --sp-8: 32px;  --sp-10: 40px;  --sp-12: 48px;
+
+  /* ===== 둥글기 ===== */
+  --radius-sm:   8px;    /* 작은 태그/인풋 */
+  --radius-md:   12px;   /* 버튼 */
+  --radius-lg:   16px;   /* 카드 */
+  --radius-xl:   20px;   /* 큰 카드/시트 */
+  --radius-pill: 999px;
+
+  /* ===== 그림자 (아주 절제) ===== */
+  --shadow-card:    0 1px 3px rgba(0,0,0,0.06);
+  --shadow-popover: 0 8px 24px rgba(0,0,0,0.12);
+  --shadow-focus:   0 0 0 3px rgba(49,130,246,0.35);
+  --shadow-focus-danger: 0 0 0 3px rgba(240,62,62,0.30);
+
+  /* ===== 모션 (mode 무관) ===== */
+  --dur-fast: 120ms;   --dur-base: 200ms;   --dur-slow: 320ms;
+  --ease-standard: cubic-bezier(.2,0,0,1);   /* 대부분의 전환 */
+  --ease-out:      cubic-bezier(0,0,0,1);    /* 등장(진입) */
+
+  /* ===== z-index 스케일 ===== */
+  --z-dropdown: 1000; --z-sticky: 1100; --z-overlay: 1200;
+  --z-modal:    1300; --z-toast:  1400; --z-tooltip: 1500;
+
+  /* ===== 데이터 시각화 팔레트 (라이트/다크 공통) ===== */
+  --viz-1:#3182f6; --viz-2:#12b886; --viz-3:#f59f00;
+  --viz-4:#c96f4c; --viz-5:#845ef7; --viz-6:#f06595;
+}
+
+/* ============================================================
+   다크 모드 / 모니터링 옵션
+   .theme-dark 를 붙이거나, 시스템이 dark면 자동 적용.
+   → 모니터링·자동화 도구 화면에서 사용.
+   ============================================================ */
+.theme-dark, :root[data-theme="dark"] {
+  --accent:            #22d3ee;   /* 형광 시안 포인트 */
+  --accent-hover:      #38dcf0;
+  --accent-pressed:    #0fb9d4;
+  --accent-bg:         #10313a;
+  --on-accent:         #06232a;
+
+  --text-primary:      #e6e8ee;
+  --text-secondary:    #c5c9d3;
+  --text-tertiary:     #8a90a2;
+  --text-disabled:     #565b68;
+
+  --bg:                #0f1117;
+  --surface:           #181b24;
+  --surface-sunken:    #12141b;
+
+  --border:            #1e2129;
+  --border-strong:     #262a35;
+
+  --success:           #34d399;  --success-bg: #0f2e26;
+  --warning:           #fbbf24;  --warning-bg: #2e2408;
+  --danger:            #f87171;  --danger-bg:  #2e1414;
+  --info:              #22d3ee;  --info-bg:    #10313a;
+
+  /* 진한 텍스트용 — 다크에선 밝은 값이 어두운 틴트 위에서 이미 AA 통과 */
+  --accent-strong:     #22d3ee;
+  --success-strong:    #34d399;
+  --warning-strong:    #fbbf24;
+  --danger-strong:     #f87171;
+
+  --shadow-card:    0 1px 3px rgba(0,0,0,0.4);
+  --shadow-popover: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-focus:   0 0 0 3px rgba(34,211,238,0.35);
+  --shadow-focus-danger: 0 0 0 3px rgba(248,113,113,0.30);
+}
+
+/* ============================================================
+   바로 쓰는 기본 클래스 (선택) — 없어도 var()로 다 쓸 수 있음
+   ============================================================ */
+.ds-page   { background: var(--bg); color: var(--text-primary);
+             font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body); }
+
+.ds-card   { background: var(--surface); border: 1px solid var(--border);
+             border-radius: var(--radius-lg); padding: var(--sp-5) var(--sp-6); }
+
+.ds-hero   { font-size: var(--fs-display); font-weight: var(--fw-medium);
+             line-height: var(--lh-tight); letter-spacing: var(--ls-tight); }
+
+.ds-num    { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.ds-btn    { font-family: var(--font-sans); font-size: var(--fs-subhead); font-weight: var(--fw-medium);
+             border: none; border-radius: var(--radius-md); padding: 14px var(--sp-5); cursor: pointer; }
+.ds-btn-primary   { background: var(--accent-strong); color: var(--on-accent); }
+.ds-btn-primary:hover  { background: var(--accent-hover); }
+.ds-btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--border-strong); }
+
+.ds-badge  { display: inline-block; font-size: var(--fs-footnote); font-weight: var(--fw-medium);
+             padding: 3px 10px; border-radius: var(--radius-sm); }
+.ds-badge-success { background: var(--success-bg); color: var(--success-strong); }
+.ds-badge-warning { background: var(--warning-bg); color: var(--warning-strong); }
+.ds-badge-danger  { background: var(--danger-bg);  color: var(--danger-strong); }
+
+:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+/* ---- 한글 줄바꿈 기본값 (R-014) ----
+   제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 낱말만 남지 않게. 낱말 중간에서는 끊지 않는다. */
+h1, h2, h3 { text-wrap: balance; word-break: keep-all; }
+p, li { text-wrap: pretty; word-break: keep-all; }
+body { overflow-wrap: break-word; }   /* 긴 영어 낱말·주소가 화면 밖으로 넘치지 않게 */
+
+/* ---- 작은 마무리 (R-016) ---- */
+::selection { background: var(--accent-strong); color: var(--on-accent); }
+/* 새 창으로 열리는 글 링크에만 ↗. 버튼·타일·카드처럼 덩어리로 누르는 것은 뺀다. 빼고 싶은 링크엔 class="no-ext". */
+a[target="_blank"]:not(.no-ext):not(.ds-btn):not(.ds-btn-pill):not(.ds-tile):not(.ds-nav-item):not(.ds-hub-shot)::after { content: "\00a0↗"; font-size: .9em; }
+
+/* ============================================================
+   여백 DS 테마 — reflo (리플로 사업자 사이트)
+   tokens.css 다음에 불러온다. 뼈대(간격·모서리·글자 단계·접근성)는 그대로, 얼굴만 바꾼다.
+   바꾸는 것: 글꼴 → Pretendard (숫자·영문이 한글과 잘 어울림. SIL OFL 1.1)
+   색은 여백 기본(파랑)을 그대로 쓴다.
+   ============================================================ */
+
+
+:root {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+}
+
+/* ============================================================
+   여백(Yeobaek) Design System — marketing.css
+   웹 랜딩/브랜드 페이지 패턴. tokens.css 를 먼저 로드해야 함.
+   모든 색·간격은 토큰 경유 → 라이트 기본 + [data-theme="dark"] 자동 대응.
+   (레퍼 서비스 랜딩에서 추출. refloworks.com 에서 먼저 써 본 것을 2026-11-29 본체로 올림 — R-001·002·012·013·018·020)
+   이름 주의: 허브의 찾기·칩은 components.css 의 .ds-search/.ds-chip 과 모양이 달라 .ds-hub-search/.ds-hub-chip 으로 구분한다.
+   ============================================================ */
+
+/* ---- 히어로: 단색 바탕 + 중앙 정렬. 장식용 그라데이션은 쓰지 않는다(R-002) ---- */
+.ds-hero-wrap { background: var(--surface);  /* 장식용 그라데이션 뺌*/
+  border-bottom: 1px solid var(--border); }
+.ds-hero { text-align: center; max-width: 760px; margin: 0 auto; padding: 52px 28px 40px; }
+.ds-hero .eyebrow { display: inline-block; font-size: var(--fs-caption); font-weight: var(--fw-medium);
+  color: var(--accent-strong); }  /* 알약 모양 뺌 — 글씨만 (*/
+.ds-hero h1 { font-size: clamp(38px, 6.4vw, 60px); font-weight: var(--fw-bold); line-height: 1.18;
+  letter-spacing: -2px; margin: 20px 0 18px; color: var(--text-primary); }
+.ds-hero h1 .accent { color: inherit; }  /* 제목 한 구절만 색칠하기 = AI 티 1순위 (frontend-design) — 강조는 크기·굵기로.*/
+.ds-hero .lead { font-size: clamp(16px, 2.4vw, 19px); color: var(--text-secondary); line-height: var(--lh-body);
+  max-width: 26em; margin: 0 auto; }
+.ds-hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+
+/* ---- 알약형 CTA 버튼(마케팅) ---- */
+.ds-btn-pill { height: 54px; padding: 0 30px; border-radius: var(--radius-pill); font-family: var(--font-sans);
+  font-size: 16px; font-weight: var(--fw-bold); display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; border: 1px solid transparent; cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast), transform var(--dur-fast); }
+.ds-btn-pill.primary { background: var(--accent-strong); color: var(--on-accent); }  /* 색 그림자(글로우) 뺌*/
+.ds-btn-pill.primary:hover { background: var(--accent-pressed); }
+.ds-btn-pill.ghost { background: var(--surface); border-color: var(--border-strong); color: var(--text-primary); }
+.ds-btn-pill.ghost:hover { background: var(--surface-sunken); }
+.ds-btn-pill:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.ds-btn-pill:active { transform: scale(.98); }
+
+/* ---- 플로팅 제품 목업/스크린샷 카드 ---- */
+.ds-shot { max-width: 860px; margin: 44px auto 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-popover); padding: 18px; }
+
+/* ---- 마케팅 섹션 ---- */
+.ds-mkt-section { padding: 80px 24px; max-width: 1040px; margin: 0 auto; }
+.ds-mkt-section + .ds-mkt-section { border-top: 1px solid var(--border); }
+.ds-mkt-h2 { font-size: clamp(26px, 4vw, 36px); font-weight: var(--fw-bold); letter-spacing: -0.8px;
+  text-align: center; color: var(--text-primary); }
+.ds-mkt-lead { text-align: center; color: var(--text-secondary); font-size: var(--fs-subhead); margin-top: 10px; }
+
+/* ---- 기능 카드(아이콘 칩) ---- */
+.ds-feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 44px; }
+.ds-feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 24px; box-shadow: var(--shadow-card); }
+/* 제목 위 둥근 아이콘 상자 = AI 티 (Impeccable 「Icon tile stacked above heading」) → 상자 없이 제목 옆에.*/
+.ds-feature-ico { float: left; margin: 1px 10px 0 0; font-size: 22px; line-height: 1; color: var(--accent-strong); }
+.ds-feature-card h3 { font-size: var(--fs-subhead); font-weight: var(--fw-bold); margin: 0 0 8px; color: var(--text-primary); }
+.ds-feature-card p { clear: left; }
+.ds-feature-card p { font-size: var(--fs-body); color: var(--text-secondary); line-height: var(--lh-body); }
+
+/* ---- 마무리 CTA 밴드 ---- */
+.ds-cta-band { text-align: center; padding: 88px 24px; background: var(--surface-sunken); }
+.ds-cta-band h2 { font-size: clamp(28px, 4.4vw, 40px); font-weight: var(--fw-bold); letter-spacing: -1px; color: var(--text-primary); }
+
+@media (max-width: 640px) {
+  .ds-hero { padding: 36px 20px 28px; }
+  .ds-mkt-section { padding: 56px 20px; }
+}
+
+/* ───────── 허브 — 인스타·블로그에서 온 사람이 첫 화면에서 바로 찾게 ─────────
+   짧은 머리말 + 찾기 + 갈래 칩 + 타일. 큰 히어로 대신 쓴다. 색·크기는 전부 토큰. */
+.ds-hub { max-width: 1040px; margin: 0 auto; padding: 8px 24px 8px; }
+.ds-hub-head h1 { margin: 0; font-size: clamp(28px, 4.6vw, 40px); font-weight: var(--fw-bold); line-height: 1.25; letter-spacing: -1px; color: var(--text-primary); }
+.ds-mark { white-space: nowrap; }  /* 형광펜 강조 뺌 — 제목 한 구절만 꾸미지 않는다.*/
+.ds-hub-head p { margin: 10px 0 0; font-size: var(--fs-subhead); color: var(--text-secondary); line-height: var(--lh-body); }
+.ds-hub-search { display: flex; align-items: center; gap: 10px; height: 52px; margin-top: 20px; padding: 0 16px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.ds-hub-search:focus-within { border-color: var(--accent); box-shadow: var(--shadow-focus); }
+.ds-hub-search i { font-size: 20px; color: var(--text-tertiary); }
+.ds-hub-search input { flex: 1; min-width: 0; border: 0; outline: none; background: none; font: inherit; font-size: var(--fs-subhead); color: var(--text-primary); }
+.ds-hub-search input:focus, .ds-hub-search input:focus-visible { outline: none; box-shadow: none; }
+.ds-hub-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.ds-hub-chip { height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-secondary); font: inherit; font-size: var(--fs-caption); font-weight: var(--fw-medium); cursor: pointer; }
+.ds-hub-chip[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--surface); }
+.ds-hub-chip:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.ds-hub-chips .count { margin-left: auto; font-size: var(--fs-footnote); color: var(--text-tertiary); }
+.ds-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.ds-tile { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; color: inherit; box-shadow: var(--shadow-card); transition: border-color var(--dur-fast); }
+.ds-tile:hover { border-color: var(--accent); }
+.ds-tile:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.ds-tile .pic { position: relative; aspect-ratio: 16 / 9; background: var(--accent-bg); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ds-tile .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ds-tile .pic > i { font-size: 44px; color: var(--accent-strong); }
+.ds-tile .pic.plain { background: var(--surface-sunken); }
+.ds-tile .pic.plain > i { color: var(--text-tertiary); }
+.ds-tile .kind { position: absolute; right: 10px; top: 10px; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--text-primary); color: var(--surface); font-size: 12px; font-weight: var(--fw-bold); }
+.ds-tile .kind.new { background: var(--warm); }
+.ds-tile .txt { padding: 14px 16px 16px; }
+.ds-tile .txt b { display: block; font-size: var(--fs-body); font-weight: var(--fw-bold); line-height: 1.45; letter-spacing: var(--ls-tight); color: var(--text-primary); word-break: keep-all; }
+.ds-tile .txt span { display: block; margin-top: 4px; font-size: var(--fs-footnote); color: var(--text-tertiary); }
+.ds-tiles-empty { margin-top: 18px; padding: 24px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); text-align: center; font-size: var(--fs-caption); color: var(--text-secondary); }
+@media (max-width: 860px) { .ds-tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; } .ds-hub { padding: 4px 16px 8px; } .ds-tile .txt { padding: 12px 12px 14px; } .ds-tile .txt b { font-size: var(--fs-caption); } }
+@media (prefers-reduced-motion: reduce) { .ds-tile { transition: none; } .ds-tile:hover { transform: none; } }
+.ds-tile[hidden], .ds-tiles-empty[hidden] { display: none; }
+.ds-hub-eyebrow { display: block; margin-bottom: 8px; font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--accent-strong); }
+.ds-hub-head p.note { margin: 6px 0 0; padding: 0; text-align: left; font-size: var(--fs-caption); color: var(--text-tertiary); }
+.ds-hub-sec { margin: 28px 0 0; font-size: var(--fs-heading); font-weight: var(--fw-bold); color: var(--text-primary); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; text-align: left; }
+.ds-hub-sec small { font-size: var(--fs-caption); font-weight: var(--fw-regular); color: var(--text-tertiary); }
+.ds-hub .ds-hub-search { margin-top: 14px; }
+
+/* ── 사이트 공통 틀: 위 메뉴와 맨 아래 ──
+   어느 쪽에서든 같은 메뉴, 같은 맨 아래. 지금 있는 쪽은 aria-current="page". */
+.ds-site-nav{display:flex;align-items:center;gap:var(--sp-6);max-width:1040px;margin:0 auto;
+  padding:var(--sp-4) var(--sp-6);font-family:var(--font-sans)}
+.ds-site-nav .brand{display:flex;align-items:center;gap:9px;font-weight:var(--fw-bold);
+  font-size:var(--fs-heading);color:var(--text-primary);text-decoration:none;margin:0 auto 0 0;min-height:40px;letter-spacing:0}
+.ds-site-nav .mark{width:30px;height:30px;letter-spacing:0;text-transform:none;font-family:var(--font-sans);line-height:1;border-radius:var(--radius-sm);background:var(--text-primary);
+  color:var(--surface);display:flex;align-items:center;justify-content:center;
+  font-weight:var(--fw-bold);font-size:15px}
+.ds-site-nav nav{display:flex;align-items:center;gap:var(--sp-1)}
+.ds-site-nav nav a{display:flex;align-items:center;min-height:40px;padding:0 var(--sp-3);
+  border-radius:var(--radius-sm);font-size:var(--fs-body);color:var(--text-secondary);text-decoration:none}
+.ds-site-nav nav a:hover{color:var(--text-primary);background:var(--surface-sunken)}
+.ds-site-nav nav a[aria-current="page"]{color:var(--text-primary);font-weight:var(--fw-medium)}
+.ds-site-nav-cta{display:flex;align-items:center;min-height:40px;padding:0 var(--sp-4);
+  border-radius:var(--radius-pill);border:1px solid var(--border-strong);
+  font-size:var(--fs-body);font-weight:var(--fw-medium);color:var(--text-primary);
+  text-decoration:none;white-space:nowrap}
+.ds-site-nav-cta:hover{border-color:var(--text-primary)}
+@media(max-width:640px){
+  .ds-site-nav{flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);padding:var(--sp-3) var(--sp-4) var(--sp-1)}
+  .ds-site-nav nav{order:3;width:calc(100% + var(--sp-3) * 2);margin:0 calc(var(--sp-3) * -1);
+    border-top:1px solid var(--border);padding-top:var(--sp-1)}
+}
+
+footer.ds-site-foot{border-top:1px solid var(--border);background:var(--surface-sunken);
+  padding:var(--sp-12) var(--sp-6) var(--sp-10);text-align:left;
+  font-family:var(--font-sans);font-size:var(--fs-caption);color:var(--text-secondary);line-height:var(--lh-body)}
+.ds-site-foot-in{max-width:1040px;margin:0 auto;display:grid;
+  grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(120px,1fr));gap:var(--sp-8)}
+.ds-site-foot .sf-name{font-size:var(--fs-body);font-weight:var(--fw-bold);color:var(--text-primary);margin:0 0 var(--sp-2)}
+.ds-site-foot .sf-about p{margin:0;max-width:26em}
+.ds-site-foot .sf-h{margin:0 0 var(--sp-2);font-size:var(--fs-footnote);font-weight:var(--fw-medium);color:var(--text-tertiary)}
+.ds-site-foot ul{margin:0;padding:0;list-style:none}
+.ds-site-foot li{margin:0;max-width:none}
+.ds-site-foot li a{display:inline-flex;align-items:center;min-height:32px;color:var(--text-primary);text-decoration:none}
+.ds-site-foot li a:hover{color:var(--accent-strong);text-decoration:underline}
+.ds-site-foot .sf-note{max-width:1040px;margin:var(--sp-10) auto 0;padding-top:var(--sp-5);
+  border-top:1px solid var(--border-strong);font-size:var(--fs-footnote);color:var(--text-tertiary)}
+.ds-site-foot .sf-note p{margin:0 0 var(--sp-1);max-width:46em}
+@media(max-width:720px){
+  footer.ds-site-foot{padding:var(--sp-10) var(--sp-4) var(--sp-8)}
+  .ds-site-foot-in{grid-template-columns:1fr 1fr;gap:var(--sp-6) var(--sp-4)}
+  .ds-site-foot .sf-about{grid-column:1 / -1}
+  .ds-site-foot li a{min-height:40px}
+}
+footer.ds-site-foot{display:block;max-width:none;margin:0}
+.ds-site-foot .sf-note a{color:var(--accent-strong)}
+
+/* ── 첫 화면 머리: 글 옆에 실제 화면 한 장 (*/
+.ds-hub-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:var(--sp-10);align-items:center;padding:var(--sp-6) 0 var(--sp-8)}
+.ds-hub-cta{justify-content:flex-start;margin-top:var(--sp-5)}
+.ds-hub-shot{display:block;text-decoration:none;color:var(--text-tertiary)}
+.ds-hub-shot img{display:block;width:100%;height:auto;border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface)}
+.ds-hub-shot span{display:block;margin-top:var(--sp-2);font-size:var(--fs-footnote);text-align:center}
+.ds-hub-shot:hover img{border-color:var(--text-tertiary)}
+@media(max-width:860px){.ds-hub-split{grid-template-columns:1fr;gap:var(--sp-6);padding:var(--sp-2) 0 var(--sp-4)}}
+
+/* 진행 절차: 실제로 차례가 있는 것에만 번호 */
+.ds-steps{list-style:none;counter-reset:st;margin:var(--sp-5) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+.ds-steps li{counter-increment:st;margin:0;padding:var(--sp-4);background:var(--surface-sunken);border-radius:var(--radius-md);
+  font-size:var(--fs-caption);line-height:var(--lh-body);color:var(--text-secondary);max-width:none}
+.ds-steps li::before{content:counter(st);display:block;margin-bottom:var(--sp-1);font-family:var(--font-mono);font-size:var(--fs-caption);color:var(--text-tertiary)}
+.ds-steps li b{display:block;margin-bottom:2px;font-size:var(--fs-body);font-weight:var(--fw-medium);color:var(--text-primary)}
+@media(max-width:720px){.ds-steps{grid-template-columns:1fr;gap:var(--sp-2)}}
+
+/* 리플로 사이트 전용 — 여백 디자인 시스템 본체(tokens.css · marketing.css)에 아직 없는 것만 둔다.
+   불러오는 순서: tokens.css → themes/reflo.css → marketing.css → site.css → (도구 쪽) tools/tools.css
+   tokens.css · marketing.css · themes/reflo.css 는 본체(github.com/data2102/design-system)에서 받은 그대로 두고 여기서 고치지 않는다. */
+
+/* 읽기·누르기 바닥 (디자인 시스템 5절)
+   · 줄 길이: 한글 본문은 한 줄 45자 안팎까지
+   · 휴대폰에서 누르는 것은 높이 40px 넘게 */
+footer p, .privacy, .sec-note, .ds-mkt-lead, .limits li { max-width: 46em; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) {
+  .navback, .toplink, .ds-hub-chip, .linkbtn { min-height: 40px; display: inline-flex; align-items: center; }
+  .ds-hub-chip { height: 40px; }
+}
+
+/* 바깥 링크 ↗ 를 붙이지 않는 것: 카드·미리보기·로고처럼 덩어리로 누르는 것 */
+/* 본체 규칙이 :not() 여섯 개로 우선순위가 높아 !important 로 누른다 */
+a.card[target="_blank"]::after, a.peek[target="_blank"]::after, a.brand[target="_blank"]::after { content: none !important; }
+
+/* 휴대폰: 문장 안 링크도 누르는 높이 40px. 줄 사이는 그대로 두고 누르는 자리만 넓힌다 (2026-11-28) */
+@media(max-width:720px){
+  .row dd a, .sec-note a, .privacy a, .foot-hint a, p.sec-note a, .wrap p a, .wrap li a, .small-limits a{padding:13px 0}
+}
+
+/* 하는 것 / 안 하는 것 (2026-11-29) — 상태색(노랑·빨강) 상자 대신 아이콘과 제목으로 구분한다.
+   색은 진짜 상태(오류·경고·완료)에만 쓴다. 본체 후보 R-037. */
+.ds-scope { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--sp-4); }
+.ds-scope-item { min-width: 0; padding: var(--sp-5) var(--sp-6); background: var(--surface);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-lg); }
+.ds-scope-item h3 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-3);
+  font-size: var(--fs-subhead); font-weight: var(--fw-bold); line-height: var(--lh-tight); color: var(--text-primary); }
+.ds-scope-item h3 i { font-size: 20px; color: var(--accent-strong); }
+.ds-scope-item ul { margin: 0; padding-left: 18px; font-size: var(--fs-body); line-height: 1.9; color: var(--text-secondary); }
+.ds-scope-item li { max-width: none; }
+.ds-scope-item.is-dont { background: var(--surface-sunken); border-color: var(--border); }
+.ds-scope-item.is-dont h3, .ds-scope-item.is-dont h3 i { color: var(--text-secondary); }
+
+/* 제목 정렬 (2026-11-29)
+   · 머리(h1)와 마무리 띠는 가운데. 그 사이 섹션 제목은 그 쪽의 본문을 따른다 — 본문이 왼쪽이면 제목도 왼쪽.
+   · 긴 안내 글은 가운데 정렬하지 않는다(가운데는 두 줄 이하에만). */
+.ds-mkt-section.is-left .ds-mkt-h2, .ds-mkt-section.is-left .ds-mkt-lead { text-align: left; margin-left: 0; }
+p.sec-note, p.method { text-align: left; }
+
+/* 마무리 띠 (2026-11-29) — 제목은 섹션 제목과 같은 크기(쪽의 머리 제목보다 크지 않게), 휴대폰 여백은 섹션과 같이 줄인다. 본체 후보 R-039 · R-041 */
+.ds-cta-band h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -0.8px; }
+@media (max-width: 640px) { .ds-cta-band { padding: 56px 20px; } }
+
+/* 전후 그림 (관리 기록, 2026-11-30) — 고친 것 아래에 「전 / 후」 두 장을 나란히. 그림은 실제 옛 배포본을 띄워 같은 자리를 찍은 것.
+   ·  .ds-ba            : 두 칸, 같은 크기
+   ·  .ds-ba.is-length  : 쪽 길이를 비교할 때 — 같은 배율로 줄여 길이 차이가 보이게 */
+.ds-ba { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin: var(--sp-3) 0 var(--sp-2); }
+.ds-ba figure { margin: 0; min-width: 0; }
+.ds-ba img { display: block; width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); }
+.ds-ba figcaption { margin-top: var(--sp-1); font-size: var(--fs-footnote); color: var(--text-tertiary); }
+.ds-ba figure figcaption > b { display: inline; color: var(--text-primary); font-weight: var(--fw-medium); margin-right: 4px; }
+.ds-ba.is-length { grid-template-columns: repeat(2, minmax(0, 120px)); align-items: start; }
+@media (max-width: 560px) { .ds-ba { gap: var(--sp-2); } }
+
+/* 이 사이트의 디자인 기준 (관리 기록, 2026-11-30) — 원칙 · 색 · 재는 기준을 한 덩어리로.
+   색 칸의 숫자는 흰 바탕 위 글자 대비. 「지금」 칸은 가장 최근 점검 결과. */
+.ds-std { display: grid; gap: var(--sp-4); }
+.ds-std-rules { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; gap: var(--sp-2); }
+.ds-std-rules li { counter-increment: r; display: grid; grid-template-columns: 24px 1fr; gap: 0 var(--sp-2); font-size: var(--fs-body); line-height: 1.65; color: var(--text-secondary); }
+.ds-std-rules li::before { content: counter(r); font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-tertiary); padding-top: 3px; }
+.ds-std-rules b { color: var(--text-primary); font-weight: var(--fw-medium); }
+.ds-std-colors { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-2); }
+.ds-std-color { display: grid; grid-template-columns: 28px 1fr; gap: 2px var(--sp-2); align-items: center; padding: var(--sp-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.ds-std-color i { grid-row: span 2; width: 28px; height: 28px; border-radius: var(--radius-sm); }
+.ds-std-color b { font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--text-primary); }
+.ds-std-color span { font-size: var(--fs-footnote); color: var(--text-tertiary); }
+.ds-std-table { width: 100%; word-break: keep-all; border-collapse: collapse; font-size: var(--fs-caption); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.ds-std-table th, .ds-std-table td { padding: 10px 12px; text-align: left; border-top: 1px solid var(--border); vertical-align: top; }
+.ds-std-table thead th { border-top: 0; font-weight: var(--fw-medium); color: var(--text-tertiary); background: var(--surface-sunken); }
+.ds-std-table td:first-child { color: var(--text-primary); }
+.ds-std-table td { color: var(--text-secondary); }
+.ds-std-table .ok { color: var(--success-strong); font-weight: var(--fw-medium); white-space: nowrap; }
+.ds-std-note { margin: 0; max-width: 46em; font-size: var(--fs-caption); color: var(--text-tertiary); }
+@media (max-width: 560px) { .ds-std-table th, .ds-std-table td { padding: 10px; } .ds-std-table td:first-child { width: 34%; } }
+
+
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:var(--font-sans);line-height:var(--lh-body);word-break:keep-all}
+*{box-sizing:border-box} img{max-width:100%;display:block}
+.mocknote{background:var(--text-primary);color:var(--surface);font-size:var(--fs-footnote);text-align:center;padding:var(--sp-2) var(--sp-4)}
+.mocknote a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 var(--sp-6)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--sp-5);border-radius:var(--radius-md);font-weight:var(--fw-medium);text-decoration:none;border:1px solid var(--border-strong);color:var(--text-primary);background:var(--surface)}
+.btn.pri{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
+.shot{border:1px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface);overflow:hidden}
+.todo{border:1px dashed var(--border-strong);border-radius:var(--radius-md);padding:var(--sp-3) var(--sp-4);color:var(--text-tertiary);font-size:var(--fs-caption);background:var(--surface-sunken)}
+.sec{padding:var(--sp-12) 0} .sec h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.6px;margin:0 0 var(--sp-2)} .sec .lead{color:var(--text-secondary);margin:0 0 var(--sp-6);max-width:40em}
+.num{font-variant-numeric:tabular-nums}
+@media(max-width:560px){.w{padding:0 var(--sp-4)}}
+
+.bh{padding:var(--sp-12) 0 var(--sp-8)}
+.bh h1{font-size:clamp(40px,8.4vw,104px);line-height:1.08;letter-spacing:-.04em;margin:0 0 var(--sp-6);font-weight:var(--fw-bold)}
+.bh .row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--sp-6);flex-wrap:wrap}
+.bh p{color:var(--text-secondary);font-size:var(--fs-subhead);margin:0;max-width:26em}
+.acts{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.wide{max-width:1200px;margin:0 auto;padding:0 var(--sp-6) var(--sp-12)}
+.cap{font-size:var(--fs-caption);color:var(--text-tertiary);margin-top:var(--sp-2)}
+.scene{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--sp-10);align-items:center;padding:var(--sp-12) 0;border-top:1px solid var(--border)}
+.scene.flip>div:first-child{order:2}
+.scene .n{font-family:var(--font-mono);font-size:var(--fs-caption);color:var(--text-tertiary)}
+.scene h2{font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.8px;margin:var(--sp-2) 0 var(--sp-3)}
+.scene p{color:var(--text-secondary);margin:0 0 var(--sp-4)} .scene a{color:var(--accent-strong);font-weight:var(--fw-medium)}
+.dont{background:var(--text-primary);color:var(--surface);padding:var(--sp-12) 0}
+.dont h2{font-size:clamp(28px,5vw,56px);letter-spacing:-.03em;line-height:1.15;margin:0 0 var(--sp-8)}
+.dont ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-5)}
+.dont li{border-top:1px solid var(--text-tertiary);padding-top:var(--sp-3);font-size:var(--fs-subhead)} .dont li span{display:block;font-size:var(--fs-caption);opacity:.75;margin-top:var(--sp-1)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);align-items:start}
+.ba figure{margin:0} .ba figcaption{font-size:var(--fs-caption);color:var(--text-tertiary);margin-top:var(--sp-2)} .ba figcaption b{color:var(--text-primary);margin-right:var(--sp-1)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-10);padding:var(--sp-12) 0;border-top:1px solid var(--border);align-items:start}
+.work h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.5px;margin:var(--sp-2) 0 var(--sp-3)}
+.work .big{font-size:clamp(44px,7vw,84px);font-weight:var(--fw-bold);letter-spacing:-.04em;line-height:1;margin:var(--sp-5) 0 var(--sp-2)}
+.work .tag{font-size:var(--fs-caption);color:var(--text-tertiary)} .work p{color:var(--text-secondary);margin:0 0 var(--sp-3)}
+.phone{max-width:230px}
+.crop{aspect-ratio:4/3} .crop img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ds-steps.st4{grid-template-columns:repeat(4,1fr)}
+.end{padding:var(--sp-12) 0;border-top:1px solid var(--border)} .end h2{font-size:clamp(36px,7vw,88px);letter-spacing:-.04em;line-height:1.08;margin:0 0 var(--sp-6)}
+@media(max-width:820px){.scene,.work{grid-template-columns:1fr;gap:var(--sp-5)}.scene.flip>div:first-child{order:0}.dont ul{grid-template-columns:1fr}.ds-steps.st4{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ds-steps.st4{grid-template-columns:1fr}.wide{padding:0 var(--sp-4) var(--sp-10)}}
+</style></head><body><p class="mocknote">리플로 홈 시안이에요. 실제 사이트가 아니에요. 문장은 지금 사이트 글을 옮겼고, 새로 쓴 곳은 리플로 세션에서 다듬어요. · <a href="a.html">시안 A 보기</a></p><header class="ds-site-nav"><a class="brand" href="#"><span class="mark">R</span>리플로</a><nav aria-label="메뉴"><a href="#">무료 도구</a><a href="#">만든 것</a><a href="#">관리 기록</a></nav><a class="ds-site-nav-cta" href="#contact">맡기기 문의</a></header><main>
+<section class="w bh"><h1>사람 하나 빠져도<br>안쪽 일이 돌아가게</h1><div class="row"><p>한 사람이 여러 일을 맡고 있는 회사에서 자주 끊기는 곳을 정리해요. 사장님은 영업에 집중하시도록.</p><div class="acts"><a class="btn pri" href="#contact">맡기기 문의</a><a class="btn" href="#">무료 도구 써 보기</a></div></div></section>
+<div class="wide"><div class="shot"><img src="img/weekly-screen.jpg" alt="팀 업무 화면. 예시 데이터"></div><p class="cap">팀 업무 화면 · 예시 데이터 · 눌러서 써 보기</p></div>
+<div class="w">
+<section class="scene"><div><span class="n">이런 순간 1</span><h2>못 끝낸 일이 몇 주째 밀리는지 안 보여요</h2><p>주간 보고 양식을 그대로 열어, 밀린 일이 몇 주째인지 보여 주는 화면이에요.</p><a href="#">팀 업무 화면 · 바로 써 보기 ›</a></div><div class="shot"><img src="img/hero-weekly.jpg" alt="팀 업무 화면"></div></section>
+<section class="scene flip"><div><span class="n">이런 순간 2</span><h2>직원이 갑자기 그만뒀는데 관리자 계정을 아무도 몰라요</h2><p>시스템·계정·맡긴 업체·반복 업무를 한 장으로 정리해 둬요.</p><a href="#">업무 인수인계서 양식 · 엑셀 ›</a></div><div class="shot"><img src="img/preview-handover-access.jpg" alt="인수인계서 양식"></div></section>
+<section class="scene"><div><span class="n">이런 순간 3</span><h2>매주 손으로 만드는 이 파일, 자동화될까요?</h2><p>하는 일을 한두 줄 적어 보내 주세요. 되는지와 범위를 먼저 답해요.</p><a href="#">내 파일, 자동화될까 · 검토는 무료 ›</a></div><div class="shot"><img src="img/preview-weekly-report.jpg" alt="주간 업무 보고 양식"></div></section>
+</div>
+<section class="dont"><div class="w"><h2>먼저, 맡지 않는 일부터</h2><ul><li>인사·급여·세무<span>전문가의 일이에요</span></li><li>남이 만든 시스템의 장애를 직접 고치기<span>업체에 무엇을 요청할지는 정리해 드려요</span></li><li>비밀번호를 받아 보관하기<span>어디에 있는지만 적어 둬요</span></li></ul></div></section>
+<div class="w">
+<section class="work"><div><span class="tag">화면 개편 · 개인 프로젝트 · 화면은 체험판 데이터</span><h3>「숫자가 많아 눈에 안 들어온다」는 의견에서 시작했어요</h3><p>의견을 듣고, 다른 앱을 조사하고, 홈을 핵심만 남겨 다시 짰어요.</p><div class="big num">3.3 → 1.9</div><p>홈 화면 길이(화면 수) · 보이는 숫자 76 → 37개</p><a href="#" style="color:var(--accent-strong);font-weight:var(--fw-medium)">과정 보기 ›</a></div>
+<div class="ba"><figure><div class="shot phone"><img src="img/ledger-before.webp" alt="고치기 전 가계부 홈"></div><figcaption><b>전</b>숫자 76개</figcaption></figure><figure><div class="shot phone"><img src="img/ledger-after.webp" alt="고친 뒤 가계부 홈"></div><figcaption><b>후</b>숫자 37개</figcaption></figure></div></section>
+<section class="work"><div><span class="tag">사이트 관리 · 이 사이트</span><h3>만든 뒤에도 같은 기준으로 재서 관리해요</h3><p>글자 대비, 누르는 크기, 줄 길이를 숫자로 재고, 고친 것은 전후 그림으로 남겨요.</p><div class="big num">17쪽</div><p>배포 전마다 모두 재서 확인</p><a href="#" style="color:var(--accent-strong);font-weight:var(--fw-medium)">사이트 관리 기록 ›</a></div>
+<div class="ba"><figure><div class="shot crop"><img src="img/1125-home-before.webp" alt="고치기 전 첫 화면"></div><figcaption><b>전</b>글만 있는 머리말</figcaption></figure><figure><div class="shot crop"><img src="img/1125-home-after.webp" alt="고친 뒤 첫 화면"></div><figcaption><b>후</b>머리말 옆에 실제 화면</figcaption></figure></div></section>
+<section class="sec" style="border-top:1px solid var(--border)"><h2>쓰는 날까지 함께</h2><p class="lead">무엇이 어디에 있는지 적어 두는 것부터 해요. 되풀이되는 일은 자동으로, 그 뒤로는 매달 굴려요.</p><ol class="ds-steps st4"><li><b>하는 일을 한두 줄 적어 보내요</b><span>파일은 없어도 돼요. 붙이실 때는 개인정보를 가리고 보내 주세요.</span></li><li><b>되는지와 범위를 먼저 답해요</b><span>검토는 무료예요. 안 되는 일은 안 된다고 말씀드려요.</span></li><li><b>범위를 같이 정한 뒤에 만들어요</b><span>정하지 않은 일을 먼저 시작하지 않아요.</span></li><li><b>그 뒤로는 매달 굴려요</b><span>바뀐 것을 반영해 매달 최신으로 유지해요.</span></li></ol></section>
+<section class="end" id="contact"><h2>어디서부터 정리할지<br>같이 봐요</h2><div class="acts"><a class="btn pri" href="#">맡기기 문의</a><a class="btn" href="#">reflo2026@naver.com</a></div></section>
+</div></main><footer class="ds-site-foot"><div class="ds-site-foot-in"><div class="sf-about"><p class="sf-name">리플로 Reflo</p><p>작은 회사의 업무 양식과 반복 업무를 정리해요. 사업자등록을 한 개인사업자가 운영해요.</p></div><div><p class="sf-h">둘러보기</p><ul><li><a href="#">무료 도구</a></li><li><a href="#">만든 것</a></li><li><a href="#">사이트 관리 기록</a></li></ul></div><div><p class="sf-h">운영 노트</p><ul><li><a href="#">블로그</a></li><li><a href="#">인스타그램</a></li></ul></div><div><p class="sf-h">문의</p><ul><li><a href="#contact">맡기기 문의</a></li><li><a href="#">reflo2026@naver.com</a></li></ul></div></div></footer></body></html>
