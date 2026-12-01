@@ -1,0 +1,20 @@
+/* 견본 테마 — 온결 인테리어 (가상 회사, 2026-12-01)
+   tokens.css 다음에 불러온다. 뼈대(간격·모서리·글자 단계·접근성)는 그대로, 색만 바꾼다.
+   얼굴: 따뜻한 오크 나무 + 먹색. 강조색은 하나(오크). */
+:root {
+  --accent:         #8a5a2b;
+  --accent-hover:   #774c22;
+  --accent-pressed: #643f1b;
+  --accent-bg:      #f4ece3;
+  --accent-strong:  #74471f;
+  --on-accent:      #ffffff;
+  --text-primary:   #24211d;
+  --text-secondary: #55504a;
+  --text-tertiary:  #6b645c;
+  --bg:             #faf8f4;
+  --surface:        #ffffff;
+  --surface-sunken: #f3efe8;
+  --border:         #e8e2d8;
+  --border-strong:  #d3cabd;
+  --shadow-focus:   0 0 0 3px rgba(138,90,43,0.35);
+}
