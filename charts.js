@@ -6,6 +6,8 @@
      YB.spark("#el", [값...])
      YB.donut("#el", [{label,value,color}])
      YB.bars("#el", [{k, value, v, color}])
+     YB.dots("#el", {value, unit, total, cols, label, unitLabel, restLabel})   단위 점 그래프 (R-044)
+     YB.grow("#el")   처음 보일 때 한 번 자라는 등장 (R-045). 막대·선·점 그래프 모두
    ============================================================ */
 (function () {
   var NS = "http://www.w3.org/2000/svg";
@@ -45,7 +47,7 @@
       if (o.area && series.length === 1) {
         svg.appendChild(el("path", { d: d + "L" + X(s.values.length - 1) + " " + Y(ymin) + "L" + X(0) + " " + Y(ymin) + "Z", fill: "var(--accent-bg)", stroke: "none" }));
       }
-      svg.appendChild(el("path", { d: d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round" }));
+      svg.appendChild(el("path", { d: d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", pathLength: 1, class: "yb-line" }));
       svg.appendChild(el("circle", { cx: X(s.values.length - 1), cy: Y(s.values[s.values.length - 1]), r: 3.4, fill: col }));
     });
     var cx = el("line", { x1: 0, y1: pt, x2: 0, y2: H - pb, stroke: "var(--border-strong)", "stroke-width": 1, opacity: 0 }); svg.appendChild(cx);
@@ -107,5 +109,33 @@
     }).join("") + "</div>";
   }
 
-  window.YB = { line: line, spark: spark, donut: donut, bars: bars };
+  /* 단위 점 그래프 (R-044)
+     o.value 값 · o.unit 점 하나의 값(딱 떨어지게: 1·10·100…) · o.total 점 개수(최대 100) · o.cols 한 줄 점 수(기본 10)
+     o.label 스크린리더 문장 앞부분(예: "목표 500만 원 중 184만 원") · o.unitLabel 범례(예: "10만 원") · o.restLabel(예: "남은 목표")
+     점은 내림으로 센다(184 → 18개). 정확한 값과 전체 값은 카드 글자로 따로 쓴다. */
+  function dots(target, o) {
+    o = o || {}; var h = host(target); if (!h) return;
+    var unit = o.unit || 1, total = Math.min(100, Math.max(1, o.total || 10));
+    var on = Math.max(0, Math.min(total, Math.floor((o.value || 0) / unit))), s = "";
+    for (var i = 0; i < total; i++) s += i < on ? '<i class="on" style="--i:' + i + '"></i>' : "<i></i>";
+    var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+    var said = (o.label ? o.label + ". " : "") + (o.unitLabel || unit) + " 단위 점 " + total + "개 중 " + on + "개";
+    h.innerHTML = '<div class="ds-dots" role="img" aria-label="' + esc(said) + '" style="--cols:' + (o.cols || 10) + ";--n:" + Math.max(1, on) + '">' + s + "</div>" +
+      '<div class="ds-dots-legend" aria-hidden="true"><span><i class="on"></i>' + (o.unitLabel || unit) + "</span><span><i></i>" + (o.restLabel || "남은 몫") + "</span></div>";
+  }
+
+  /* 등장 움직임 (R-045) — 화면에 처음 보일 때 한 번만. 다시 스크롤해 들어와도 다시 하지 않는다.
+     움직임을 줄이는 설정이면 아무것도 하지 않는다(바로 마지막 모양). 값 글자는 처음부터 문서에 있다. */
+  function grow(target) {
+    var h = host(target); if (!h) return;
+    if (!window.IntersectionObserver || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    h.classList.add("is-wait");
+    var ob = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      ob.disconnect(); h.classList.remove("is-wait"); h.classList.add("is-grow");
+    }, { threshold: 0.3 });
+    ob.observe(h);
+  }
+
+  window.YB = { line: line, spark: spark, donut: donut, bars: bars, dots: dots, grow: grow };
 })();

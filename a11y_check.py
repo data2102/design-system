@@ -56,6 +56,7 @@ PAIRS = [
     ("warning-strong", "warning-bg", 4.5, "경고 배지 글자"),
     ("accent-strong", "surface", 3.0, "링크/액센트(UI 3:1)"),
     ("accent", "surface", 3.0, "액센트 경계(UI)"),
+    ("viz-1", "surface", 3.0, "차트 채운 막대·점(그래픽 3:1)"),
 ]
 
 
