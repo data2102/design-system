@@ -326,6 +326,43 @@
 - 격자 `--border`(옅게), 선 `--accent`, 영역 `--accent-bg`, 끝점 `--accent` 강조. 축 라벨은 `--text-tertiary` 12px.
 - 여러 계열이면 선마다 `--viz-N` + 범례. **색만으로 구분 금지** — 필요 시 점선/마커 병행.
 
+### 단위 점 그래프 (R-044)
+
+「얼마나 되나」를 셀 수 있는 개수로 보여 준다. 축·눈금 없이 큰 숫자 하나와 결론 하나. 예: 목표 중 모은 돈, 예산 중 쓴 돈, 목표 건수 중 처리한 건수.
+
+```html
+<div class="ds-card ds-dots-card">
+  <div class="k">여행 통장</div>
+  <div class="value">184만 원<small>/ 500만</small></div>
+  <div class="sub">목표까지 316만 원</div>
+  <div id="saved"></div>
+</div>
+<script>
+  YB.dots("#saved", { value: 184, unit: 10, total: 50, label: "목표 500만 원 중 184만 원", unitLabel: "10만 원", restLabel: "남은 목표" });
+  YB.grow("#saved");   // 선택: 처음 보일 때 채운 점이 차례로 켜짐
+</script>
+```
+- 채운 점(`--viz-1`) = 값, 빈 테두리(`--text-disabled`) = 남은 기준. 채움과 빈 테두리로 **모양이 달라** 색을 못 봐도 구분된다.
+- **점 하나의 값은 딱 떨어지게**(1 · 10 · 100 …). 점은 **내림**으로 센다(184 → 18개). 반만 찬 점은 쓰지 않는다.
+- **정확한 값과 전체 값은 반드시 글자로**(`.value`, `<small>`). 점은 보조다 — 그래서 빈 테두리가 옅어도 정보가 빠지지 않는다.
+- 점은 100개(10×10)까지. 넘으면 단위를 키운다. 한 줄 점 수는 `cols`(기본 10).
+- 스크린리더: 격자는 `role="img"` + 문장 한 줄(`YB.dots` 가 `label` 로 만든다). 범례는 `aria-hidden`.
+- JS 없이 쓸 때: `<div class="ds-dots" role="img" aria-label="…" style="--cols:10">` 안에 `<i class="on"></i>` × 채운 수, `<i></i>` × 나머지. 범례는 `.ds-dots-legend`.
+
+### 차트 등장 움직임 (R-045)
+
+막대·선·점이 **처음 보일 때 한 번** 0에서 자란다. 「값이 이만큼」을 보여 주는 움직임이라 장식이 아니다.
+
+```html
+<div class="ds-bars" id="spend">…</div>
+<script>YB.grow("#spend");</script>
+```
+- 시간 `--dur-slow`(320ms) · `--ease-out`. 막대는 왼쪽에서 자라고(`.ds-bars` · `.yb-bar`), 선은 왼쪽→오른쪽으로 그려지고(`YB.line` 의 선), 점 그래프는 채운 점이 차례로 켜진다.
+- 한 번만. 스크롤로 다시 들어와도, 탭을 바꿔도 다시 하지 않는다. 값이 바뀔 때(필터 등)는 지금처럼 `--dur-base` 전환.
+- **값 글자는 처음부터 문서에 있다.** 움직이는 것은 막대·선·점뿐.
+- `prefers-reduced-motion` 이면 `YB.grow` 가 아무것도 하지 않는다(바로 마지막 모양). JS 가 없어도 다 보인다(`.is-wait` 는 JS 가 붙인다).
+- 하지 않는 것: 숫자 세어 올라가기(count-up), 막대마다 시간차 바운스, 그라디언트 막대·빛 번짐.
+
 ---
 
 ## 마케팅 · 사이트 틀 (`marketing.css`)
