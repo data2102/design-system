@@ -188,6 +188,30 @@
     </svg>
   </div>
 
+  <h2>단위 점 그래프 · 차트 등장 (R-044 · R-045)</h2>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(16rem, 1fr)); gap:var(--sp-4);">
+    <div class="ds-card ds-dots-card">
+      <div class="k">여행 통장</div>
+      <div class="value">184만 원<small>/ 500만</small></div>
+      <div class="sub">목표까지 316만 원</div>
+      <div id="sc-dots"></div>
+    </div>
+    <div class="ds-card">
+      <div class="ds-bars" id="sc-grow">
+        <div class="ds-bar-row"><span class="k">식비</span><span class="ds-bar-track"><span class="ds-bar-fill" style="width:72%"></span></span><span class="v">72만</span></div>
+        <div class="ds-bar-row"><span class="k">주거</span><span class="ds-bar-track"><span class="ds-bar-fill" style="width:55%"></span></span><span class="v">55만</span></div>
+        <div class="ds-bar-row"><span class="k">교통</span><span class="ds-bar-track"><span class="ds-bar-fill" style="width:18%"></span></span><span class="v">18만</span></div>
+        <div class="ds-bar-row"><span class="k">여가</span><span class="ds-bar-track"><span class="ds-bar-fill" style="width:31%"></span></span><span class="v">31만</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="charts.js"></script>
+  <script>
+    YB.dots("#sc-dots", { value: 184, unit: 10, total: 50, label: "목표 500만 원 중 184만 원", unitLabel: "10만 원", restLabel: "남은 목표" });
+    YB.grow("#sc-dots");
+    YB.grow("#sc-grow");
+  </script>
+
 </div>
 </body>
 </html>

@@ -92,6 +92,15 @@
 .yb-bar .track { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
 .yb-bar .fill { height: 100%; border-radius: var(--radius-pill); background: var(--viz-1); }
 .yb-bar .v { width: 52px; text-align: right; color: var(--text-tertiary); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+/* 등장 움직임 (R-045) — YB.grow 가 붙인다. 키프레임은 components.css */
+.is-wait .yb-bar .fill { transform: scaleX(0); }
+.is-grow .yb-bar .fill { transform-origin: left center; animation: ds-grow-x var(--dur-slow) var(--ease-out) both; }
+.is-wait .yb-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-grow .yb-line { stroke-dasharray: 1; animation: ds-draw var(--dur-slow) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .is-wait .yb-bar .fill, .is-grow .yb-bar .fill { transform: none; animation: none !important; }
+  .is-wait .yb-line, .is-grow .yb-line { stroke-dasharray: none; stroke-dashoffset: 0; animation: none !important; }
+}
 .yb-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: var(--fs-footnote); color: var(--text-secondary); margin-top: 12px; }
 .yb-legend .i { display: inline-flex; align-items: center; gap: 6px; }
 .yb-legend .sw { width: 10px; height: 10px; border-radius: 3px; }

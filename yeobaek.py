@@ -499,6 +499,38 @@ COMPONENTS = r"""
 .ds-bar-fill { display:block; height:100%; border-radius:var(--radius-pill); background:var(--viz-1); transition:width var(--dur-base) var(--ease-standard); }
 .ds-bar-row .v { width:28px; text-align:right; color:var(--text-tertiary); font-variant-numeric:tabular-nums; flex-shrink:0; }
 
+/* ---- 단위 점 그래프 (R-044) ----------------------------- */
+/* 큰 숫자 하나 → 점 격자 → 범례 한 줄. 채운 점 = 값, 빈 테두리 = 남은 기준.
+   점은 내림으로 센다. 정확한 값과 전체 값은 반드시 글자로도 쓴다(점은 보조). */
+.ds-dots-card .k { font-size:var(--fs-caption); color:var(--text-secondary); }
+.ds-dots-card .value { font-size:var(--fs-display); font-weight:var(--fw-bold); letter-spacing:var(--ls-tight);
+  line-height:var(--lh-tight); color:var(--text-primary); font-variant-numeric:tabular-nums; margin:var(--sp-1) 0; }
+.ds-dots-card .value small { font-size:var(--fs-subhead); font-weight:var(--fw-medium); color:var(--text-secondary); margin-left:var(--sp-1); }
+.ds-dots-card .sub { font-size:var(--fs-caption); color:var(--text-tertiary); margin-bottom:var(--sp-4); }
+.ds-dots { display:grid; grid-template-columns:repeat(var(--cols,10), var(--sp-3)); gap:var(--sp-2); margin-bottom:var(--sp-4); }
+.ds-dots i, .ds-dots-legend i { display:block; width:var(--sp-3); height:var(--sp-3); border-radius:50%;
+  box-sizing:border-box; border:2px solid var(--text-disabled); background:transparent; }
+.ds-dots i.on, .ds-dots-legend i.on { background:var(--viz-1); border-color:var(--viz-1); }
+.ds-dots-legend { display:flex; flex-wrap:wrap; gap:var(--sp-4); font-size:var(--fs-footnote); color:var(--text-secondary); }
+.ds-dots-legend span { display:inline-flex; align-items:center; gap:var(--sp-1); }
+.ds-dots-legend i { width:var(--sp-2); height:var(--sp-2); }
+
+/* ---- 차트 등장 움직임 (R-045) --------------------------- */
+/* 처음 보일 때 한 번만. JS(YB.grow)가 .is-wait → .is-grow 로 바꾼다. JS 가 없으면 그냥 다 보인다.
+   값 글자는 움직이지 않는다. 숫자 세어 올라가기(count-up)·바운스는 쓰지 않는다. */
+.is-wait .ds-bar-fill { transform:scaleX(0); }
+.is-wait .ds-dots i.on { opacity:0; }
+.is-grow .ds-bar-fill { transform-origin:left center; animation:ds-grow-x var(--dur-slow) var(--ease-out) both; }
+.is-grow .ds-dots i.on { animation:ds-fade var(--dur-slow) var(--ease-out) both; }
+/* 채운 점이 차례로: --i(순서)·--n(채운 점 수)을 주면 --dur-slow 안에 나눠서 켜진다. 없으면 한꺼번에 */
+.is-grow .ds-dots i.on { animation-delay:calc(var(--dur-slow) * var(--i,0) / var(--n,1)); }
+@keyframes ds-grow-x { from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes ds-draw   { from{ stroke-dashoffset:1; } to{ stroke-dashoffset:0; } }
+@media (prefers-reduced-motion:reduce) {
+  .is-wait .ds-bar-fill, .is-grow .ds-bar-fill { transform:none; animation:none !important; }
+  .is-wait .ds-dots i.on, .is-grow .ds-dots i.on { opacity:1; animation:none !important; }
+}
+
 /* ---- 범례 (Legend) ------------------------------------- */
 .ds-legend { display:flex; flex-wrap:wrap; gap:12px; font-size:var(--fs-footnote); color:var(--text-secondary); }
 .ds-legend .item { display:inline-flex; align-items:center; gap:6px; }
@@ -613,6 +645,15 @@ DASHBOARD = r"""
 .yb-bar .track { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
 .yb-bar .fill { height: 100%; border-radius: var(--radius-pill); background: var(--viz-1); }
 .yb-bar .v { width: 52px; text-align: right; color: var(--text-tertiary); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+/* 등장 움직임 (R-045) — YB.grow 가 붙인다. 키프레임은 components.css */
+.is-wait .yb-bar .fill { transform: scaleX(0); }
+.is-grow .yb-bar .fill { transform-origin: left center; animation: ds-grow-x var(--dur-slow) var(--ease-out) both; }
+.is-wait .yb-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.is-grow .yb-line { stroke-dasharray: 1; animation: ds-draw var(--dur-slow) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .is-wait .yb-bar .fill, .is-grow .yb-bar .fill { transform: none; animation: none !important; }
+  .is-wait .yb-line, .is-grow .yb-line { stroke-dasharray: none; stroke-dashoffset: 0; animation: none !important; }
+}
 .yb-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: var(--fs-footnote); color: var(--text-secondary); margin-top: 12px; }
 .yb-legend .i { display: inline-flex; align-items: center; gap: 6px; }
 .yb-legend .sw { width: 10px; height: 10px; border-radius: 3px; }
@@ -692,6 +733,8 @@ CHARTS_JS = r"""
      YB.spark("#el", [값...])
      YB.donut("#el", [{label,value,color}])
      YB.bars("#el", [{k, value, v, color}])
+     YB.dots("#el", {value, unit, total, cols, label, unitLabel, restLabel})   단위 점 그래프 (R-044)
+     YB.grow("#el")   처음 보일 때 한 번 자라는 등장 (R-045). 막대·선·점 그래프 모두
    ============================================================ */
 (function () {
   var NS = "http://www.w3.org/2000/svg";
@@ -731,7 +774,7 @@ CHARTS_JS = r"""
       if (o.area && series.length === 1) {
         svg.appendChild(el("path", { d: d + "L" + X(s.values.length - 1) + " " + Y(ymin) + "L" + X(0) + " " + Y(ymin) + "Z", fill: "var(--accent-bg)", stroke: "none" }));
       }
-      svg.appendChild(el("path", { d: d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round" }));
+      svg.appendChild(el("path", { d: d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round", pathLength: 1, class: "yb-line" }));
       svg.appendChild(el("circle", { cx: X(s.values.length - 1), cy: Y(s.values[s.values.length - 1]), r: 3.4, fill: col }));
     });
     var cx = el("line", { x1: 0, y1: pt, x2: 0, y2: H - pb, stroke: "var(--border-strong)", "stroke-width": 1, opacity: 0 }); svg.appendChild(cx);
@@ -793,7 +836,35 @@ CHARTS_JS = r"""
     }).join("") + "</div>";
   }
 
-  window.YB = { line: line, spark: spark, donut: donut, bars: bars };
+  /* 단위 점 그래프 (R-044)
+     o.value 값 · o.unit 점 하나의 값(딱 떨어지게: 1·10·100…) · o.total 점 개수(최대 100) · o.cols 한 줄 점 수(기본 10)
+     o.label 스크린리더 문장 앞부분(예: "목표 500만 원 중 184만 원") · o.unitLabel 범례(예: "10만 원") · o.restLabel(예: "남은 목표")
+     점은 내림으로 센다(184 → 18개). 정확한 값과 전체 값은 카드 글자로 따로 쓴다. */
+  function dots(target, o) {
+    o = o || {}; var h = host(target); if (!h) return;
+    var unit = o.unit || 1, total = Math.min(100, Math.max(1, o.total || 10));
+    var on = Math.max(0, Math.min(total, Math.floor((o.value || 0) / unit))), s = "";
+    for (var i = 0; i < total; i++) s += i < on ? '<i class="on" style="--i:' + i + '"></i>' : "<i></i>";
+    var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+    var said = (o.label ? o.label + ". " : "") + (o.unitLabel || unit) + " 단위 점 " + total + "개 중 " + on + "개";
+    h.innerHTML = '<div class="ds-dots" role="img" aria-label="' + esc(said) + '" style="--cols:' + (o.cols || 10) + ";--n:" + Math.max(1, on) + '">' + s + "</div>" +
+      '<div class="ds-dots-legend" aria-hidden="true"><span><i class="on"></i>' + (o.unitLabel || unit) + "</span><span><i></i>" + (o.restLabel || "남은 몫") + "</span></div>";
+  }
+
+  /* 등장 움직임 (R-045) — 화면에 처음 보일 때 한 번만. 다시 스크롤해 들어와도 다시 하지 않는다.
+     움직임을 줄이는 설정이면 아무것도 하지 않는다(바로 마지막 모양). 값 글자는 처음부터 문서에 있다. */
+  function grow(target) {
+    var h = host(target); if (!h) return;
+    if (!window.IntersectionObserver || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    h.classList.add("is-wait");
+    var ob = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      ob.disconnect(); h.classList.remove("is-wait"); h.classList.add("is-grow");
+    }, { threshold: 0.3 });
+    ob.observe(h);
+  }
+
+  window.YB = { line: line, spark: spark, donut: donut, bars: bars, dots: dots, grow: grow };
 })();
 """
 

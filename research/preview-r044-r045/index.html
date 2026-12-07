@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미리보기 — R-044 단위 점 그래프 · R-045 차트 등장 움직임</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components.css">
+<style>
+  /* 미리보기 전용. 본체 반영 전 시안이라 이름에 pv- 를 붙였다 */
+  body { background:var(--bg); color:var(--text-primary); font-family:var(--font-sans); margin:0; }
+  .pv-page { padding:var(--sp-10) var(--sp-8); display:flex; flex-direction:column; gap:var(--sp-10); max-width:70em; }
+  .pv-head h1 { font-size:var(--fs-title); margin:0 0 var(--sp-2); }
+  .pv-head p { margin:0; color:var(--text-secondary); font-size:var(--fs-body); }
+  .pv-sec h2 { font-size:var(--fs-heading); margin:0 0 var(--sp-1); }
+  .pv-sec > p { margin:0 0 var(--sp-4); color:var(--text-secondary); font-size:var(--fs-caption); }
+  .pv-row { display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--sp-4); }
+  .pv-row.two { grid-template-columns:repeat(2, 1fr); }
+  .pv-tag { display:inline-block; font-size:var(--fs-footnote); color:var(--text-tertiary); margin-bottom:var(--sp-3); }
+  .pv-card { color:var(--text-primary); background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--sp-6); }
+  .pv-dark { background:var(--bg); padding:var(--sp-4); border-radius:var(--radius-lg); }
+
+  /* ---- R-044 단위 점 그래프 (시안: ds-dots) ---- */
+  .ds-dots-k { font-size:var(--fs-caption); color:var(--text-secondary); }
+  .ds-dots-v { font-size:var(--fs-display); font-weight:var(--fw-bold); letter-spacing:var(--ls-tight); line-height:var(--lh-tight);
+               font-variant-numeric:tabular-nums; margin:var(--sp-1) 0 var(--sp-1); }
+  .ds-dots-v small { font-size:var(--fs-subhead); font-weight:var(--fw-medium); color:var(--text-secondary); margin-left:var(--sp-1); }
+  .ds-dots-sub { font-size:var(--fs-caption); color:var(--text-tertiary); margin-bottom:var(--sp-4); }
+  .ds-dots { display:grid; grid-template-columns:repeat(var(--cols,10), var(--sp-3)); gap:var(--sp-2); margin-bottom:var(--sp-4); }
+  .ds-dots i { display:block; width:var(--sp-3); height:var(--sp-3); border-radius:50%;
+               box-sizing:border-box; border:2px solid var(--border-strong); background:transparent; }
+  .ds-dots i.on { background:var(--viz-1); border-color:var(--viz-1); }
+  .ds-dots-legend { display:flex; gap:var(--sp-4); font-size:var(--fs-footnote); color:var(--text-secondary); }
+  .ds-dots-legend span { display:inline-flex; align-items:center; gap:var(--sp-1); }
+  .ds-dots-legend i { display:block; width:var(--sp-2); height:var(--sp-2); border-radius:50%; box-sizing:border-box; border:2px solid var(--border-strong); }
+  .ds-dots-legend i.on { background:var(--viz-1); border-color:var(--viz-1); }
+
+  /* ---- R-045 막대 등장 ---- */
+  .pv-frame .ds-bar-fill { width:calc(var(--w) * var(--p)); transition:none; }
+  .pv-frame-t { font-size:var(--fs-footnote); color:var(--text-tertiary); font-variant-numeric:tabular-nums; margin-bottom:var(--sp-3); }
+  .pv-frame-t b { color:var(--text-primary); font-weight:var(--fw-medium); }
+  .pv-frame .ds-bar-row .v { width:var(--sp-10); }
+
+  .pv-rules { display:grid; grid-template-columns:repeat(2, 1fr); gap:var(--sp-4); }
+  .pv-rules ul { margin:0; padding-left:var(--sp-5); font-size:var(--fs-caption); color:var(--text-secondary); line-height:var(--lh-body); }
+  .pv-rules h3 { font-size:var(--fs-subhead); margin:0 0 var(--sp-2); }
+
+  /* 실제로 움직이는 예 (파일을 열었을 때만 보임) */
+  .pv-live .ds-bar-fill { width:0; transition:width var(--dur-slow) var(--ease-out); }
+  .pv-live.is-in .ds-bar-fill { width:var(--w); }
+  @media (prefers-reduced-motion:reduce) { .pv-live .ds-bar-fill { transition:none; } }
+</style>
+</head>
+<body>
+<main class="pv-page">
+
+  <header class="pv-head">
+    <h1>미리보기 — R-044 · R-045</h1>
+    <p>본체에 넣기 전 모양. 색·간격·글자는 지금 토큰 그대로이고, 숫자는 예시 값이다.</p>
+  </header>
+
+  <!-- ============ R-044 ============ -->
+  <section class="pv-sec">
+    <h2>R-044 단위 점 그래프</h2>
+    <p>큰 숫자 하나 → 점 격자 → 범례 한 줄. 채운 점은 값, 빈 테두리는 남은 기준. 점 하나의 값은 딱 떨어지게, 점은 내림, 정확한 값은 글자로.</p>
+    <div class="pv-row">
+      <div>
+        <span class="pv-tag">가계부 · 모은 돈 (점 50개)</span>
+        <div class="pv-card">
+          <div class="ds-dots-k">여행 통장</div>
+          <div class="ds-dots-v">184만 원<small>/ 500만</small></div>
+          <div class="ds-dots-sub">목표까지 316만 원</div>
+          <div class="ds-dots" id="d1" role="img" aria-label="목표 500만 원 중 184만 원. 10만 원 단위 점 50개 중 18개"></div>
+          <div class="ds-dots-legend"><span><i class="on"></i>10만 원</span><span><i></i>남은 목표</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="pv-tag">가계부 · 이번 달 예산 (점 20개)</span>
+        <div class="pv-card">
+          <div class="ds-dots-k">이번 달 쓴 돈</div>
+          <div class="ds-dots-v">126만 원<small>/ 200만</small></div>
+          <div class="ds-dots-sub">남은 11일, 하루 6만 7천 원까지</div>
+          <div class="ds-dots" id="d2" style="--cols:10" role="img" aria-label="예산 200만 원 중 126만 원 씀. 10만 원 단위 점 20개 중 12개"></div>
+          <div class="ds-dots-legend"><span><i class="on"></i>10만 원</span><span><i></i>남은 예산</span></div>
+        </div>
+      </div>
+      <div>
+        <span class="pv-tag">다크 테마 (.theme-dark)</span>
+        <div class="pv-dark theme-dark">
+          <div class="pv-card">
+            <div class="ds-dots-k">이번 주 처리한 자동화</div>
+            <div class="ds-dots-v">37건<small>/ 60</small></div>
+            <div class="ds-dots-sub">지난주 29건</div>
+            <div class="ds-dots" id="d3" role="img" aria-label="목표 60건 중 37건. 1건 단위 점 60개 중 37개"></div>
+            <div class="ds-dots-legend"><span><i class="on"></i>1건</span><span><i></i>남은 목표</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ R-045 ============ -->
+  <section class="pv-sec">
+    <h2>R-045 차트 등장 움직임</h2>
+    <p>화면에 처음 보일 때 한 번, 0에서 값까지 자란다(320ms, --dur-slow · --ease-out). 값 글자는 첫 장면부터 있다. 아래는 지금 있는 가로 막대(.ds-bars)를 시간별로 멈춰 찍은 모습.</p>
+    <div class="pv-row" id="frames"></div>
+  </section>
+
+  <section class="pv-sec">
+    <div class="pv-rules">
+      <div class="pv-card">
+        <h3>정하는 것</h3>
+        <ul>
+          <li>처음 보일 때 한 번만. 스크롤로 다시 들어와도 다시 하지 않는다</li>
+          <li>값 글자·스크린리더용 문장은 처음부터 문서에 있다</li>
+          <li>막대는 너비, 선은 그려지듯(왼쪽→오른쪽), 점 그래프는 채운 점이 차례로</li>
+          <li><code>prefers-reduced-motion</code>이면 바로 마지막 모양</li>
+          <li>값이 바뀔 때(필터 등)는 지금처럼 --dur-base 전환</li>
+        </ul>
+      </div>
+      <div class="pv-card">
+        <h3>하지 않는 것</h3>
+        <ul>
+          <li>숫자가 0 → 12 → 87 → 184 로 세어 올라가기 — 다 읽기 전까지 값이 바뀜</li>
+          <li>막대마다 시간차 두고 튀어 오르기(바운스)</li>
+          <li>그라디언트 막대 · 빛 번짐 — ai-tells V11</li>
+          <li>탭을 바꿀 때마다 처음부터 다시</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pv-sec">
+    <h2>움직이는 예</h2>
+    <p>이 파일을 브라우저로 열면 아래 막대가 한 번 자란다. 「다시 보기」로 반복.</p>
+    <div class="pv-row two">
+      <div class="pv-card">
+        <div class="ds-bars pv-live" id="live"></div>
+      </div>
+      <div><button class="ds-btn" type="button" id="replay">다시 보기</button></div>
+    </div>
+  </section>
+
+</main>
+<script>
+  function dots(id, total, unitVal, value) {
+    var on = Math.floor(value / unitVal), h = document.getElementById(id), s = "";
+    for (var i = 0; i < total; i++) s += '<i class="' + (i < on ? "on" : "") + '"></i>';
+    h.innerHTML = s;
+  }
+  dots("d1", 50, 10, 184);
+  dots("d2", 20, 10, 126);
+  dots("d3", 60, 1, 37);
+
+  var data = [["식비", 72, "72만"], ["주거", 55, "55만"], ["교통", 18, "18만"], ["여가", 31, "31만"]];
+  function bars(p) {
+    return data.map(function (d) {
+      return '<div class="ds-bar-row"><span class="k">' + d[0] + '</span><span class="ds-bar-track"><span class="ds-bar-fill" style="--w:' + d[1] + '%;--p:' + p + '"></span></span><span class="v">' + d[2] + '</span></div>';
+    }).join("");
+  }
+  // --ease-out cubic-bezier(0,0,0,1) 근사: 시간 t 에서의 진행
+  var frames = [["0ms", 0, "시작 — 값 글자는 이미 있다"], ["80ms", 0.82, "대부분 자람 (--ease-out: 앞에서 빠르게)"], ["320ms", 1, "끝 — 이후로 움직이지 않음"]];
+  document.getElementById("frames").innerHTML = frames.map(function (f) {
+    return '<div class="pv-card pv-frame"><div class="pv-frame-t"><b>' + f[0] + '</b> · ' + f[2] + '</div><div class="ds-bars">' + bars(f[1]) + '</div></div>';
+  }).join("");
+
+  var live = document.getElementById("live");
+  live.innerHTML = bars(1);
+  function play() { live.classList.remove("is-in"); void live.offsetWidth; requestAnimationFrame(function () { live.classList.add("is-in"); }); }
+  new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { play(); ob.disconnect(); } }).observe(live);
+  document.getElementById("replay").addEventListener("click", play);
+</script>
+</body>
+</html>

@@ -3,6 +3,13 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 단위 점 그래프 · 차트 등장 움직임 (2026-12-05, 채택 R-044 · R-045)
+근거: [`research/explainer-motion-2026-12-05.md`](research/explainer-motion-2026-12-05.md), 미리보기 [`research/preview-r044-r045/`](research/preview-r044-r045/)
+- **단위 점 그래프**(R-044): `components.css` `.ds-dots` · `.ds-dots-legend` · `.ds-dots-card`, `charts.js` `YB.dots()`. 점은 내림으로 세고 최대 100개, 정확한 값·전체 값은 글자로 함께. 스크린리더용 문장 자동
+- **차트 등장 움직임**(R-045): `charts.js` `YB.grow()` — 처음 보일 때 한 번, `--dur-slow` · `--ease-out`. 막대(`.ds-bars` · `.yb-bar`)는 자라고, `YB.line` 선은 그려지고, 점은 차례로 켜짐. `prefers-reduced-motion` 이거나 JS 가 없으면 바로 마지막 모양. 키프레임 `ds-grow-x` · `ds-draw`
+- `YB.line` 의 선에 `pathLength="1"` · `class="yb-line"` 추가(겉모습은 그대로)
+- `foundations.md` 모션·데이터 시각화, `components.md` 레시피, `showcase.html` 예시. `a11y_check.py` 에 `viz-1/surface`(그래픽 3:1) 쌍 추가
+- 기존 화면은 바뀌지 않는다 — 새 클래스와 `YB.grow` 를 부른 곳에서만 움직인다
 ### Changed — 리플로 사이트와 맞춤 (2026-11-29, 채택 R-001 · 002 · 012 · 013 · 014 · 016 · 018 · 020 · 035)
 사이트에서 먼저 쓰고 16쪽에서 확인한 것을 본체가 받아들였다. 근거: [`research/audits/refloworks-2026-11-29-전체점검.md`](research/audits/refloworks-2026-11-29-전체점검.md)
 - `marketing.css`: 알약 버튼 색 그림자 제거(R-001), 히어로·CTA 밴드 그라디언트 → 단색(R-002), 제목 한 구절 색칠 없앰(R-012), eyebrow 알약 → 글씨만, 아이콘 둥근 상자 제거(R-013)
