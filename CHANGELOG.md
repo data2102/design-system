@@ -3,6 +3,9 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 바깥 디자인 도구 2차 판단 (2026-12-08)
+- [`references.md`](references.md) 「AI 디자인 도구 — 쓸지 말지」에 무료 레포 10개 · Juice-1 판단 추가. 새로 설치할 것 없음
+- [`handoff/README.md`](handoff/README.md) 공통 규칙 6 — 바깥 도구는 이 판단표를 따르고, 표에 없으면 먼저 판단. 여백을 쓰는 프로젝트(가계부 · 의뢰 사이트들)에 같은 줄을 넣음
 ### Added — 단위 점 그래프 · 차트 등장 움직임 (2026-12-05, 채택 R-044 · R-045)
 근거: [`research/explainer-motion-2026-12-05.md`](research/explainer-motion-2026-12-05.md), 미리보기 [`research/preview-r044-r045/`](research/preview-r044-r045/)
 - **단위 점 그래프**(R-044): `components.css` `.ds-dots` · `.ds-dots-legend` · `.ds-dots-card`, `charts.js` `YB.dots()`. 점은 내림으로 세고 최대 100개, 정확한 값·전체 값은 글자로 함께. 스크린리더용 문장 자동

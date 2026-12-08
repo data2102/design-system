@@ -78,6 +78,26 @@ UI 규칙이 아니라 **분위기·이미지·색 조합**을 찾을 때. 핀�
 
 나머지(Superpowers, Karpathy Skills, GStack, 문서·영상·기억 도구)는 디자인 시스템과 관계없음. Karpathy 4원칙은 리플로 「함께 지키는 규칙」 20번에 이미 들어가 있다.
 
+### 2차 판단 (2026-12-08) — 「Claude에 붙이는 무료 레포 10개」 · Juice-1
+
+출처: 사용자가 보낸 인스타 캡처 두 장(무료 레포 10개 목록, Juice-1 소개). 글에 링크가 없어 저장소는 이름으로 찾았다 — 같은 이름이 여럿인 것(Humanizer · Ponytail · book-to-skill)은 가장 널리 쓰이는 원본으로 봤고, 글쓴이가 가리킨 것과 같은지는 **확인 못 함**. 모두 README 기준이고 코드는 열어 보지 않았다.
+
+| 도구 | 하는 일 | 여백 판단 |
+|---|---|---|
+| [unslop](https://github.com/heydamir/unslop) (CC BY 4.0) | AI 티 나는 화면 진단 → 여러 번에 나눠 고침 | **규칙만 이미 씀**(11/28, `research/ai-tells.md`). 플러그인은 설치하지 않음 — 브라우저·ffmpeg를 내려받고, 그림 생성에 바깥 유료 서비스를 쓴다 |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) | 스타일·색·글꼴 자료집 + 디자인 시스템 추천 | **여백에는 쓰지 않음**(위 1차와 같음). 프로젝트에서 「자료집으로 찾아보기만」 하는 것은 괜찮다 — 그 프로젝트의 정해진 방향과 여백 뼈대를 덮어쓰지 않는 조건 |
+| [Diagram Design](https://github.com/cathrynlavery/diagram-design) (MIT) | 말로 설명하면 HTML·SVG 도표 | **필요할 때만**(블로그·인스타 설명 그림). 쓸 때 색은 토큰으로 바꾸고, 바깥 글꼴 불러오기(Google Fonts)는 끈다. 화면 부품이 아니라 DS에 넣지 않음 |
+| [Humanizer](https://github.com/blader/humanizer) (MIT) | AI 글 패턴 26개를 찾아 다시 씀 | **쓰지 않음 — 영어 전용.** 한국어 글은 우리 말투 규칙(`design-system.md` §말투)과 `research/ai-tells.md` C1~C7로 본다(보강 후보 R-008) |
+| [Last 30 Days](https://github.com/mvanhorn/last30days-skill) (MIT) | 최근 30일 SNS 글 모아 요약 | 관계없음. 바깥 전송·키가 많다 |
+| [Scrapling](https://github.com/D4Vinci/Scrapling) (BSD-3) | 봇 차단을 우회하는 수집기 | **쓰지 않음.** 차단 우회는 사이트 약관과 부딪힌다. 레퍼런스는 직접 열어 찍는다 |
+| [book-to-skill](https://github.com/virgiliojr94/book-to-skill) (MIT) | 책·문서를 스킬로 변환 | 관계없음 |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) (MIT) | 새 코드보다 있는 코드·기본 기능 먼저 | 관계없음. 생각은 이미 같다 — 「새 부품 전에 기존 부품을 넓혀 쓸 수 있는지」(CLAUDE.md 5번) |
+| [Caveman](https://github.com/JuliusBrussee/caveman) (Apache-2.0) | 답을 줄여 토큰 아끼기 → 지금은 상업 제품 | **쓰지 않음.** 기본으로 사용 기록을 보내고, 짧은 말투는 「말하듯」 규칙과 맞지 않는다 |
+| [Superpowers](https://github.com/obra/superpowers) (MIT) | 계획 → 테스트 → 리뷰 개발 순서 | 관계없음(1차와 같음) |
+| Juice-1 ([tryjuice.ai](https://tryjuice.ai)) — 상용 | 글로 쓴 요청 → HTML 화면 생성 | **쓰지 않음.** 요청과 참고 그림을 그쪽 서버에 보내 지울 때까지 보관하고, 그림은 공개 주소가 된다 — 회사·의뢰인 자료를 넣을 수 없다. 「AI 티 없는 결과 92%」는 자사 채점 모델로 잰 숫자라 외부 검증 없음. 약관·가격·학습 사용 여부 **확인 못 함**. 써 본다면 가상의 요청으로 비교만, 사용자가 정한 뒤 |
+
+정리: 이번 목록에서 **새로 설치할 것은 없다.** 여백이 가져올 것은 이미 가져왔다(unslop 규칙 → ai-tells). 이 판단은 여백을 쓰는 모든 프로젝트에 같이 적용한다(`handoff/README.md` 공통 규칙 6).
+
 ## 학습용 메타 자료
 
 - DS 자동화 커리큘럼(Claude Code × Figma MCP) — 패스트캠퍼스 교육과정 소개서 · 같은 강사 영상 [클로드 코드 + 피그마로 일관된 디자인](https://youtu.be/cSx1GCgoCrU) → 우리 로드맵은 [`ai-workflow.md`](ai-workflow.md)
