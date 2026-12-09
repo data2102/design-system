@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>미리보기 — R-048 다크 --warm</title>
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  body { margin:0; background:var(--bg); color:var(--text-primary); font-family:var(--font-sans); }
+  .pv { display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--sp-4); padding:var(--sp-8); }
+  .pv h2 { font-size:var(--fs-subhead); margin:0 0 var(--sp-1); }
+  .pv .m { font-size:var(--fs-footnote); color:var(--text-tertiary); margin:0 0 var(--sp-4); font-variant-numeric:tabular-nums; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--sp-5); display:flex; flex-direction:column; gap:var(--sp-4); }
+  .tile { position:relative; background:var(--surface-sunken); border:1px solid var(--border); border-radius:var(--radius-md); padding:var(--sp-4); height:var(--sp-12); }
+  .kind { position:absolute; right:var(--sp-2); top:var(--sp-2); padding:var(--sp-1) var(--sp-2); border-radius:var(--radius-pill); background:var(--warm); color:var(--surface); font-size:var(--fs-footnote); font-weight:var(--fw-bold); }
+  .tile b { font-size:var(--fs-body); }
+  .txt { color:var(--warm); font-size:var(--fs-body); font-weight:var(--fw-medium); }
+  .chip { align-self:flex-start; background:var(--warm-bg); color:var(--warm); border-radius:var(--radius-pill); padding:var(--sp-1) var(--sp-3); font-size:var(--fs-caption); }
+  .sw { height:var(--sp-8); border-radius:var(--radius-sm); background:var(--warm); }
+</style></head>
+<body class="theme-dark">
+<div class="pv">
+  <section>
+    <h2>지금 (라이트 값을 물려받음)</h2>
+    <p class="m">--warm #a8522f · 딱지 글자 3.2 : 1 · 글자 3.2 : 1 ❌</p>
+    <div class="card" style="--warm:#a8522f; --warm-bg:#faece7">
+      <div class="sw"></div>
+      <div class="tile"><b>도구 이름</b><span class="kind">새로 나옴</span></div>
+      <div class="txt">따뜻한 포인트 글자</div>
+      <span class="chip">포인트 바탕 딱지</span>
+    </div>
+  </section>
+  <section>
+    <h2>A. #e0a58a (권함)</h2>
+    <p class="m">딱지 글자 8.1 : 1 · 글자 8.1 : 1 · 바탕 위 7.8 : 1 ✅ — tokens.py · examples.html 에 이미 있는 값</p>
+    <div class="card" style="--warm:#e0a58a; --warm-bg:#2a1c14">
+      <div class="sw"></div>
+      <div class="tile"><b>도구 이름</b><span class="kind">새로 나옴</span></div>
+      <div class="txt">따뜻한 포인트 글자</div>
+      <span class="chip">포인트 바탕 딱지</span>
+    </div>
+  </section>
+  <section>
+    <h2>B. #d98a68 (더 진한 주황)</h2>
+    <p class="m">딱지 글자 6.4 : 1 · 글자 6.4 : 1 · 바탕 위 6.1 : 1 ✅ — 새 값</p>
+    <div class="card" style="--warm:#d98a68; --warm-bg:#2a1c14">
+      <div class="sw"></div>
+      <div class="tile"><b>도구 이름</b><span class="kind">새로 나옴</span></div>
+      <div class="txt">따뜻한 포인트 글자</div>
+      <span class="chip">포인트 바탕 딱지</span>
+    </div>
+  </section>
+</div>
+</body></html>
