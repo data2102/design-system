@@ -126,6 +126,8 @@ TOKENS = r"""
   --accent-pressed:    #0fb9d4;
   --accent-bg:         #10313a;
   --on-accent:         #06232a;
+  --warm:              #e0a58a;   /* 다크 카드 위 글자 8.1 : 1 (R-048, 전: 라이트 값을 물려받아 3.2 : 1) */
+  --warm-bg:           #2a1c14;
 
   --text-primary:      #e6e8ee;
   --text-secondary:    #c5c9d3;

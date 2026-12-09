@@ -50,6 +50,8 @@ PAIRS = [
     ("text-tertiary", "bg", 4.5, "힌트/캡션(페이지 위)"),
     ("warm", "surface", 4.5, "따뜻한 포인트 글자"),
     ("on-accent", "warm", 4.5, "따뜻한 포인트 바탕 위 흰 글자"),
+    ("surface", "warm", 4.5, "포인트 바탕 딱지 글자(.ds-tile .kind.new)"),
+    ("warm", "warm-bg", 4.5, "포인트 연한 바탕 위 글자"),
     ("on-accent", "accent-strong", 4.5, "채운 버튼 글자"),
     ("success-strong", "success-bg", 4.5, "성공 배지 글자"),
     ("danger-strong", "danger-bg", 4.5, "위험 배지 글자"),
@@ -65,7 +67,8 @@ def run():
     light = parse_vars(css, r":root")
     dark = parse_vars(css, r"\.theme-dark[^{]*")
 
-    modes = [("라이트", light), ("다크", dark)]
+    # 다크는 다시 정하지 않은 토큰을 라이트에서 물려받는다 — 실제 CSS 와 같게 재야 빠진 값이 잡힌다(R-048)
+    modes = [("라이트", light), ("다크", {**light, **dark})]
     for path in sorted(glob.glob(os.path.join(BASE, "themes", "*.css"))):
         over = parse_vars(open(path, encoding="utf-8").read(), r":root")
         if over:  # 색을 바꾸는 테마만 (글꼴만 바꾸는 테마는 건너뜀)

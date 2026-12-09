@@ -3,6 +3,11 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Changed — 다크 테마 `--warm` (2026-12-09, 채택 R-048) — **major 후보**: 다크 화면의 포인트 색이 바뀐다
+- `tokens.css` 다크에 `--warm #e0a58a` · `--warm-bg #2a1c14` 추가. 그동안 라이트 값을 물려받아 어두운 카드 위 3.2 : 1 이었다 → 8.1 : 1. `tokens.py` · `examples.html` 에는 이미 이 값이 있었고 `tokens.css` 만 빠져 있었다
+- 실제로 고쳐지는 곳: `marketing.css` 「새로 나옴」 딱지(`.ds-tile .kind.new`) 다크 3.2 → 8.1 : 1, `--warm-bg` 딱지가 어두운 카드에 밝게 뜨던 것
+- `a11y_check.py`: 다크가 다시 정하지 않은 토큰을 라이트에서 물려받아 잰다(전에는 「토큰 없음」으로 건너뜀). `surface/warm` · `warm/warm-bg` 쌍 추가. 라이트 · 다크 · 테마 전부 통과
+- 미리보기: [`research/preview-r048/`](research/preview-r048/)
 ### Added — 바깥 디자인 도구 2차 판단 (2026-12-08)
 - [`references.md`](references.md) 「AI 디자인 도구 — 쓸지 말지」에 무료 레포 10개 · Juice-1 판단 추가. 새로 설치할 것 없음
 - [`handoff/README.md`](handoff/README.md) 공통 규칙 6 — 바깥 도구는 이 판단표를 따르고, 표에 없으면 먼저 판단. 여백을 쓰는 프로젝트(가계부 · 의뢰 사이트들)에 같은 줄을 넣음
