@@ -3,6 +3,8 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 이미지 스타일 가이드 (2026-12-09, 채택 R-050)
+- [`image-style.md`](image-style.md) — AI로 그림을 만들 때 늘 붙이는 스타일 문장(평면 · 먹색 + 강조색 하나 · 그라데이션 · 빛 번짐 · 얼굴 · 그림 속 글자 없음), 크기, 쓰는 곳 / 쓰지 않는 곳, 고르는 법. Canva · 피그마 시험 결과: [`research/image-test-2026-12-09/`](research/image-test-2026-12-09/)
 ### Changed — 다크 테마 `--warm` (2026-12-09, 채택 R-048) — **major 후보**: 다크 화면의 포인트 색이 바뀐다
 - `tokens.css` 다크에 `--warm #e0a58a` · `--warm-bg #2a1c14` 추가. 그동안 라이트 값을 물려받아 어두운 카드 위 3.2 : 1 이었다 → 8.1 : 1. `tokens.py` · `examples.html` 에는 이미 이 값이 있었고 `tokens.css` 만 빠져 있었다
 - 실제로 고쳐지는 곳: `marketing.css` 「새로 나옴」 딱지(`.ds-tile .kind.new`) 다크 3.2 → 8.1 : 1, `--warm-bg` 딱지가 어두운 카드에 밝게 뜨던 것
