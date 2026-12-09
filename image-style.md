@@ -54,3 +54,21 @@ Simple composition with lots of empty space; main subject about 60% of the frame
 2. 카드에 얹어 **나란히** 놓고 고른다(그림만 보지 않는다 — 글자와 함께 봐야 한다).
 3. 묶음은 고른 한 장을 **참고 그림**으로 넣어 나머지를 만든다(같은 화풍 유지).
 4. 점검: 그라데이션 · 빛 번짐 · 3D · 얼굴 · 그림 속 글자가 없는가, 강조색이 하나인가, 카드 글자 대비 4.5 : 1.
+
+## 7. 카드 틀 — 그림을 카드로 만들기
+
+그림을 골랐으면 [`templates/insta-card/`](templates/insta-card/) 틀로 카드를 찍는다. 글과 그림만 바꿔 넣고, 모양(크기 · 글자 단계 · 여백 · 색)은 틀이 맡는다.
+
+1. 카드 글을 json 하나에 적는다. 예시는 [`templates/insta-card/example.json`](templates/insta-card/example.json)(가계부 소개 4장).
+   - `theme` — `reflo` · `ledger`, 빼면 여백 기본. `handle` — 맨 아래 왼쪽 계정 이름
+   - 카드마다 `eyebrow`(작은 머리말) · `title`(줄바꿈은 `\n`) · `sub`(한 줄 설명) · `img`(그림 경로, json 기준) · `calc`(숫자 풀이 줄, 굵게는 `**70,900원**`, 숫자 카드만)
+   - 그림을 빼면 글만 있는 카드가 된다
+2. 찍는다:
+   ```bash
+   node templates/insta-card/render.js 카드.json 내보낼폴더
+   ```
+   `card-1.png`부터 1080 × 1350으로 나온다. 장 수가 둘 이상이면 오른쪽 아래에 `1 / 4`가 붙는다.
+3. 점검: 말투(해요체 · 느낌표 없음) · 숫자는 확인된 것만 · 그림 칸에 네모 이음새가 안 보이는가(§5).
+
+글은 글자로만 들어간다(태그는 그대로 보인다). 틀 모양을 바꾸려면 `card.html`의 토큰만 고친다 — 숫자를 직접 쓰지 않는다.
+

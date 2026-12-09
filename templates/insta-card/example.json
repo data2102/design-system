@@ -1,0 +1,11 @@
+{
+  "theme": "reflo",
+  "handle": "@reflo.note",
+  "cards": [
+    { "eyebrow": "리플로 노트 · 만든 것", "title": "정한 것은 사람이,\n만드는 것은 AI가", "sub": "규칙은 직접 정하고, 화면은 AI와 함께 만들어요.", "img": "../../research/image-bundle-2026-12-09/1-cover.png" },
+    { "eyebrow": "규칙 하나 · 하루에 쓸 돈", "title": "숫자가 어디서\n왔는지 보여 줘요", "sub": "남은 돈을 남은 날로 나누고, 100원 아래는 버려요.", "img": "../../research/image-bundle-2026-12-09/2-split.png",
+      "calc": "남은 돈 780,100원 ÷ 남은 11일 = 70,918원\n→ 하루에 쓸 수 있는 돈 **70,900원**" },
+    { "eyebrow": "고친 기록", "title": "보름 남짓,\n40번 넘게 고쳤어요", "sub": "11월 13일부터 이상한 곳이 보일 때마다 하나씩 정했어요.", "img": "../../research/image-bundle-2026-12-09/3-path.png" },
+    { "eyebrow": "묻지 않는 것", "title": "은행 로그인은\n묻지 않아요", "sub": "적거나 붙여 넣은 만큼만 날짜·금액·분류로 나눠요.", "img": "../../research/image-bundle-2026-12-09/4-note.png" }
+  ]
+}

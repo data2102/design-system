@@ -32,3 +32,4 @@
    https://raw.githubusercontent.com/data2102/design-system/main/themes/ledger.css
    ```
 6. **바깥 디자인 도구(스킬·플러그인·AI 모델)는 [`references.md`](../references.md) 「AI 디자인 도구 — 쓸지 말지」 판단을 따른다.** 표에 없는 도구는 설치하기 전에 표에 올려 판단부터 한다. 기본 기준: 프로젝트의 방향과 여백 뼈대를 덮어쓰는 것, 회사·의뢰인 자료를 바깥 서버로 보내는 것, 실행 파일을 내려받거나 사용 기록을 보내는 것, 사이트 약관을 우회하는 것은 쓰지 않는다. 자료집으로 찾아보기만 하는 것은 괜찮다.
+7. **인스타·블로그 카드는 [`templates/insta-card/`](../templates/insta-card/) 틀로 만든다.** 그림은 [`image-style.md`](../image-style.md)의 스타일 문장으로 만들고, 카드 글을 json에 적어 `render.js`로 찍는다(쓰는 법 `image-style.md` §7). 카드 모양을 사이트 세션에서 따로 만들지 않는다 — 고칠 것이 있으면 이 저장소에 후보로 올린다.

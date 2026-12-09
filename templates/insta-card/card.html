@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 인스타 카드 틀 1080×1350. render.js가 글·그림·테마를 넣고 찍는다. 값은 토큰으로, 카드 크기만 고정 -->
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" id="theme" href="">
+<style>
+  html, body { margin:0; }
+  .card { width:1080px; height:1350px; box-sizing:border-box; background:var(--bg); color:var(--text-primary);
+          font-family:var(--font-sans); padding:calc(var(--sp-12) * 2) var(--sp-12) var(--sp-12); display:flex; flex-direction:column; }
+  .eyebrow { font-size:calc(var(--fs-caption) * 2); color:var(--text-secondary); font-weight:var(--fw-medium); }
+  h1 { font-size:calc(var(--fs-display) * 2.2); line-height:var(--lh-tight); letter-spacing:calc(var(--ls-tight) * 3); margin:var(--sp-4) 0; font-weight:var(--fw-bold); word-break:keep-all; }
+  .sub { font-size:calc(var(--fs-body) * 2); color:var(--text-secondary); line-height:var(--lh-body); margin:0; word-break:keep-all; }
+  .art { flex:1; margin:var(--sp-8) 0; border-radius:var(--radius-xl); background:var(--surface) center / contain no-repeat; }
+  .calc { margin:calc(var(--sp-8) * -1) 0 var(--sp-8); padding:var(--sp-6) var(--sp-8); background:var(--surface);
+          border-radius:0 0 var(--radius-xl) var(--radius-xl); border-top:1px solid var(--border);
+          font-size:calc(var(--fs-body) * 1.8); color:var(--text-secondary); line-height:var(--lh-body); font-variant-numeric:tabular-nums; }
+  .calc b { color:var(--text-primary); font-weight:var(--fw-bold); }
+  .has-calc .art { border-radius:var(--radius-xl) var(--radius-xl) 0 0; }
+  .no-art .art { visibility:hidden; }
+  .foot { display:flex; justify-content:space-between; font-size:calc(var(--fs-caption) * 2); color:var(--text-tertiary); }
+</style></head>
+<body>
+<div class="card" id="card">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="art" id="art"></div>
+  <div class="calc" id="calc" hidden></div>
+  <div class="foot"><span id="handle"></span><span id="page"></span></div>
+</div>
+<script>
+  // 글은 텍스트로만 넣는다. 줄바꿈은 \n, 풀이 줄의 굵은 글씨는 **이렇게**
+  function esc(t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+  function lines(t) { return esc(t).replace(/\n/g, "<br>"); }
+  window.renderCard = function (c, opt) {
+    document.getElementById("theme").setAttribute("href", opt.theme ? "../../themes/" + opt.theme + ".css" : "");
+    document.getElementById("eyebrow").textContent = c.eyebrow || "";
+    document.getElementById("title").innerHTML = lines(c.title);
+    document.getElementById("sub").textContent = c.sub || "";
+    var card = document.getElementById("card"), calc = document.getElementById("calc");
+    document.getElementById("art").style.backgroundImage = c.img ? "url(" + JSON.stringify(c.img) + ")" : "none";
+    card.classList.toggle("no-art", !c.img);
+    calc.hidden = !c.calc; card.classList.toggle("has-calc", !!c.calc);
+    calc.innerHTML = c.calc ? lines(c.calc).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>") : "";
+    document.getElementById("handle").textContent = opt.handle || "";
+    document.getElementById("page").textContent = opt.total > 1 ? opt.n + " / " + opt.total : "";
+  };
+</script>
+</body></html>

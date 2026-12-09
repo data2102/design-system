@@ -3,6 +3,9 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 인스타 카드 틀 (2026-12-09)
+- [`templates/insta-card/`](templates/insta-card/) — `card.html`(1080 × 1350, 토큰만) · `render.js`(json → PNG) · `example.json`(가계부 소개 4장). 테마를 골라 쓴다. 쓰는 법은 [`image-style.md`](image-style.md) §7, 시안은 [`research/image-bundle-2026-12-09/`](research/image-bundle-2026-12-09/)
+- [`handoff/README.md`](handoff/README.md) 공통 규칙 7 — 카드는 이 틀로
 ### Added — 이미지 스타일 가이드 (2026-12-09, 채택 R-050)
 - [`image-style.md`](image-style.md) — AI로 그림을 만들 때 늘 붙이는 스타일 문장(평면 · 먹색 + 강조색 하나 · 그라데이션 · 빛 번짐 · 얼굴 · 그림 속 글자 없음), 크기, 쓰는 곳 / 쓰지 않는 곳, 고르는 법. Canva · 피그마 시험 결과: [`research/image-test-2026-12-09/`](research/image-test-2026-12-09/)
 ### Changed — 다크 테마 `--warm` (2026-12-09, 채택 R-048) — **major 후보**: 다크 화면의 포인트 색이 바뀐다
