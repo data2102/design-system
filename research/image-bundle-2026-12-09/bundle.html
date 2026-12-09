@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../themes/reflo.css">
+<style>
+  /* 시안: 개념 그림 카드 묶음 1080×1350 네 장. 값은 토큰으로, 카드 크기만 고정. ?n=1~4 */
+  html, body { margin:0; }
+  .card { width:1080px; height:1350px; box-sizing:border-box; background:var(--bg); color:var(--text-primary);
+          font-family:var(--font-sans); padding:calc(var(--sp-12) * 2) var(--sp-12) var(--sp-12); display:flex; flex-direction:column; }
+  .eyebrow { font-size:calc(var(--fs-caption) * 2); color:var(--text-secondary); font-weight:var(--fw-medium); }
+  h1 { font-size:calc(var(--fs-display) * 2.2); line-height:var(--lh-tight); letter-spacing:calc(var(--ls-tight) * 3); margin:var(--sp-4) 0; font-weight:var(--fw-bold); word-break:keep-all; }
+  .sub { font-size:calc(var(--fs-body) * 2); color:var(--text-secondary); line-height:var(--lh-body); margin:0; word-break:keep-all; }
+  .art { flex:1; margin:var(--sp-8) 0; border-radius:var(--radius-xl); background:var(--surface) center / contain no-repeat; }
+  .calc { margin:calc(var(--sp-8) * -1) 0 var(--sp-8); padding:var(--sp-6) var(--sp-8); background:var(--surface);
+          border-radius:0 0 var(--radius-xl) var(--radius-xl); border-top:1px solid var(--border);
+          font-size:calc(var(--fs-body) * 1.8); color:var(--text-secondary); line-height:var(--lh-body); font-variant-numeric:tabular-nums; }
+  .calc b { color:var(--text-primary); font-weight:var(--fw-bold); }
+  .calc:empty { display:none; }
+  .has-calc .art { border-radius:var(--radius-xl) var(--radius-xl) 0 0; }
+  .foot { display:flex; justify-content:space-between; font-size:calc(var(--fs-caption) * 2); color:var(--text-tertiary); }
+</style></head>
+<body>
+<div class="card" id="card">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="art" id="art"></div>
+  <div class="calc" id="calc"></div>
+  <div class="foot"><span>@reflo.note</span><span id="page"></span></div>
+</div>
+<script>
+  var cards = {
+    1: { e:"리플로 노트 · 만든 것", h:"정한 것은 사람이,<br>만드는 것은 AI가", s:"규칙은 직접 정하고, 화면은 AI와 함께 만들어요.", img:"1-cover.png" },
+    2: { e:"규칙 하나 · 하루에 쓸 돈", h:"숫자가 어디서<br>왔는지 보여 줘요", s:"남은 돈을 남은 날로 나누고, 100원 아래는 버려요.", img:"2-split.png",
+         c:"남은 돈 780,100원 ÷ 남은 11일 = 70,918원<br>→ 하루에 쓸 수 있는 돈 <b>70,900원</b>" },
+    3: { e:"고친 기록", h:"보름 남짓,<br>40번 넘게 고쳤어요", s:"11월 13일부터 이상한 곳이 보일 때마다 하나씩 정했어요.", img:"3-path.png" },
+    4: { e:"묻지 않는 것", h:"은행 로그인은<br>묻지 않아요", s:"적거나 붙여 넣은 만큼만 날짜·금액·분류로 나눠요.", img:"4-note.png" }
+  };
+  var n = new URLSearchParams(location.search).get("n") || "1", c = cards[n];
+  document.getElementById("eyebrow").textContent = c.e;
+  document.getElementById("h1").innerHTML = c.h;
+  document.getElementById("sub").textContent = c.s;
+  document.getElementById("art").style.backgroundImage = "url(" + c.img + ")";
+  if (c.c) { document.getElementById("calc").innerHTML = c.c; document.getElementById("card").classList.add("has-calc"); }
+  document.getElementById("page").textContent = n + " / 4";
+</script>
+</body></html>
