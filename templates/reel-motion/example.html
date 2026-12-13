@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이어지는 확대 — 견본</title>
+<!-- 1080×1920 영상의 화면 칸(920×1150)만 보인다. 값은 토큰으로, 칸 크기만 고정. ?f=40 이면 그 프레임에서 멈춘 그림 -->
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  body { margin:0; background:var(--bg); color:var(--text-primary); font-family:var(--font-sans); padding:var(--sp-6); word-break:keep-all; }
+  h1 { font-size:var(--fs-title); margin:0 0 var(--sp-1); line-height:var(--lh-tight); }
+  p { margin:0 0 var(--sp-4); color:var(--text-secondary); font-size:var(--fs-body); line-height:var(--lh-body); }
+  button { min-height:44px; padding:0 var(--sp-5); border:0; border-radius:var(--radius-md); background:var(--accent-strong); color:var(--on-accent); font:var(--fw-medium) var(--fs-body) var(--font-sans); margin-bottom:var(--sp-4); cursor:pointer; }
+  button.sub { background:var(--surface); color:var(--text-primary); border:1px solid var(--border-strong); }
+  button:focus-visible { outline:none; box-shadow:var(--shadow-focus); }
+  .frame { width:460px; height:575px; max-width:none; }
+  .stage { position:relative; width:920px; height:1150px; overflow:hidden; background:var(--surface); border-radius:var(--radius-xl); transform:scale(.5); transform-origin:0 0; }
+  .layer { position:absolute; left:0; top:0; width:920px; height:1150px; transform-origin:0 0; box-sizing:border-box; overflow:hidden; background:var(--surface); }
+  .in { border-radius:var(--radius-xl); outline:var(--sp-1) solid var(--border-strong); }
+  .t { font-size:calc(var(--fs-title) * 2); font-weight:var(--fw-bold); }
+  .s { font-size:calc(var(--fs-caption) * 2); color:var(--text-secondary); }
+  .abs { position:absolute; }
+  .big { font-size:calc(var(--fs-display) * 7); font-weight:var(--fw-bold); line-height:1; font-variant-numeric:tabular-nums; }
+  .row { display:flex; justify-content:space-between; padding:var(--sp-5) 0; border-bottom:2px solid var(--border); font-size:calc(var(--fs-body) * 2); font-variant-numeric:tabular-nums; }
+  .card { background:var(--surface-sunken); border-radius:var(--radius-xl); padding:var(--sp-8); box-sizing:border-box; }
+  .bar { position:absolute; bottom:0; width:72px; background:var(--border-strong); border-radius:var(--radius-sm) var(--radius-sm) 0 0; }
+</style></head>
+<body>
+<h1>이어지는 확대</h1>
+<p>숫자 하나에서 하루 화면, 한 주 화면으로 빠져나와요. 안쪽 화면은 바깥 화면 속 바로 그 자리예요. 숫자는 모두 예시예요.</p>
+<button id="out">빠져나오기</button> <button id="in" class="sub">들어가기</button>
+<div class="frame"><div class="stage" id="stage"></div></div>
+<script src="zoom.js"></script>
+<script>
+  var W = 920, H = 1150, HOLD = 30, MOVE = 24;
+  var RECTS = [{ x:.07, y:.16, w:.40 }, { x:.07, y:.16, w:.46 }];
+  var items = [["한결상사", 41], ["새봄문구", 35], ["대성유통", 29], ["동네서점", 23]];   // 합 128
+  var week = [["월", 103], ["화", 112], ["수", 98], ["목", 107], ["금", 128]];
+  var BODY = [
+    function () { return '<div class="abs t" style="left:64px;top:64px">오늘 주문</div><div class="abs big" style="left:64px;top:420px">128<span class="t">건</span></div><div class="abs s" style="left:64px;top:700px">어제 107건</div>'; },
+    function () { return '<div class="abs t" style="left:64px;top:64px">금요일</div><div class="abs card" style="left:500px;top:184px;width:356px;height:460px"><div class="s">주문한 거래처</div><div class="t">' + items.length + '곳</div></div><div class="abs" style="left:64px;right:64px;top:700px">' + items.map(function (i) { return '<div class="row"><span>' + i[0] + "</span><span>" + i[1] + "건</span></div>"; }).join("") + "</div>"; },
+    function () { return '<div class="abs t" style="left:64px;top:64px">이번 주</div><div class="abs card" style="left:540px;top:184px;width:316px;height:529px"><div class="s">주문 합계</div><div class="t">' + week.reduce(function (a, d) { return a + d[1]; }, 0) + '건</div></div><div class="abs" style="left:64px;right:64px;top:770px;height:300px">' + week.map(function (d, i) { return '<div class="bar" style="left:' + (i * 170 + 18) + "px;height:" + d[1] * 1.7 + 'px"></div><div class="abs s" style="left:' + (i * 170) + 'px;top:310px;width:108px;text-align:center">' + d[0] + " " + d[1] + "</div>"; }).join("") + "</div>"; }
+  ];
+  function css(v) { return "translate(" + v.x * W + "px," + v.y * H + "px) scale(" + v.scale + ")"; }
+  // i번째 화면 + 그 안에 들어 있는 화면들
+  function layer(i, cls, tf) {
+    var kid = i ? layer(i - 1, "in", css({ x: RECTS[i-1].x, y: RECTS[i-1].y, scale: RECTS[i-1].w })) : "";
+    return '<div class="layer ' + cls + '" style="transform:' + tf + '">' + BODY[i]() + kid + "</div>";
+  }
+  // --ease-standard (.2,0,0,1)
+  function ease(t) { var a = 0, b = 1, m; for (var n = 0; n < 24; n++) { m = (a + b) / 2; if (3*(1-m)*(1-m)*m*.2 + m*m*m < t) a = m; else b = m; } return 3*(1-m)*m*m + m*m*m; }
+  var TOTAL = YBZoom.totalFrames(RECTS, HOLD, MOVE);
+  function draw(f) {
+    var st = YBZoom.stepAt(f, RECTS, HOLD, MOVE, ease), v = YBZoom.zoomAt(st.p, RECTS[st.step]);
+    document.getElementById("stage").innerHTML = layer(st.step + 1, "", css(v.outer));
+  }
+  var raf;
+  function play(back) {
+    cancelAnimationFrame(raf);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return draw(back ? 0 : TOTAL);
+    var t0 = performance.now();
+    (function tick(now) { var f = Math.min(TOTAL, (now - t0) / 1000 * 30); draw(back ? TOTAL - f : f); if (f < TOTAL) raf = requestAnimationFrame(tick); })(t0);
+  }
+  document.getElementById("out").onclick = function () { play(false); };
+  document.getElementById("in").onclick = function () { play(true); };
+  draw(+(new URLSearchParams(location.search).get("f") || 0));
+</script>
+</body></html>

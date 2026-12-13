@@ -3,6 +3,10 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 영상에서 장면을 잇는 움직임 (2026-12-13, 채택 R-051)
+- [`effects.md`](effects.md) §5 — 이어지는 확대 · 겹쳐 쌓기. 뜻이 맞을 때만, 한 영상에 하나. 웹·앱 화면에는 쓰지 않는다
+- [`templates/reel-motion/`](templates/reel-motion/) — 확대 계산 `zoom.js`, 견본 `example.html`, 확인 `zoom.test.js`. 근거: [`research/reel-motion-2026-12-13.md`](research/reel-motion-2026-12-13.md)
+- 기존 화면과 본체 CSS · 토큰은 바뀌지 않는다
 ### Added — 인스타 카드 틀 (2026-12-09)
 - [`templates/insta-card/`](templates/insta-card/) — `card.html`(1080 × 1350, 토큰만) · `render.js`(json → PNG) · `example.json`(가계부 소개 4장). 테마를 골라 쓴다. 쓰는 법은 [`image-style.md`](image-style.md) §7, 시안은 [`research/image-bundle-2026-12-09/`](research/image-bundle-2026-12-09/)
 - [`handoff/README.md`](handoff/README.md) 공통 규칙 7 — 카드는 이 틀로
