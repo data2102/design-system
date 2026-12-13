@@ -1,0 +1,7 @@
+{
+  "base": "http://localhost:8765",
+  "pages": [["home", "/"]],
+  "pc": 1440,
+  "mobile": 390,
+  "mobilePages": ["home"]
+}
