@@ -3,6 +3,8 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 홈페이지 외주 키트 사본 (2026-12-13, 후보 R-051)
+- [`templates/homepage-kit/`](templates/homepage-kit/) — 원본 claudesetting `docs/외주/_홈페이지-키트/` 의 사본. 실제 외주 일에 적용하며 [`research/homepage-kit-test.md`](research/homepage-kit-test.md) 에 시험 기록. 본체는 바뀌지 않음
 ### Added — 인스타 카드 틀 (2026-12-09)
 - [`templates/insta-card/`](templates/insta-card/) — `card.html`(1080 × 1350, 토큰만) · `render.js`(json → PNG) · `example.json`(가계부 소개 4장). 테마를 골라 쓴다. 쓰는 법은 [`image-style.md`](image-style.md) §7, 시안은 [`research/image-bundle-2026-12-09/`](research/image-bundle-2026-12-09/)
 - [`handoff/README.md`](handoff/README.md) 공통 규칙 7 — 카드는 이 틀로
