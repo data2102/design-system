@@ -155,6 +155,8 @@ AI 기능이 들어간 도구(요약·분류·자동화)를 만들 때.
 | 리퀴드 글래스 Liquid glass | 굴절 유리 패널 — 랜딩 전용 | ⬜ 규칙만 → [effects.md](effects.md) |
 | 셰이더 그라디언트 Shader gradient | 흐르는 그러데이션 배경 — 랜딩 히어로 전용 | ⬜ 규칙만 → [effects.md](effects.md) |
 | 3D 오브젝트 | 천천히 도는 입체 도형 — 랜딩 전용 | ⬜ 규칙만 → [effects.md](effects.md) |
+| 이어지는 확대 Zoom out | 작은 칸에서 전체로 빠져나옴 — 영상 전용 | ✅ 틀 → [effects.md](effects.md) §5 |
+| 겹쳐 쌓기 Repeating masks | 같은 것이 어긋나며 쌓임 — 영상 전용 | ⬜ 규칙만 → [effects.md](effects.md) §5 |
 
 원칙: 움직임은 **설명**을 위해서만. 장식용 애니메이션 금지, `prefers-reduced-motion`이면 끔.
 예외: 랜딩 페이지 히어로에 **화면 효과 하나**만 허용 — 규칙은 [`effects.md`](effects.md).
