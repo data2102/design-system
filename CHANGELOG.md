@@ -3,6 +3,10 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 영상에서 장면을 잇는 움직임 (2026-12-13, 채택 R-052)
+- [`effects.md`](effects.md) §5 — 이어지는 확대 · 겹쳐 쌓기. 뜻이 맞을 때만, 한 영상에 하나. 웹·앱 화면에는 쓰지 않는다
+- [`templates/reel-motion/`](templates/reel-motion/) — 확대 계산 `zoom.js`, 견본 `example.html`, 확인 `zoom.test.js`. 근거: [`research/reel-motion-2026-12-13.md`](research/reel-motion-2026-12-13.md)
+- 기존 화면과 본체 CSS · 토큰은 바뀌지 않는다
 ### Added — 홈페이지 외주 키트 사본 (2026-12-13, 후보 R-051)
 - [`templates/homepage-kit/`](templates/homepage-kit/) — 원본 claudesetting `docs/외주/_홈페이지-키트/` 의 사본. 실제 외주 일에 적용하며 [`research/homepage-kit-test.md`](research/homepage-kit-test.md) 에 시험 기록. 본체는 바뀌지 않음
 ### Added — 인스타 카드 틀 (2026-12-09)
