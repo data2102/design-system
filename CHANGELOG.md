@@ -3,6 +3,8 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 「여백으로 만든 것」 쪽 (2026-12-15)
+- [`work.html`](work.html) + `work/` 그림 — 외주 손님에게 보여 주는 결과물 쪽. 리플로 사이트 · 가계부 체험판 실제 화면, 같은 예시 홈페이지를 테마만 바꾼 세 얼굴(리플로 · 가계부 · 어두운 화면), 블록 홈페이지와 인스타 카드, 대비 자동 검사 등 지키는 것, 일하는 순서. 새 CSS 없이 본체 클래스 + 토큰만
 ### Added — 홈페이지 블록 (2026-12-15, 채택 R-053)
 - [`templates/homepage-blocks/`](templates/homepage-blocks/) — 쪽을 블록 이름 목록(json)으로 적고 `build.js`로 만든다. 블록 10개(`nav` · `hero` · `hero-split` · `services` · `works` · `numbers` · `steps` · `faq` · `cta` · `foot`)는 이미 있는 부품만 조립 — 새 CSS 없음. 쌓는 규칙(메뉴 맨 위 · 첫 화면 하나 · 문의 띠 하나 · 맨 아래 끝)을 어기면 만들지 않는다. 근거 [`research/homepage-blocks-2026-12-15.md`](research/homepage-blocks-2026-12-15.md)
 ### Fixed

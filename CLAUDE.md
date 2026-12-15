@@ -19,7 +19,7 @@
 | **가이드** | `ui-dictionary.md` `effects.md` `image-style.md` `ai-workflow.md` `references.md` `roadmap.md` | 자유롭게 보강 |
 | **틀** | `templates/` | 자유롭게 보강. 값은 토큰으로만. 쓰는 법은 `image-style.md` §7 |
 | **조사(검토 전)** | `research/` | 자유롭게 추가. DS 규칙이 아님 |
-| **예시·소개 화면** | `index.html` `examples.html` `showcase.html` `marketing-example.html` `여백-디자인시스템-*.html` | 날짜 붙은 파일은 보관본이라 건드리지 않는다 |
+| **예시·소개 화면** | `work.html`(만든 것 — 외주 손님용) `index.html` `examples.html` `showcase.html` `marketing-example.html` `여백-디자인시스템-*.html` | 날짜 붙은 파일은 보관본이라 건드리지 않는다 |
 
 ## 꼭 지킬 것
 
