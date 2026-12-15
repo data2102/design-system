@@ -32,3 +32,14 @@ research/lab/날짜-주제/      예: research/lab/2026-12-15-insta-card-dark/
 4. **손님 회사 이름 · 사진 · 연락처는 넣지 않아요.** 이 저장소는 공개예요.
 5. **브랜치는 `lab/날짜-주제`.** 커밋하고 올려요. main에는 사용자가 「합치자」고 할 때만, 그 전에 main 최신을 먼저 합쳐요.
 6. **끝나면** 사용자에게 짧게 알려요: 만든 것, 배운 것, 본체 후보 번호.
+
+## 도구 준비 (이 컴퓨터, 2026-12-15 확인)
+
+- 카드 찍기(`templates/insta-card/render.js`)는 `playwright`가 있어야 해요. 저장소에는 `node_modules`를 두지 않으니 **저장소 밖**에 깔고 `NODE_PATH`로 가리켜요.
+- 이 컴퓨터에 깔린 브라우저는 `chromium-1217`이라 **`playwright@1.59`**가 맞아요(1.57은 1200, 1.58은 1208, 1.60은 1223을 찾아서 실패). 브라우저를 새로 받지 않도록 `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1`로 깔아요.
+  ```bash
+  mkdir -p 도구폴더 && cd 도구폴더 && npm init -y && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i playwright@1.59
+  NODE_PATH=도구폴더/node_modules node templates/insta-card/render.js 카드.json 내보낼폴더
+  ```
+- `templates/reel-motion`의 `node zoom.test.js`는 따로 깔 것 없이 통과해요.
+- 연결된 도구: 피그마 · Canva · 미리캔버스(그림·시안), Mobbin(화면 참고). Refero는 `/mcp`에서 인증해야 써요.
