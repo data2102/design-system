@@ -24,6 +24,7 @@
   font-size: 16px; font-weight: var(--fw-bold); display: inline-flex; align-items: center; justify-content: center;
   gap: 8px; border: 1px solid transparent; cursor: pointer;
   transition: background var(--dur-fast) var(--ease-standard), box-shadow var(--dur-fast), transform var(--dur-fast); }
+.ds-btn-pill { text-decoration: none; }  /* 사이트에서는 단추가 대부분 <a> — 밑줄을 막는다(R-053) */
 .ds-btn-pill.primary { background: var(--accent-strong); color: var(--on-accent); }  /* 색 그림자(글로우) 뺌*/
 .ds-btn-pill.primary:hover { background: var(--accent-pressed); }
 .ds-btn-pill.ghost { background: var(--surface); border-color: var(--border-strong); color: var(--text-primary); }
