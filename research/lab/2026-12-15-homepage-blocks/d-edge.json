@@ -1,0 +1,15 @@
+{
+ "title": "D 경계 시험 · 칸 수 4~5",
+ "css": "../../../",
+ "blocks": [
+  { "type": "nav", "mark": "시", "name": "경계 시험", "links": [ {"text":"하는 일","to":"services"}, {"text":"숫자","to":"numbers"}, {"text":"진행","to":"steps"}, {"text":"작업","to":"works"}, {"text":"묻고 답하기","to":"faq"} ], "cta": {"text":"문의하기","to":"contact"} },
+  { "type": "hero", "title": "제목이 조금 긴 첫 화면은\n두 줄에서 어떻게 보일까요", "lead": "칸 수가 3의 배수가 아닐 때를 봐요.", "cta": {"text":"문의하기","to":"contact"} },
+  { "type": "numbers", "id": "numbers", "title": "숫자 넷", "items": [ {"label":"가","value":"12","unit":"곳"}, {"label":"나","value":"3","unit":"일"}, {"label":"다","value":"98","unit":"%"}, {"label":"라","value":"7","unit":"년"} ] },
+  { "type": "services", "id": "services", "title": "카드 다섯", "items": [ {"title":"하나","text":"한 줄 설명이에요."}, {"title":"둘","text":"한 줄 설명이에요."}, {"title":"셋","text":"한 줄 설명이에요."}, {"title":"넷","text":"한 줄 설명이에요."}, {"title":"다섯","text":"한 줄 설명이에요."} ] },
+  { "type": "steps", "id": "steps", "title": "차례 다섯", "items": [ {"title":"하나","text":"설명"}, {"title":"둘","text":"설명"}, {"title":"셋","text":"설명"}, {"title":"넷","text":"설명"}, {"title":"다섯","text":"설명"} ] },
+  { "type": "works", "id": "works", "title": "사진 넷", "items": [ {"title":"가","meta":"1"}, {"title":"나","meta":"2"}, {"title":"다","meta":"3"}, {"title":"라","meta":"4"} ] },
+  { "type": "faq", "id": "faq", "title": "묻고 답하기", "items": [ {"q":"질문","a":"답"} ] },
+  { "type": "cta", "id": "contact", "title": "문의 띠", "button": "문의하기", "href": "#" },
+  { "type": "foot", "name": "경계 시험", "about": "가상 쪽이에요.", "cols": [], "note": "블록 실험" }
+ ]
+}
