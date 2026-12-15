@@ -57,6 +57,7 @@
 | [`yeobaek.py`](yeobaek.py) | 파이썬 도구용 단일 소스 (CSS 번들). `import yeobaek` |
 | [`build_yeobaek.py`](build_yeobaek.py) | css → yeobaek.py 생성기 |
 | [`update_ds.py`](update_ds.py) · `DS업데이트.bat` | 도구 폴더에서 yeobaek.py 최신화 |
+| [`catalog.html`](catalog.html) | **고를 수 있는 것** — 부품 · 블록 · 화면 · 틀 · 참고를 한 쪽에. 거래처가 보고 고른다. `catalog/items.json`에서 `node catalog/build.js`로 만든다(직접 고치지 않음) |
 | [`work.html`](work.html) | **여백으로 만든 것** — 외주 손님에게 보여 주는 쪽: 실제로 쓰이는 곳(리플로 · 가계부), 테마만 바꾼 세 얼굴, 홈페이지 블록과 인스타 카드, 지키는 것, 일하는 순서. 그림은 `work/` |
 | [`showcase.html`](showcase.html) | 컴포넌트 미리보기 (더블클릭해서 열기) |
 | [`references.md`](references.md) | 참고 디자인 시스템 + 훔칠 것 |
