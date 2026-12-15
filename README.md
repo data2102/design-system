@@ -62,6 +62,7 @@
 | [`ai-workflow.md`](ai-workflow.md) | AI 워크플로우 로드맵 — Claude Code × Figma MCP로 DS 자동화(피그마↔코드 대응, CLAUDE.md/DESIGN.md, QA) |
 | [`effects.md`](effects.md) | 화면 효과(리퀴드 로고·유리 패널·셰이더 그라디언트·3D) — 랜딩 전용 예외 규칙 + Claude 요청 문구 |
 | [`image-style.md`](image-style.md) | AI로 그림을 만들 때(인스타·블로그·시안 임시 그림) 늘 붙이는 스타일 문장 · 크기 · 쓰는 곳 · 고르는 법 |
+| [`templates/homepage-blocks/`](templates/homepage-blocks/) | 홈페이지 블록 — 쪽을 블록 이름 목록(json)으로 적고 `build.js`로 만든다(블록 10개, 기존 부품만) |
 | [`templates/insta-card/`](templates/insta-card/) | 인스타 카드 틀 — 글·그림을 json에 적고 `render.js`로 1080 × 1350 PNG를 찍는다(테마 선택) |
 | [`templates/reel-motion/`](templates/reel-motion/) | 영상 장면 이동 틀 — 이어지는 확대 계산과 견본. 규칙은 [`effects.md`](effects.md) §5 |
 | [`ui-dictionary.md`](ui-dictionary.md) | UI 이름 사전 — 영역별(알림·로딩·폼·AI·빈 화면·제스처·모션·이동·다크패턴·아이콘) 이름 ↔ 여백 DS 매핑 |

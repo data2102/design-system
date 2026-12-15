@@ -3,6 +3,10 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 홈페이지 블록 (2026-12-15, 채택 R-053)
+- [`templates/homepage-blocks/`](templates/homepage-blocks/) — 쪽을 블록 이름 목록(json)으로 적고 `build.js`로 만든다. 블록 10개(`nav` · `hero` · `hero-split` · `services` · `works` · `numbers` · `steps` · `faq` · `cta` · `foot`)는 이미 있는 부품만 조립 — 새 CSS 없음. 쌓는 규칙(메뉴 맨 위 · 첫 화면 하나 · 문의 띠 하나 · 맨 아래 끝)을 어기면 만들지 않는다. 근거 [`research/homepage-blocks-2026-12-15.md`](research/homepage-blocks-2026-12-15.md)
+### Fixed
+- `marketing.css` `.ds-btn-pill`에 `text-decoration:none` — `<a>`로 쓴 알약 단추에 밑줄이 생기던 것(R-053에서 찾음)
 ### Added — 영상에서 장면을 잇는 움직임 (2026-12-13, 채택 R-052)
 - [`effects.md`](effects.md) §5 — 이어지는 확대 · 겹쳐 쌓기. 뜻이 맞을 때만, 한 영상에 하나. 웹·앱 화면에는 쓰지 않는다
 - [`templates/reel-motion/`](templates/reel-motion/) — 확대 계산 `zoom.js`, 견본 `example.html`, 확인 `zoom.test.js`. 근거: [`research/reel-motion-2026-12-13.md`](research/reel-motion-2026-12-13.md)
