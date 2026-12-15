@@ -1,0 +1,16 @@
+{
+ "title": "C 동네 빵집 · 짧은 쪽",
+ "css": "../../../",
+ "theme": "ledger",
+ "blocks": [
+  { "type": "nav", "mark": "빵", "name": "예시 빵집", "links": [ {"text":"빵","to":"works"}, {"text":"묻고 답하기","to":"faq"} ], "cta": {"text":"주문 문의","to":"contact"} },
+  { "type": "hero-split", "eyebrow": "아침 일곱 시에 굽는 빵", "title": "매일 아침,\n조금만 구워요", "lead": "그날 구운 빵은 그날 다 팔아요.", "cta": {"text":"오늘의 빵","to":"works"} },
+  { "type": "works", "id": "works", "title": "오늘의 빵", "items": [
+    { "title": "통밀 식빵", "meta": "오전 7시" }, { "title": "무화과 깜빠뉴", "meta": "오전 9시" }, { "title": "버터 크루아상", "meta": "오전 8시" } ] },
+  { "type": "faq", "id": "faq", "title": "자주 묻는 것", "items": [
+    { "q": "예약할 수 있나요?", "a": "전날 오후 6시까지 남겨 주시면 따로 담아 둬요." },
+    { "q": "쉬는 날은 언제예요?", "a": "매주 월요일 쉬어요." } ] },
+  { "type": "cta", "id": "contact", "title": "단체 주문은\n이틀 전에 알려 주세요", "button": "주문 문의", "href": "#" },
+  { "type": "foot", "name": "예시 빵집", "about": "시안용 가상 가게예요.", "cols": [ {"title":"안내","links":["오시는 길","개인정보 처리방침"]} ], "note": "블록 실험 · 가상 가게" }
+ ]
+}
