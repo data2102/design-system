@@ -3,6 +3,11 @@
 여백(Yeobaek) 디자인 시스템 변경 기록. 최신이 위로.
 
 ## [Unreleased]
+### Added — 블록 번호와 후기 · 가격 블록 (2026-12-16, 채택 R-062)
+- [`templates/homepage-blocks/`](templates/homepage-blocks/) — 블록마다 번호(「역할-번호」: 위 메뉴-1 · 첫 화면-1/2 · 하는 일-1 · 작업 사례-1 · 숫자-1 · 후기-1 · 가격-1/2 · 진행 절차-1 · 묻고 답하기-1 · 문의 띠-1 · 맨 아래-1). json의 `type`에 번호를 써도 되고, 만든 쪽의 블록마다 `data-block="번호"`가 붙는다
+- 새 블록 셋: `reviews`(후기-1) · `prices`(가격-1 요금 카드) · `price-list`(가격-2 항목표). 쌓는 규칙에 후기 2~6개 · 누가 꼭, 요금 카드 2~4개, 가격 `note`(부가세 · 조건) 꼭, 가격은 한 쪽에 하나를 더함. 본체 CSS는 그대로 — 작은 배치는 블록 틀 안에 토큰으로만
+- 예시 둘: `example.json`(공방 · 항목표 · 후기) · 새 `example-2.json`(사진관 · ledger · 첫 화면-1 · 숫자-1 · 요금 카드 · 후기)
+- [`catalog.html`](catalog.html) 블록 8 → 13, 이름에 번호. 근거 [`research/ds-portfolio-refs-2026-12-15.md`](research/ds-portfolio-refs-2026-12-15.md)
 ### Added — 「고를 수 있는 것」 모음 (2026-12-15)
 - [`catalog.html`](catalog.html) ← [`catalog/`](catalog/) — 부품 12 · 홈페이지 블록 8 · 화면 6 · 틀 3 · 참고 7을 한 쪽에. 종류로 걸러 보기 · 찾기, 항목마다 주소(`catalog.html#id`). 부품 그림은 견본(`catalog/snippets/`)을 찍어 만든다. `items.json` 한 줄로 항목을 더한다
 - `work.html`에서 모음으로 이어지는 링크. [`roadmap.md`](roadmap.md)에 장기 방향(보여 주기 · 고르기 · 쌓기)

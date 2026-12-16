@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예시 · 동네 사진관</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../themes/ledger.css">
+<link rel="stylesheet" href="../../components.css">
+<link rel="stylesheet" href="../../marketing.css">
+<style>body{margin:0}.ds-tile .pic>i{font-style:normal;font-size:var(--fs-caption)}
+/* 후기 · 가격 블록의 작은 배치(hb- = homepage blocks). 값은 토큰으로만 */
+.hb-quote,.hb-quote blockquote{margin:0}.hb-quote{display:flex;flex-direction:column;justify-content:space-between}
+.ds-feature-card.hb-quote blockquote p{color:var(--text-primary)}
+.hb-quote figcaption{margin-top:var(--sp-5);font-size:var(--fs-caption);color:var(--text-tertiary)}
+.hb-price h3{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}.hb-price h3 .ds-chip{padding:var(--sp-1) var(--sp-3)}
+.ds-feature-card.hb-price p.amount{margin:var(--sp-3) 0 var(--sp-2);font-size:var(--fs-title);font-weight:var(--fw-bold);color:var(--text-primary);font-variant-numeric:tabular-nums;line-height:var(--lh-tight)}
+.hb-price .amount small{margin-left:var(--sp-1);font-size:var(--fs-body);font-weight:var(--fw-regular);color:var(--text-secondary)}
+.hb-price ul{margin:var(--sp-4) 0 0;padding-left:var(--sp-5);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-secondary)}
+.hb-table{margin-top:var(--sp-10);overflow-x:auto}.hb-table .ds-table{font-size:var(--fs-body)}
+.hb-table .ds-table th,.hb-table .ds-table td{padding:var(--sp-4) var(--sp-3)}
+.hb-table tbody th{text-align:left;font-weight:var(--fw-medium);color:var(--text-primary);border-bottom:1px solid var(--border)}
+.hb-table tbody tr:last-child th{border-bottom:none}
+.hb-note{margin-top:var(--sp-6);font-size:var(--fs-caption);color:var(--text-tertiary)}</style></head>
+<body class="ds-page">
+<header data-block="위 메뉴-1"><div class="ds-site-nav">
+  <a class="brand" href="#"><span class="mark" aria-hidden="true">빛</span>예시 사진관</a>
+  <nav aria-label="주 메뉴"><a href="#services" aria-current="page">촬영</a><a href="#price">가격</a><a href="#reviews">후기</a><a href="#faq">묻고 답하기</a></nav>
+  <a class="ds-site-nav-cta" href="#contact">예약 문의</a></div></header>
+<section data-block="첫 화면-1" class="ds-hero-wrap" aria-labelledby="hero-h"><div class="ds-hero">
+  <span class="eyebrow">증명 · 가족 · 프로필 촬영</span>
+  <h1 id="hero-h">한 시간 안에<br>고른 사진까지 받아 가요</h1><p class="lead">찍고 바로 같이 골라요. 보정은 자연스럽게, 원본도 함께 드려요.</p>
+  <div class="ds-hero-cta"><a class="ds-btn-pill primary" href="#contact">예약 문의</a>
+  <a class="ds-btn-pill ghost" href="#price">가격 보기</a></div></div></section>
+<section data-block="하는 일-1" class="ds-mkt-section" id="services" aria-labelledby="services-h">
+  <h2 class="ds-mkt-h2" id="services-h">찍는 것</h2>
+  <div class="ds-feature-grid"><div class="ds-feature-card"><h3>증명 · 여권</h3><p>규격에 맞춰 바로 출력해요.</p></div><div class="ds-feature-card"><h3>가족</h3><p>네 명부터 열 명까지, 배경 두 가지.</p></div><div class="ds-feature-card"><h3>프로필</h3><p>일에 쓰는 사진. 옷 두 벌까지.</p></div></div></section>
+<section data-block="숫자-1" class="ds-mkt-section" id="numbers" aria-labelledby="numbers-h">
+  <h2 class="ds-mkt-h2" id="numbers-h">숫자로 보면</h2>
+  <div class="ds-feature-grid"><div class="ds-stat"><div class="label">촬영부터 받기까지</div>
+  <div class="value">60<small>분</small></div></div><div class="ds-stat"><div class="label">한 번에 고르는 컷</div>
+  <div class="value">40<small>장 중에서</small></div></div><div class="ds-stat"><div class="label">문을 연 지</div>
+  <div class="value">7<small>년</small></div></div></div></section>
+<section data-block="가격-1" class="ds-mkt-section" id="price" aria-labelledby="price-h">
+  <h2 class="ds-mkt-h2" id="price-h">가격</h2><p class="ds-mkt-lead">묶음 셋 중에 고르세요. 사람이 늘면 한 명에 만 원씩 더해요.</p>
+  <div class="ds-feature-grid"><div class="ds-feature-card hb-price">
+  <h3>증명</h3><p class="amount">2만<small>원</small></p><p>증명 · 여권 · 비자</p>
+  <ul><li>보정 1장</li><li>인화 8장</li><li>파일 함께</li></ul></div><div class="ds-feature-card hb-price">
+  <h3>프로필 <span class="ds-chip on">많이 고르는 것</span></h3><p class="amount">9만<small>원</small></p><p>한 사람 · 옷 두 벌</p>
+  <ul><li>보정 3장</li><li>원본 전부</li><li>촬영 40분</li></ul></div><div class="ds-feature-card hb-price">
+  <h3>가족</h3><p class="amount">15만<small>원부터</small></p><p>네 명 기준</p>
+  <ul><li>보정 5장</li><li>액자 1개</li><li>배경 두 가지</li></ul></div></div>
+  <p class="hb-note">부가세 포함 · 주말은 만 원 더해요. 시안용 예시 가격이에요.</p></section>
+<section data-block="후기-1" class="ds-mkt-section" id="reviews" aria-labelledby="reviews-h">
+  <h2 class="ds-mkt-h2" id="reviews-h">찍고 간 분들의 말</h2><p class="ds-mkt-lead">시안용 예시 글이에요. 실제 사이트에는 허락받은 후기만 넣어요.</p>
+  <div class="ds-feature-grid"><figure class="ds-feature-card hb-quote"><blockquote><p>아이가 울어서 걱정했는데 기다려 주셔서 웃는 사진이 나왔어요.</p></blockquote>
+  <figcaption>가족 촬영 손님</figcaption></figure><figure class="ds-feature-card hb-quote"><blockquote><p>고르는 걸 옆에서 같이 봐 주셔서 금방 끝났어요.</p></blockquote>
+  <figcaption>프로필 촬영 손님</figcaption></figure></div></section>
+<section data-block="묻고 답하기-1" class="ds-mkt-section" id="faq" aria-labelledby="faq-h">
+  <h2 class="ds-mkt-h2" id="faq-h">자주 묻는 것</h2>
+  <div class="ds-accordion" style="margin-top:var(--sp-10)"><details><summary>예약 없이 가도 되나요?</summary><div class="body">증명사진은 돼요. 다른 촬영은 예약해 주세요.</div></details><details><summary>원본도 받을 수 있나요?</summary><div class="body">프로필과 가족 묶음은 원본을 모두 드려요.</div></details></div></section>
+<section data-block="문의 띠-1" class="ds-cta-band" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">찍고 싶은 날을<br>알려 주세요</h2><p class="ds-mkt-lead">영업일 하루 안에 답해요.</p>
+  <div class="ds-hero-cta"><a class="ds-btn-pill ghost" href="#">예약 문의</a></div></section>
+<footer data-block="맨 아래-1" class="ds-site-foot"><div class="ds-site-foot-in">
+  <div class="sf-about"><p class="sf-name">예시 사진관</p><p>시안용 가상 가게예요. 실제 가게가 아니에요.</p></div>
+  <div><p class="sf-h">둘러보기</p><ul><li><a href="#">찍는 것</a></li><li><a href="#">가격</a></li><li><a href="#">후기</a></li></ul></div><div><p class="sf-h">문의</p><ul><li><a href="#">예약 문의</a></li><li><a href="#">자주 묻는 것</a></li></ul></div>
+  </div><div class="sf-note"><p>블록 예시 · 가상 가게</p></div></footer>
+</body></html>
