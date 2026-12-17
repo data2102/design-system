@@ -82,3 +82,13 @@
 2. 사전 표에 「쉬운 말」 칸을 넣고, 가리키기 이름표와 같은 말로 맞춘다.
 3. 가리키기 이름표에 업계 이름을 함께 보여 준다(예: 「잠깐 뜨는 알림 · 토스트」). 복사되는 요청에도 같이 들어가게 한다.
 4. (선택) 우디 100개 풀버전을 받으면 빠진 이름만 한 번 더 견준다. 원문은 옮기지 않고 이름만 대조한다.
+
+## 레퍼런스 조사 2 — 사전 보강용 (같은 날)
+
+| 출처 | 얻은 것 | 확인 |
+|---|---|---|
+| [Name That UI](https://namethatui.com) · [/vs](https://namethatui.com/vs) | 웹 항목 66개(이름이 여럿인 카드 포함 약 100개), 헷갈리는 짝 18개. 한국어 이름은 없다 | 첫 쪽과 /vs만 읽음 |
+| [component.gallery](https://component.gallery/components/) | 부품 60개의 다른 이름. 예: Card=Tile, Hero=Jumbotron·Banner, Badge=Tag·Label·Chip, Drawer=Tray·Flyout·Sheet, Stepper=Nudger·Quantity(수량), Progress indicator=Stepper·Steps(단계) | 목록 쪽 기준 |
+| 한국 실무 말(GNB·LNB·띠배너·퀵메뉴·자간·행간) | GNB·LNB·FNB는 [인프런 글](https://www.inflearn.com/blogs/3780) 검색 요약으로만 확인했다. 요즘IT 글은 405 응답으로 막혔고, 띠배너·퀵메뉴의 정의는 찾지 못했다 | 일부만 확인. 자간·행간은 일반 인쇄 용어로 적음 |
+
+반영: 위 제안 1~3을 `ui-dictionary.md`(§0, §11~14)와 `point/point.js`에 넣었다. 「스테퍼」는 수량과 단계 두 뜻으로 쓰여서, 헷갈리는 짝에 적었다.

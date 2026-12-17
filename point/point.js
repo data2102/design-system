@@ -7,24 +7,27 @@
 
   // 이름표 — 클래스 → 부르는 이름. ui-dictionary.md · templates/homepage-blocks 의 말을 쓴다
   const NAMES = [
-    ["hb-quote", "후기 카드"], ["hb-price", "요금 카드"], ["amount", "가격"], ["hb-table", "가격표"], ["hb-note", "작은 안내"],
-    ["ds-site-nav", "위 메뉴"], ["ds-site-nav-cta", "메뉴 문의 단추"], ["brand", "로고"], ["mark", "로고 표시"],
-    ["ds-hero-wrap", "첫 화면"], ["ds-hero", "첫 화면 글"], ["ds-hub-split", "첫 화면(글 + 사진)"], ["ds-hub-head", "머리 글"],
-    ["eyebrow", "머리말"], ["ds-hub-eyebrow", "머리말"], ["lead", "소개 글"], ["ds-mkt-lead", "소개 글"], ["ds-hero-cta", "단추 묶음"],
-    ["ds-btn-pill", "알약 단추"], ["ds-btn-primary", "채운 단추"], ["ds-btn", "단추"],
-    ["ds-mkt-h2", "구역 제목"], ["ds-mkt-section", "구역"],
-    ["ds-feature-grid", "카드 격자"], ["ds-feature-card", "카드"], ["ds-tiles", "타일 격자"], ["ds-tile", "타일"], ["pic", "사진 칸"], ["txt", "타일 글"],
-    ["ds-stat", "숫자 카드"], ["value", "숫자"], ["label", "숫자 이름"], ["ds-steps", "진행 단계"], ["ds-accordion", "접는 목록"],
-    ["ds-cta-band", "문의 띠"], ["ds-site-foot", "맨 아래"], ["sf-about", "회사 소개"], ["sf-note", "맨 아래 작은 글"],
-    ["ds-chip", "꼬리표"], ["ds-hub-chips", "거르개 줄"], ["ds-hub-chip", "거르개 칩"], ["ds-hub-search", "찾기 칸"], ["ds-tiles-empty", "찾은 것 없음 안내"],
-    ["ds-table", "표"], ["ds-banner", "알림 띠"], ["ds-field", "입력 칸 묶음"], ["ds-input", "입력 칸"], ["ds-switch", "스위치"],
-    ["ds-tabs", "탭"], ["ds-tab", "탭 하나"], ["ds-empty", "빈 화면"], ["ds-stepper", "단계 표시"], ["ds-toast", "잠깐 뜨는 알림"],
-    ["ds-modal", "대화 상자"], ["ds-pagination", "쪽 넘김"], ["ds-breadcrumb", "경로 표시"], ["ds-avatar", "얼굴 동그라미"], ["ds-progress", "진행 막대"],
-    ["ds-bars", "가로 막대 차트"], ["ds-donut", "도넛 차트"], ["ds-chart", "차트"], ["ds-dots", "점 차트"], ["ds-spark", "작은 선 차트"],
+    ["hb-quote", "후기 카드", "후기 카드 Testimonial"], ["hb-price", "요금 카드", "가격 카드 Pricing card"], ["amount", "가격", "가격"], ["hb-table", "가격표", "가격표 Pricing table"], ["hb-note", "작은 안내", "각주 Caption"],
+    ["ds-site-nav", "위 메뉴", "내비게이션 바 · GNB"], ["ds-site-nav-cta", "메뉴 문의 단추", "CTA 버튼"], ["brand", "로고", "로고"], ["mark", "로고 표시", "로고 마크"],
+    ["ds-hero-wrap", "첫 화면", "히어로 Hero"], ["ds-hero", "첫 화면 글", "히어로 글"], ["ds-hub-split", "첫 화면(글 + 사진)", "스플릿 히어로"], ["ds-hub-head", "머리 글", "헤더"],
+    ["eyebrow", "머리말", "아이브로 Eyebrow"], ["ds-hub-eyebrow", "머리말", "아이브로 Eyebrow"], ["lead", "소개 글", "리드 문단 Lead"], ["ds-mkt-lead", "소개 글", "리드 문단 Lead"], ["ds-hero-cta", "단추 묶음", "CTA 버튼 묶음"],
+    ["ds-btn-pill", "알약 단추", "필 버튼 Pill"], ["ds-btn-primary", "채운 단추", "주 버튼 Primary"], ["ds-btn-secondary", "보조 단추", "보조 버튼 Secondary"], ["ds-btn", "단추", "버튼"],
+    ["ds-mkt-h2", "구역 제목", "섹션 제목"], ["ds-mkt-section", "구역", "섹션"],
+    ["ds-feature-grid", "카드 격자", "카드 그리드"], ["ds-feature-card", "카드", "카드 Card"], ["ds-tiles", "타일 격자", "벤토 그리드"], ["ds-tile", "타일", "타일 Tile"], ["pic", "사진 칸", "썸네일"], ["txt", "타일 글", "캡션"],
+    ["ds-stat", "숫자 카드", "통계 카드 KPI"], ["value", "숫자", "수치"], ["label", "숫자 이름", "라벨"], ["ds-steps", "진행 단계", "프로세스 단계 Steps"], ["ds-accordion", "접는 목록", "아코디언 Accordion"],
+    ["ds-cta-band", "문의 띠", "CTA 띠"], ["ds-site-foot", "맨 아래", "푸터 Footer"], ["sf-about", "회사 소개", "푸터 소개"], ["sf-note", "맨 아래 작은 글", "푸터 각주"],
+    ["ds-chip", "꼬리표", "칩 · 태그 Chip"], ["ds-hub-chips", "거르개 줄", "필터 칩 묶음"], ["ds-hub-chip", "거르개 칩", "필터 칩"], ["ds-hub-search", "찾기 칸", "검색창 Search"], ["ds-tiles-empty", "찾은 것 없음 안내", "빈 상태 Empty state"],
+    ["ds-table", "표", "데이터 테이블"], ["ds-banner", "알림 띠", "배너 Banner"], ["ds-field", "입력 칸 묶음", "폼 필드"], ["ds-input", "입력 칸", "텍스트 필드"], ["ds-switch", "스위치", "스위치 Switch"],
+    ["ds-tabs", "탭", "탭 Tabs"], ["ds-tab", "탭 하나", "탭"], ["ds-empty", "빈 화면", "빈 상태 Empty state"], ["ds-stepper", "단계 표시", "스테퍼 Stepper"], ["ds-toast", "잠깐 뜨는 알림", "토스트 Toast"],
+    ["ds-modal", "대화 상자", "모달 Modal"], ["ds-pagination", "쪽 넘김", "페이지네이션"], ["ds-breadcrumb", "경로 표시", "브레드크럼"], ["ds-avatar", "얼굴 동그라미", "아바타 Avatar"], ["ds-progress", "진행 막대", "프로그레스 바"],
+    ["ds-bars", "가로 막대 차트", "막대 차트 Bar chart"], ["ds-donut", "도넛 차트", "도넛 차트 Donut"], ["ds-chart", "차트", "차트"], ["ds-dots", "점 차트", "단위 점 차트 Unit chart"], ["ds-spark", "작은 선 차트", "스파크라인 Sparkline"],
   ];
   const TAGS = { H1: "큰 제목", H2: "구역 제목", H3: "작은 제목", H4: "작은 제목", P: "글", A: "링크", BUTTON: "단추", IMG: "사진", FIGURE: "그림 묶음", FIGCAPTION: "그림 설명",
     BLOCKQUOTE: "인용 글", UL: "목록", OL: "번호 목록", LI: "목록 한 줄", TABLE: "표", TR: "표 한 줄", TH: "표 머리 칸", TD: "표 칸", INPUT: "입력 칸", TEXTAREA: "긴 입력 칸",
     SELECT: "고르기 칸", LABEL: "칸 이름", NAV: "메뉴", HEADER: "머리", FOOTER: "맨 아래", SECTION: "구역", DETAILS: "질문 하나", SUMMARY: "질문", SMALL: "작은 글", B: "굵은 글", SPAN: "글 조각", SVG: "그림" };
+  const TAG_TERMS = { H1: "제목 H1", H2: "섹션 제목 H2", H3: "소제목 H3", H4: "소제목 H4", P: "본문", A: "링크", BUTTON: "버튼", IMG: "이미지", FIGURE: "피겨", FIGCAPTION: "캡션",
+    BLOCKQUOTE: "인용 Quote", UL: "리스트", OL: "번호 리스트", LI: "리스트 항목", TABLE: "테이블", TH: "헤더 셀", TD: "셀", INPUT: "인풋", TEXTAREA: "텍스트 영역", SELECT: "셀렉트",
+    LABEL: "라벨", NAV: "내비게이션", HEADER: "헤더", FOOTER: "푸터", SECTION: "섹션", DETAILS: "아코디언 항목", SUMMARY: "아코디언 제목", SMALL: "캡션", SVG: "아이콘 · 그래픽" };
   const VARIANT = { primary: "채운", ghost: "테두리" };
 
   const nameOf = el => {
@@ -34,6 +37,11 @@
       return v && /단추|꼬리표|칩/.test(n) ? `${v} ${n}` : n;
     }
     return null;
+  };
+  const termOf = el => {
+    const cls = el.classList ? [...el.classList] : [];
+    for (const [c, , t] of NAMES) if (cls.includes(c)) return t || "";
+    return TAG_TERMS[el.tagName] || "";
   };
   const text = el => (el.innerText || el.alt || el.value || el.getAttribute?.("aria-label") || "").replace(/\s+/g, " ").trim();
   const short = t => (t.length > 28 ? t.slice(0, 28) + "…" : t);
@@ -67,7 +75,7 @@
   };
   const describe = el => {
     const a = area(el), p = path(el), t = short(text(el));
-    return { where: [a, ...p].filter(Boolean).join(" › "), text: t, css: css(el) };
+    return { where: [a, ...p].filter(Boolean).join(" › "), term: termOf(el), text: t, css: css(el) };
   };
 
   // 화면 — 모양은 토큰으로만
@@ -106,6 +114,7 @@ body.pt-on .pt-ui, body.pt-on .pt-ui *{cursor:auto !important}`;
 <h2>고칠 곳 가리키기</h2>
 <p>화면에서 고칠 곳을 누르세요. 이름은 몰라도 돼요.</p>
 <div class="pt-where" aria-live="polite">아직 고른 곳이 없어요.</div>
+<p class="pt-term"></p>
 <p class="pt-text"></p>
 <div class="pt-row"><button type="button" class="pt-up" disabled>더 넓게</button><button type="button" class="pt-down" disabled>더 좁게</button></div>
 <textarea class="pt-note" aria-label="무엇을 바꿀까요?" placeholder="무엇을 바꿀까요? (예: 더 크게, 색을 연하게, 빼 주세요)"></textarea>
@@ -121,7 +130,7 @@ body.pt-on .pt-ui, body.pt-on .pt-ui *{cursor:auto !important}`;
     if (!el) { box.style.display = "none"; if (withTag) tag.style.display = "none"; return; }
     const r = el.getBoundingClientRect();
     Object.assign(box.style, { display: "block", top: r.top - 3 + "px", left: r.left - 3 + "px", width: r.width + 6 + "px", height: r.height + 6 + "px" });
-    if (withTag) { tag.textContent = describe(el).where; Object.assign(tag.style, { display: "block", left: Math.max(4, r.left) + "px", top: (r.top > 30 ? r.top - 28 : r.bottom + 6) + "px" }); }
+    if (withTag) { { const d = describe(el); tag.textContent = d.term ? `${d.where}  ·  ${d.term}` : d.where; } Object.assign(tag.style, { display: "block", left: Math.max(4, r.left) + "px", top: (r.top > 30 ? r.top - 28 : r.bottom + 6) + "px" }); }
   };
   const refresh = () => { place(selBox, sel, true); };
   const show = () => {
@@ -132,12 +141,13 @@ body.pt-on .pt-ui, body.pt-on .pt-ui *{cursor:auto !important}`;
     if (!has) return;
     const d = describe(sel);
     q(".pt-where").textContent = d.where;
+    q(".pt-term").textContent = d.term ? `이름: ${d.term} — AI나 디자이너에게는 이 이름이 통해요` : "";
     q(".pt-text").textContent = d.text ? `들어 있는 글: 「${d.text}」` : "";
     refresh();
   };
-  const entry = () => { const d = describe(sel); const note = q(".pt-note").value.trim(); return `[고칠 곳] ${d.where}${d.text ? ` — 「${d.text}」` : ""}\n[바꿀 것] ${note || "(적지 않음)"}\n[찾기] ${d.css}`; };
+  const entry = () => { const d = describe(sel); const note = q(".pt-note").value.trim(); return `[고칠 곳] ${d.where}${d.text ? ` — 「${d.text}」` : ""}${d.term ? `\n[이름] ${d.term}` : ""}\n[바꿀 것] ${note || "(적지 않음)"}\n[찾기] ${d.css}`; };
   const head = () => `[가리키기] 쪽: ${document.title}${location.pathname.endsWith(".html") ? ` (${location.pathname.split("/").pop()})` : ""}`;
-  const drawList = () => { q(".pt-list").innerHTML = ""; list.forEach((t, i) => { const li = document.createElement("li"); const s = document.createElement("span"); s.textContent = t.split("\n")[0].replace("[고칠 곳] ", "") + " — " + t.split("\n")[1].replace("[바꿀 것] ", ""); const b = document.createElement("button"); b.type = "button"; b.textContent = "빼기"; b.onclick = () => { list.splice(i, 1); drawList(); show(); }; li.append(s, b); q(".pt-list").append(li); }); };
+  const drawList = () => { q(".pt-list").innerHTML = ""; list.forEach((t, i) => { const li = document.createElement("li"); const s = document.createElement("span"); s.textContent = t.split("\n")[0].replace("[고칠 곳] ", "") + " — " + (t.split("\n").find(x => x.startsWith("[바꿀 것]")) || "").replace("[바꿀 것] ", ""); const b = document.createElement("button"); b.type = "button"; b.textContent = "빼기"; b.onclick = () => { list.splice(i, 1); drawList(); show(); }; li.append(s, b); q(".pt-list").append(li); }); };
 
   const setOn = v => {
     on = v; toggle.setAttribute("aria-pressed", String(v)); toggle.textContent = v ? "가리키기 끄기" : "가리키기";
