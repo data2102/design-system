@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여백 자료함</title>
+<meta name="claude:search" content="인스타그램·블로그에서 본 UI/UX 디자인 정보를 모아 두는 자료함이에요. 링크를 넣으면 쌓이고, 계정별·갈래별로 보고, 상태(새로 옴·정리함·검토 후보·반영함·넘김)를 바꿔 디자인 시스템에 넣을지 정해요. 스크랩북, 레퍼런스 보드, 북마크 관리 같은 도구예요.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:var(--font-sans);font-size:var(--fs-body);line-height:var(--lh-body);overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:var(--sp-6) var(--sp-4) var(--sp-12)}
+header h1{margin:0;font-size:var(--fs-display);line-height:var(--lh-tight);letter-spacing:var(--ls-tight)}
+header p{margin:var(--sp-2) 0 0;color:var(--text-secondary);max-width:40em}
+.add{margin-top:var(--sp-5);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) auto;gap:var(--sp-2);padding:var(--sp-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.add .ds-btn{min-height:48px;white-space:nowrap}
+.add .note{grid-column:1/-1;margin:0;font-size:var(--fs-caption);color:var(--text-secondary)}
+.sum{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-3)}
+.sum button{min-height:44px;padding:0 var(--sp-4);border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface);color:var(--text-primary);font:inherit;font-size:var(--fs-caption);cursor:pointer}
+.sum button b{margin-left:var(--sp-1)}
+.sum button[aria-pressed=true]{background:var(--text-primary);border-color:var(--text-primary);color:var(--bg)}
+.sum button:focus-visible,.card a:focus-visible,.acc button:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+.bar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--sp-2);margin-bottom:var(--sp-4)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--sp-12) * 6));gap:var(--sp-5);align-items:start}
+.list{display:grid;gap:var(--sp-3)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-4) var(--sp-5)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);font-size:var(--fs-caption);color:var(--text-secondary)}
+.top .who{font-weight:var(--fw-bold);color:var(--text-primary)}
+.card h3{margin:var(--sp-2) 0 var(--sp-1);font-size:var(--fs-subhead);line-height:var(--lh-tight)}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.gist{margin:0;color:var(--text-secondary);font-size:var(--fs-caption)}
+.terms{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-2)}
+.terms span{font-size:var(--fs-footnote);padding:calc(var(--sp-1) / 2) var(--sp-2);border-radius:var(--radius-pill);background:var(--surface-2,var(--bg));border:1px solid var(--border);color:var(--text-secondary)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--border);font-size:var(--fs-caption);color:var(--text-secondary)}
+.foot .ds-select{width:auto}
+.foot .ds-select select{height:40px;font-size:var(--fs-caption)}
+.foot .to{flex:1 1 12em}
+.st{font-size:var(--fs-footnote);font-weight:var(--fw-bold);padding:calc(var(--sp-1) / 2) var(--sp-2);border-radius:var(--radius-sm)}
+.st.new{background:var(--accent-bg);color:var(--accent-strong)}
+.st.done{background:var(--bg);color:var(--text-secondary);border:1px solid var(--border)}
+.st.cand{background:var(--warning-bg);color:var(--warning-strong)}
+.st.in{background:var(--success-bg);color:var(--success-strong)}
+.st.skip{background:transparent;color:var(--text-tertiary);border:1px dashed var(--border)}
+aside{display:grid;gap:var(--sp-3)}
+aside h2{margin:0;font-size:var(--fs-subhead)}
+.acc{display:grid;gap:var(--sp-2);margin:var(--sp-2) 0 0;padding:0;list-style:none}
+.acc button{width:100%;text-align:left;display:block;min-height:44px;padding:var(--sp-2) var(--sp-3);border-radius:var(--radius-md);border:1px solid var(--border);background:var(--surface);color:var(--text-primary);font:inherit;cursor:pointer}
+.acc button[aria-pressed=true]{border-color:var(--accent-strong);box-shadow:inset 0 0 0 1px var(--accent-strong)}
+.acc b{display:block;font-size:var(--fs-caption)}
+.acc small{display:block;color:var(--text-secondary);font-size:var(--fs-footnote)}
+.help{font-size:var(--fs-caption);color:var(--text-secondary)}
+.help ol{margin:var(--sp-2) 0 0;padding-left:1.2em}
+.help .ds-btn{margin-top:var(--sp-3);width:100%}
+.msg{min-height:1.5em;font-size:var(--fs-caption);color:var(--text-secondary);margin-top:var(--sp-2)}
+.empty{padding:var(--sp-8) var(--sp-4);text-align:center;color:var(--text-secondary);background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-lg)}
+.sample{font-size:var(--fs-footnote);color:var(--text-tertiary);margin-top:var(--sp-2)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}aside{order:-1}.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar .ds-search,.bar>:first-child{grid-column:1/-1}}
+@media(max-width:600px){.add{grid-template-columns:minmax(0,1fr)}header h1{font-size:var(--fs-title)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>여백 자료함</h1>
+  <p>인스타·블로그에서 본 디자인 정보를 모아 두는 곳이에요. 링크만 넣어 두면 Claude가 읽고 정리해서, 사전이나 디자인 시스템에 넣을지 같이 정해요.</p>
+</header>
+
+<form class="add" id="addForm" autocomplete="off">
+  <input class="ds-input" id="addUrl" type="url" inputmode="url" placeholder="링크 붙여 넣기 (https://www.instagram.com/…)" aria-label="링크" required>
+  <input class="ds-input" id="addMemo" type="text" placeholder="왜 저장했는지 한 줄 (선택)" aria-label="한 줄 메모">
+  <button class="ds-btn ds-btn-primary" type="submit" id="addBtn">넣기</button>
+  <p class="note" id="addMsg" aria-live="polite">넣은 링크는 「새로 옴」으로 쌓여요. 대화에서 "자료함 정리해 줘"라고 하면 Claude가 읽고 채워요.</p>
+</form>
+
+<div class="sum" id="sum" role="group" aria-label="상태로 거르기"></div>
+
+<div class="bar">
+  <input class="ds-input" id="q" type="search" placeholder="찾기 — 용어, 계정, 내용" aria-label="찾기">
+  <label class="ds-select"><select id="topic" aria-label="갈래"></select></label>
+  <label class="ds-select"><select id="sort" aria-label="정렬"><option value="new">최근 넣은 순</option><option value="old">오래된 순</option><option value="acc">계정별</option></select></label>
+</div>
+
+<div class="main">
+  <section>
+    <div class="list" id="list"><div class="empty" id="loading">자료를 불러오는 중이에요…</div></div>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>계정</h2>
+      <ul class="acc" id="acc"></ul>
+    </div>
+    <div class="card help">
+      <h2>이렇게 써요</h2>
+      <ol>
+        <li>좋은 게시물을 보면 링크를 위에 넣어요.</li>
+        <li>몇 개 모이면 대화에서 "자료함 정리해 줘".</li>
+        <li>Claude가 요지·용어·갈래를 채우고, 쓸 만한 건 「검토 후보」로 올려요.</li>
+        <li>채택하면 「반영함」과 어디에 넣었는지가 남아요.</li>
+      </ol>
+      <button class="ds-btn ds-btn-secondary" type="button" id="askBtn">정리 부탁 글 복사</button>
+      <div class="msg" id="askMsg" aria-live="polite"></div>
+    </div>
+  </aside>
+</div>
+</div>
+
+<script>
+{
+const STATUS = [
+  ["new", "새로 옴"], ["done", "정리함"], ["cand", "검토 후보"], ["in", "반영함"], ["skip", "넘김"]
+];
+const TOPICS = ["UI 이름", "인터랙션·움직임", "AI 티 빼기", "홈페이지·포트폴리오", "색·글꼴", "도구·AI 작업", "기타"];
+const stName = Object.fromEntries(STATUS);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const accOf = u => { const m = /instagram\.com\/(?!p\/|reel\/|reels\/|stories\/)([A-Za-z0-9._]+)/.exec(u || ""); return m ? m[1] : ""; };
+
+let items = [], accounts = [], db = null, canWrite = true;
+const view = { st: "all", topic: "all", acc: "", q: "", sort: "new" };
+
+$("topic").innerHTML = `<option value="all">갈래 전체</option>` + TOPICS.map(t => `<option>${esc(t)}</option>`).join("");
+
+const counts = () => {
+  const c = { all: items.length }; STATUS.forEach(([k]) => c[k] = 0);
+  items.forEach(i => { c[i.status] = (c[i.status] || 0) + 1; });
+  return c;
+};
+const drawSum = () => {
+  const c = counts();
+  $("sum").innerHTML = [["all", "전체"], ...STATUS].map(([k, n]) =>
+    `<button type="button" data-st="${k}" aria-pressed="${view.st === k}">${esc(n)}<b>${c[k] || 0}</b></button>`).join("");
+};
+const drawAcc = () => {
+  const map = {};
+  items.forEach(i => { if (i.account) map[i.account] = (map[i.account] || 0) + 1; });
+  const known = Object.fromEntries(accounts.map(a => [a.handle, a]));
+  const names = [...new Set([...accounts.map(a => a.handle), ...Object.keys(map)])].sort((a, b) => (map[b] || 0) - (map[a] || 0));
+  $("acc").innerHTML = names.length ? names.map(h => {
+    const a = known[h] || {};
+    return `<li><button type="button" data-acc="${esc(h)}" aria-pressed="${view.acc === h}"><b>@${esc(h)} · ${map[h] || 0}개</b><small>${esc(a.about || "")}</small></button></li>`;
+  }).join("") : `<li class="help">아직 없어요. 링크를 넣으면 계정이 여기에 모여요.</li>`;
+};
+const match = i => {
+  if (view.st !== "all" && i.status !== view.st) return false;
+  if (view.topic !== "all" && i.topic !== view.topic) return false;
+  if (view.acc && i.account !== view.acc) return false;
+  if (view.q) {
+    const hay = [i.title, i.gist, i.memo, i.account, i.to, i.topic, ...(i.terms || [])].join(" ").toLowerCase();
+    if (!hay.includes(view.q.toLowerCase())) return false;
+  }
+  return true;
+};
+const card = i => {
+  const url = safeUrl(i.url);
+  const title = i.title || (i.status === "new" ? "아직 정리 전이에요" : "제목 없음");
+  return `<article class="card" data-id="${esc(i.id)}">
+    <div class="top"><span class="st ${esc(i.status)}">${esc(stName[i.status] || i.status)}</span>
+      ${i.account ? `<span class="who">@${esc(i.account)}</span>` : ""}
+      ${i.kind ? `<span>${esc(i.kind)}</span>` : ""}${i.topic ? `<span>· ${esc(i.topic)}</span>` : ""}
+      <span>· ${esc(i.added || "")}</span></div>
+    <h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a>` : esc(title)}</h3>
+    ${i.gist ? `<p class="gist">${esc(i.gist)}</p>` : ""}
+    ${i.memo ? `<p class="gist">메모: ${esc(i.memo)}</p>` : ""}
+    ${(i.terms || []).length ? `<div class="terms">${i.terms.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+    <div class="foot">
+      <label class="ds-select"><select data-set="status" aria-label="상태 바꾸기"${canWrite ? "" : " disabled"}>${STATUS.map(([k, n]) => `<option value="${k}"${k === i.status ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+      <span class="to">${i.to ? `넣은 곳: ${esc(i.to)}` : ""}</span>
+    </div>
+  </article>`;
+};
+const draw = () => {
+  drawSum(); drawAcc();
+  let rows = items.filter(match);
+  const by = { new: (a, b) => (b.added || "").localeCompare(a.added || "") || (b.t || 0) - (a.t || 0),
+               old: (a, b) => (a.added || "").localeCompare(b.added || ""),
+               acc: (a, b) => (a.account || "~").localeCompare(b.account || "~") };
+  rows.sort(by[view.sort]);
+  $("list").innerHTML = rows.length ? rows.map(card).join("") :
+    `<div class="empty">${items.length ? "이 조건에 맞는 자료가 없어요. 거르기를 줄여 보세요." : "첫 링크를 넣어 보세요. 인스타 게시물, 릴스, 블로그 글 모두 돼요."}</div>`;
+};
+
+$("sum").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; view.st = b.dataset.st; draw(); });
+$("acc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; view.acc = view.acc === b.dataset.acc ? "" : b.dataset.acc; draw(); });
+$("topic").addEventListener("change", e => { view.topic = e.target.value; draw(); });
+$("sort").addEventListener("change", e => { view.sort = e.target.value; draw(); });
+$("q").addEventListener("input", e => { view.q = e.target.value.trim(); draw(); });
+
+$("list").addEventListener("change", async e => {
+  const s = e.target.closest("select[data-set=status]"); if (!s || !db) return;
+  const id = s.closest("[data-id]").dataset.id;
+  s.disabled = true;
+  try { await db.doc("items/" + id).update({ status: s.value }); }
+  catch (err) { $("addMsg").textContent = "상태를 바꾸지 못했어요. 잠시 뒤 다시 해 주세요."; }
+  s.disabled = false;
+});
+
+$("addForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const url = $("addUrl").value.trim();
+  if (!/^https:\/\//.test(url)) { $("addMsg").textContent = "https:// 로 시작하는 링크를 넣어 주세요."; return; }
+  if (!db) { $("addMsg").textContent = "저장소에 연결되지 않아 넣을 수 없어요."; return; }
+  const clean = url.replace(/[?#].*$/, "");
+  if (items.some(i => (i.url || "").replace(/[?#].*$/, "") === clean)) { $("addMsg").textContent = "이미 들어 있는 링크예요."; return; }
+  $("addBtn").disabled = true;
+  try {
+    await db.collection("items").add({ url: clean, account: accOf(clean), memo: $("addMemo").value.trim(), status: "new", added: today(), t: Date.now(), terms: [] });
+    $("addUrl").value = ""; $("addMemo").value = "";
+    $("addMsg").textContent = "넣었어요. 「새로 옴」에 있어요.";
+  } catch (err) {
+    canWrite = !(err && err.code === "invalid_argument");
+    $("addMsg").textContent = err && err.code === "quota_exceeded" ? "자료함이 가득 찼어요. 넘김 자료를 지워 주세요." : "넣지 못했어요. 이 페이지를 고칠 수 있는 사람만 넣을 수 있어요.";
+  }
+  $("addBtn").disabled = false;
+});
+
+$("askBtn").addEventListener("click", async () => {
+  const n = items.filter(i => i.status === "new").length;
+  const text = n ? `여백 자료함에 새로 온 ${n}개 정리해 줘` : "여백 자료함 검토 후보 같이 보자";
+  try { await navigator.clipboard.writeText(text); $("askMsg").textContent = `복사했어요: "${text}"`; }
+  catch { $("askMsg").textContent = `이렇게 적어 주세요: "${text}"`; }
+});
+
+addEventListener("claude:export", e => e.detail.setRows("#list", items.filter(match).map(i => ({
+  상태: stName[i.status] || i.status, 계정: i.account || "", 제목: i.title || "", 요지: i.gist || "", 용어: (i.terms || []).join(", "), 갈래: i.topic || "", 넣은곳: i.to || "", 링크: i.url || "", 넣은날: i.added || ""
+}))));
+
+(async () => {
+  const timer = setTimeout(() => { const l = $("loading"); if (l) l.textContent = "자료를 아직 못 불러왔어요. 연결되면 저절로 보여요."; }, 10000);
+  db = await claude.use("db");
+  if (!db) { clearTimeout(timer); $("list").innerHTML = `<div class="empty">저장소에 연결되지 않았어요. 로그인한 상태에서 열어 주세요.</div>`; $("addBtn").disabled = true; return; }
+  db.collection("items").onSnapshot(s => {
+    if (!s.metadata.fromCache) clearTimeout(timer);
+    items = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    const f = document.activeElement;
+    if (f && f.closest && f.closest("#list select")) return;
+    draw();
+  }, () => { clearTimeout(timer); $("list").innerHTML = `<div class="empty">자료를 불러오지 못했어요. 페이지를 다시 열어 주세요.</div>`; });
+  db.collection("accounts").onSnapshot(s => { accounts = s.docs.map(d => ({ handle: d.id, ...d.data() })); drawAcc(); }, () => {});
+  const user = await claude.use("user");
+  if (user && user.can) { try { const w = await user.can("data.write"); if (w === false) { canWrite = false; $("addBtn").disabled = true; $("addMsg").textContent = "보기만 할 수 있어요."; draw(); } } catch {} }
+})();
+}
+</script>
+</body>
+</html>

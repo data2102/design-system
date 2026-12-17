@@ -18,6 +18,7 @@
 | **넘기는 안내서** | `handoff/` | 본체가 바뀌면 같이 고친다. 사이트 적용은 각 사이트 세션에서 |
 | **가이드** | `ui-dictionary.md` `effects.md` `image-style.md` `ai-workflow.md` `references.md` `roadmap.md` | 자유롭게 보강 |
 | **도구** | `point/point.js`(가리키기 — 눌러서 고칠 곳 알려 주기) | 자유롭게 보강. 이름표는 `ui-dictionary.md` 말로. 쓰는 법 `point/README.md` |
+| **자료함** | `collect/`(인스타·블로그에서 본 디자인 정보 모으기 — 아티팩트 저장소에 쌓임) | 자유롭게 보강. "자료함 정리해 줘"면 `collect/README.md` 순서대로 |
 | **모음 원본** | `catalog/items.json` `catalog/snippets/` | 자유롭게 보강. 고친 뒤 `node catalog/build.js`. 쓰는 법 `catalog/README.md` |
 | **틀** | `templates/` | 자유롭게 보강. 값은 토큰으로만. 쓰는 법은 `image-style.md` §7 |
 | **조사(검토 전)** | `research/` | 자유롭게 추가. DS 규칙이 아님 |
