@@ -159,6 +159,7 @@ ${css.map(h => `<link rel="stylesheet" href="${esc(h)}">`).join("\n")}
 .hb-note{margin-top:var(--sp-6);font-size:var(--fs-caption);color:var(--text-tertiary)}</style></head>
 <body class="ds-page">
 ${data.blocks.map(b => { const x = typeOf(b); return blocks[x](b).replace(/^<(\w+)/, `<$1 data-block="${esc(noOf[x])}"`); }).join("\n")}
+${data.point === false ? "" : `<script src="${esc(base)}point/point.js" defer></script>`}
 </body></html>`;
 }
 

@@ -141,6 +141,7 @@ ${tiles}
   q.addEventListener("input", apply);
 }
 </script>
+<script src="point/point.js" defer></script>
 </body>
 </html>
 `;
