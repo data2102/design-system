@@ -158,6 +158,7 @@
   .ds-stat .spark{display:block; width:100%; height:34px; margin-top:10px;}
   .ds-delta{display:inline-flex; align-items:center; gap:3px; font-size:12px; font-weight:500;}
   .ds-delta.pos{color:var(--success);} .ds-delta.neg{color:var(--danger);}
+  .ds-delta .vs{color:var(--text-tertiary); font-weight:400; margin-left:4px;}
   .ds-bars{display:flex; flex-direction:column; gap:10px;}
   .ds-bar-row{display:flex; align-items:center; gap:10px; font-size:13px;}
   .ds-bar-row .k{width:44px; color:var(--text-secondary);}
@@ -303,7 +304,7 @@
   <div class="sec">
     <div class="row" style="gap:10px; align-items:stretch; margin-bottom:16px;">
       <div class="ds-stat" style="flex:1;">
-        <div class="label">이번 달 참여 예정 <span class="ds-delta pos">▲ 12%</span></div>
+        <div class="label">이번 달 참여 예정 <span class="ds-delta pos">▲ 12%<span class="vs">지난달보다</span></span></div>
         <div class="value">47.2<small>억</small></div>
         <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none">
           <polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="0,26 20,22 40,24 60,14 80,17 100,7 118,9"/>
@@ -311,7 +312,7 @@
         </svg>
       </div>
       <div class="ds-stat" style="flex:1;">
-        <div class="label">낙찰률 <span class="ds-delta neg">▼ 3%</span></div>
+        <div class="label">낙찰률 <span class="ds-delta neg">▼ 3%p<span class="vs">지난달보다</span></span></div>
         <div class="value">68<small>%</small></div>
         <div style="display:flex; justify-content:center; margin-top:6px;"><div class="ds-donut"><span class="center">68%</span></div></div>
       </div>
