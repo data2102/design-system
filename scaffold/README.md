@@ -21,7 +21,7 @@
 | 부품 | 클래스 |
 |---|---|
 | 헤더 | `.yb-head` (h1 + `.yb-sub` + `.yb-toolbar`) |
-| KPI | `.yb-kpis` > `.yb-kpi` (`.lab`/`.val`/`.yb-delta pos|neg`) |
+| KPI | `.yb-kpis` > `.yb-kpi` (`.lab`/`.val`/`.yb-delta pos|neg` + 비교 기준 `.vs` — 「▲ 12%<span class="vs">지난주보다</span>」) |
 | 패널 | `.yb-panel` (+ `.yb-panel-head`) |
 | 표 | `.yb-table.hover` (`th.num`/`td.num`, `.up`/`.down`, `tr.tot`) |
 | 이상신호 | `.yb-alert.yb-alert-crit|warn|info|ok` |
