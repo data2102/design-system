@@ -26,6 +26,10 @@
 ### Added — 「고를 수 있는 것」 모음 (2026-12-15)
 - [`catalog.html`](catalog.html) ← [`catalog/`](catalog/) — 부품 12 · 홈페이지 블록 8 · 화면 6 · 틀 3 · 참고 7을 한 쪽에. 종류로 걸러 보기 · 찾기, 항목마다 주소(`catalog.html#id`). 부품 그림은 견본(`catalog/snippets/`)을 찍어 만든다. `items.json` 한 줄로 항목을 더한다
 - `work.html`에서 모음으로 이어지는 링크. [`roadmap.md`](roadmap.md)에 장기 방향(보여 주기 · 고르기 · 쌓기)
+### Added — 증감 표시에 비교 기준 (2026-12-18, 채택 R-062)
+- `components.css` `.ds-delta .vs` · `dashboard.css` `.yb-delta .vs` — 증감 뒤에 붙는 비교 기준 말(「지난주보다」)을 흐린 글자 · 보통 굵기로. 새 토큰 없음
+- [`components.md`](components.md) Stat tile + Delta — 「증감에는 무엇과 비교했는지 함께 적어요」: 기본은 바로 뒤에 짧게, 숫자가 작으면 카드 아래 전 값까지, 줄 전체가 같은 기준이면 줄 위에 한 번. 비율 변화는 `%p`
+- `showcase.html` · `examples.html` 예시를 새 꼴로. 근거: ux_superplanning 그래프 용어 조사(PR #8), 시안 [`research/lab/2026-12-18-delta/`](research/lab/2026-12-18-delta/)
 ### Added — 「여백으로 만든 것」 쪽 (2026-12-15)
 - [`work.html`](work.html) + `work/` 그림 — 외주 손님에게 보여 주는 결과물 쪽. 리플로 사이트 · 가계부 체험판 실제 화면, 같은 예시 홈페이지를 테마만 바꾼 세 얼굴(리플로 · 가계부 · 어두운 화면), 블록 홈페이지와 인스타 카드, 대비 자동 검사 등 지키는 것, 일하는 순서. 새 CSS 없이 본체 클래스 + 토큰만
 ### Added — 홈페이지 블록 (2026-12-15, 채택 R-053)

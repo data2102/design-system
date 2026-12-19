@@ -36,6 +36,7 @@
 /* ---- Delta (추세) -------------------------------------- */
 .yb-delta { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-footnote); font-weight: var(--fw-medium); }
 .yb-delta.pos { color: var(--success); } .yb-delta.neg { color: var(--danger); } .yb-delta.flat { color: var(--text-tertiary); }
+.yb-delta .vs { color: var(--text-tertiary); font-weight: var(--fw-regular); margin-left: var(--sp-1); }   /* 비교 기준 「지난주보다」 (R-062) */
 
 /* ---- 패널 ---------------------------------------------- */
 .yb-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);

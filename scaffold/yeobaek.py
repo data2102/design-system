@@ -491,6 +491,7 @@ COMPONENTS = r"""
 .ds-delta.pos { color:var(--success); }   /* 문맥상 "좋음" */
 .ds-delta.neg { color:var(--danger); }    /* 문맥상 "나쁨" */
 .ds-delta.neutral { color:var(--text-tertiary); }
+.ds-delta .vs { color:var(--text-tertiary); font-weight:var(--fw-regular); margin-left:var(--sp-1); }   /* 비교 기준 「지난주보다」 (R-062) */
 /* 참고: 한국 증시 관습(상승=빨강)이 필요하면 pos↔neg 색을 프로젝트에서 스왑 */
 
 /* ---- 가로 막대 차트 ------------------------------------ */
@@ -591,6 +592,7 @@ DASHBOARD = r"""
 /* ---- Delta (추세) -------------------------------------- */
 .yb-delta { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-footnote); font-weight: var(--fw-medium); }
 .yb-delta.pos { color: var(--success); } .yb-delta.neg { color: var(--danger); } .yb-delta.flat { color: var(--text-tertiary); }
+.yb-delta .vs { color: var(--text-tertiary); font-weight: var(--fw-regular); margin-left: var(--sp-1); }   /* 비교 기준 「지난주보다」 (R-062) */
 
 /* ---- 패널 ---------------------------------------------- */
 .yb-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);

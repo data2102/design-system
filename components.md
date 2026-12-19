@@ -271,12 +271,20 @@
 
 ```html
 <div class="ds-stat">
-  <div class="label">이번 달 참여 예정 <span class="ds-delta pos">▲ 12%</span></div>
+  <div class="label">이번 달 참여 예정 <span class="ds-delta pos">▲ 12%<span class="vs">지난달보다</span></span></div>
   <div class="value">47.2<small>억</small></div>
   <svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none">…</svg>
 </div>
 ```
 - `.ds-delta`: `.pos`(좋음·초록) / `.neg`(나쁨·빨강) / `.neutral`. 색은 방향이 아니라 **의미**에 맞춰 선택.
+- **증감에는 무엇과 비교했는지 함께 적어요** (R-062). 「▲ 12%」만 있으면 어제와 견준 건지 작년과 견준 건지 알 수 없어요. 기준 말은 `.vs`(흐린 글자 · 보통 굵기)로 낮춰 숫자가 먼저 읽히게 해요. 대시보드 키트는 `.yb-delta .vs`.
+  - **기본** — 증감 바로 뒤에 짧게: `▲ 12% 지난주보다` · `▼ 3%p 지난달보다` · `— 0% 어제와 같아요`.
+  - **전 값까지** — 숫자가 작거나 들쭉날쭉해서 %만으로 오해가 생길 때(3건 → 6건도 100%), 카드 아래에 전 값을 적어요.
+    ```html
+    <div class="foot"><span class="ds-delta pos">▲ 12%<span class="vs">지난주 42.1억</span></span></div>
+    ```
+  - **줄 위에 한 번** — 한 줄의 카드가 모두 같은 기준이면 줄 위에 `<p class="ds-help">지난주와 비교</p>`를 한 번 적고 카드에는 「▲ 12%」만 둬요. 같은 말이 카드마다 반복되지 않게.
+  - 비율(%)이 바뀐 값은 `%p`로 적어요(68% → 65%는 「▼ 3%p」).
 
 ### 가로 막대 차트
 
