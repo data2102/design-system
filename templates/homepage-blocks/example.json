@@ -40,6 +40,38 @@
    }
   },
   {
+   "type": "로고 띠-1",
+   "id": "clients",
+   "title": "이런 곳의 공간을 만들었어요",
+   "items": [
+    {
+     "name": "모래알 커피",
+     "agreed": true
+    },
+    {
+     "name": "들꽃 책방",
+     "agreed": true
+    },
+    {
+     "name": "느린 빵집",
+     "agreed": true
+    },
+    {
+     "name": "초록 문구",
+     "agreed": true
+    },
+    {
+     "name": "바람 꽃집",
+     "agreed": true
+    },
+    {
+     "name": "골목 식당",
+     "agreed": true
+    }
+   ],
+   "note": "시안용 예시 이름이에요. 실제로는 허락받은 곳만 올려요."
+  },
+  {
    "type": "services",
    "id": "services",
    "title": "하는 일",

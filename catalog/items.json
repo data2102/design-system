@@ -150,6 +150,20 @@
    "doc": "templates/homepage-blocks/README.md"
   },
   {
+   "id": "block-logos",
+   "kind": "블록",
+   "name": "로고 띠-1 · 로고 띠",
+   "desc": "함께 일한 곳을 한 줄로. 허락받은 곳만, 4~8개, 회색 한 색. 로고 그림이 없으면 이름 글자로.",
+   "when": "허락받은 거래처 · 함께한 곳이 4곳 이상일 때",
+   "status": "쓸 수 있음",
+   "shot": {
+    "page": "templates/homepage-blocks/example.html",
+    "selector": "[data-block=\"로고 띠-1\"]",
+    "width": 1280
+   },
+   "doc": "templates/homepage-blocks/README.md"
+  },
+  {
    "id": "block-hero-split",
    "kind": "블록",
    "name": "첫 화면-2 · 글과 사진",

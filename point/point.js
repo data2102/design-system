@@ -7,7 +7,7 @@
 
   // 이름표 — 클래스 → 부르는 이름. ui-dictionary.md · templates/homepage-blocks 의 말을 쓴다
   const NAMES = [
-    ["hb-quote", "후기 카드", "후기 카드 Testimonial"], ["hb-price", "요금 카드", "가격 카드 Pricing card"], ["amount", "가격", "가격"], ["hb-table", "가격표", "가격표 Pricing table"], ["hb-note", "작은 안내", "각주 Caption"],
+    ["hb-logos", "로고 띠", "로고 띠 Logo cloud"], ["hb-logo-row", "로고 줄", "로고 띠 Logo cloud"], ["hb-quote", "후기 카드", "후기 카드 Testimonial"], ["hb-price", "요금 카드", "가격 카드 Pricing card"], ["amount", "가격", "가격"], ["hb-table", "가격표", "가격표 Pricing table"], ["hb-note", "작은 안내", "각주 Caption"],
     ["ds-site-nav", "위 메뉴", "내비게이션 바 · GNB"], ["ds-site-nav-cta", "메뉴 문의 단추", "CTA 버튼"], ["brand", "로고", "로고"], ["mark", "로고 표시", "로고 마크"],
     ["ds-hero-wrap", "첫 화면", "히어로 Hero"], ["ds-hero", "첫 화면 글", "히어로 글"], ["ds-hub-split", "첫 화면(글 + 사진)", "스플릿 히어로"], ["ds-hub-head", "머리 글", "헤더"],
     ["eyebrow", "머리말", "아이브로 Eyebrow"], ["ds-hub-eyebrow", "머리말", "아이브로 Eyebrow"], ["lead", "소개 글", "리드 문단 Lead"], ["ds-mkt-lead", "소개 글", "리드 문단 Lead"], ["ds-hero-cta", "단추 묶음", "CTA 버튼 묶음"],

@@ -1,4 +1,4 @@
-// 홈페이지 블록 (R-053 채택 2026-12-15 · 번호와 후기 · 가격 R-063). 블록 하나 = 이름 + 정해진 칸 + 이미 있는 여백 부품.
+// 홈페이지 블록 (R-053 채택 2026-12-15 · 번호와 후기 · 가격 R-063 · 로고 띠 R-065). 블록 하나 = 이름 + 정해진 칸 + 이미 있는 여백 부품.
 // 쓰는 법: templates/homepage-blocks/README.md
 // 새 CSS 없음 — tokens.css · components.css · marketing.css 클래스만 쓴다.
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -27,6 +27,12 @@ const blocks = {
   <h1 id="hero-h">${lines(b.title)}</h1><p>${esc(b.lead)}</p>
   <div class="ds-hero-cta ds-hub-cta"><a class="ds-btn-pill primary" href="#${esc(b.cta.to)}">${esc(b.cta.text)}</a></div></div>
   <div class="ds-tile"><div class="pic plain">${pic(b.img, b.alt, "대표 사진")}</div></div></div></section>`,
+
+  // 로고 띠 — 함께 일한 곳. 허락받은 곳만(agreed), 4~8개. 로고 그림이 없으면 이름 글자로. 회색 한 색, 누르지 않음
+  logos: b => `<section class="ds-mkt-section hb-logos" id="${esc(b.id)}" aria-labelledby="${esc(b.id)}-h">
+  <h2 id="${esc(b.id)}-h">${esc(b.title)}</h2>
+  <ul class="hb-logo-row">${b.items.map(it => `<li>${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}">` : esc(it.name)}</li>`).join("")}</ul>
+  ${b.note ? `<p class="hb-note">${esc(b.note)}</p>` : ""}</section>`,
 
   // 하는 일 — 카드 3~6개. 아이콘 상자 없음
   services: b => `<section class="ds-mkt-section" id="${esc(b.id)}" aria-labelledby="${esc(b.id)}-h">
@@ -95,6 +101,7 @@ const numbers = [
   ["위 메뉴-1", "nav", "쪽마다 같은 메뉴"],
   ["첫 화면-1", "hero", "사진이 없거나 적을 때 — 글로 말한다"],
   ["첫 화면-2", "hero-split", "결과가 사진인 일 — 대표 사진 한 장"],
+  ["로고 띠-1", "logos", "허락받은 거래처 · 함께한 곳이 4곳 이상일 때 — 첫 화면 바로 아래"],
   ["하는 일-1", "services", "하는 일을 3~6개 카드로"],
   ["작업 사례-1", "works", "작업 사진이 6장 이상 있을 때"],
   ["숫자-1", "numbers", "잰 숫자가 2~4개 있을 때"],
@@ -122,11 +129,14 @@ function check(list) {
   if (t.indexOf("hero") > 1 || t.indexOf("hero-split") > 1) err.push("첫 화면은 nav 바로 다음");
   if (t.filter(x => x === "cta").length > 1) err.push("문의 띠(cta)는 하나");
   if (t.includes("prices") && t.includes("price-list")) err.push("가격은 한 쪽에 하나(가격-1 또는 가격-2)");
+  if (t.filter(x => x === "logos").length > 1) err.push("로고 띠는 한 쪽에 하나");
   list.forEach((b, i) => {
     const x = t[i], n = (b.items || []).length, name = noOf[x] || x;
     if (x === "reviews" && (n < 2 || n > 6)) err.push(`${name}: 후기는 2~6개 — 지금 ${n}개`);
     if (x === "reviews" && b.items.some(it => !it.who)) err.push(`${name}: 후기마다 누가(who) — 지어낸 후기는 싣지 않는다`);
     if (x === "prices" && (n < 2 || n > 4)) err.push(`${name}: 요금 카드는 2~4개 — 지금 ${n}개`);
+    if (x === "logos" && (n < 4 || n > 8)) err.push(`${name}: 로고는 4~8개 — 지금 ${n}개`);
+    if (x === "logos" && b.items.some(it => it.agreed !== true)) err.push(`${name}: 로고마다 허락(agreed: true) — 허락받지 않은 곳은 싣지 않는다`);
     if ((x === "prices" || x === "price-list") && !b.note) err.push(`${name}: note 필요 — 부가세 포함 여부 · 달라질 수 있는 조건을 숨기지 않는다`);
   });
   return err;
@@ -156,7 +166,13 @@ ${css.map(h => `<link rel="stylesheet" href="${esc(h)}">`).join("\n")}
 .hb-table .ds-table th,.hb-table .ds-table td{padding:var(--sp-4) var(--sp-3)}
 .hb-table tbody th{text-align:left;font-weight:var(--fw-medium);color:var(--text-primary);border-bottom:1px solid var(--border)}
 .hb-table tbody tr:last-child th{border-bottom:none}
-.hb-note{margin-top:var(--sp-6);font-size:var(--fs-caption);color:var(--text-tertiary)}</style></head>
+.hb-note{margin-top:var(--sp-6);font-size:var(--fs-caption);color:var(--text-tertiary)}
+.ds-mkt-section.hb-logos{padding-top:var(--sp-10);padding-bottom:var(--sp-10);text-align:center}
+.hb-logos h2{margin:0;font-size:var(--fs-caption);font-weight:var(--fw-medium);color:var(--text-tertiary)}
+.hb-logo-row{list-style:none;margin:var(--sp-5) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-4) var(--sp-10)}
+.hb-logo-row li{font-size:var(--fs-subhead);font-weight:var(--fw-bold);letter-spacing:var(--ls-tight);color:var(--text-tertiary);white-space:nowrap}
+.hb-logo-row img{display:block;height:var(--sp-8);width:auto;filter:grayscale(1)}
+.hb-logos .hb-note{margin-top:var(--sp-5)}</style></head>
 <body class="ds-page">
 ${data.blocks.map(b => { const x = typeOf(b); return blocks[x](b).replace(/^<(\w+)/, `<$1 data-block="${esc(noOf[x])}"`); }).join("\n")}
 ${data.point === false ? "" : `<script src="${esc(base)}point/point.js" defer></script>`}
