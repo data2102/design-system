@@ -1,4 +1,4 @@
-# 홈페이지 블록 — 골라서 쌓기 (R-053 · 번호와 후기 · 가격 R-062)
+# 홈페이지 블록 — 골라서 쌓기 (R-053 · 번호와 후기 · 가격 R-063)
 
 쪽 하나 = **블록 이름 목록(json)**. 블록은 이미 있는 여백 부품(`tokens.css` · `components.css` · `marketing.css`)만 조립한다 — 새 CSS가 없어서 테마만 바꾸면 손님의 얼굴(색 · 글꼴)이 입혀진다. 근거: [`research/homepage-blocks-2026-12-15.md`](../../research/homepage-blocks-2026-12-15.md)
 

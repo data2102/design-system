@@ -1,4 +1,4 @@
-// 홈페이지 블록 (R-053 채택 2026-12-15 · 번호와 후기 · 가격 R-062). 블록 하나 = 이름 + 정해진 칸 + 이미 있는 여백 부품.
+// 홈페이지 블록 (R-053 채택 2026-12-15 · 번호와 후기 · 가격 R-063). 블록 하나 = 이름 + 정해진 칸 + 이미 있는 여백 부품.
 // 쓰는 법: templates/homepage-blocks/README.md
 // 새 CSS 없음 — tokens.css · components.css · marketing.css 클래스만 쓴다.
 const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
