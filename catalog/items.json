@@ -422,6 +422,23 @@
    "fit": "cover"
   },
   {
+   "id": "tpl-reel-patterns",
+   "kind": "틀",
+   "name": "움직임 셋 릴스",
+   "desc": "끌려오는 단추 · 쌓이는 카드 · 이어지는 전환. 장면마다 이름 · 여백 판정 · AI에게 시킬 말. 계산은 patterns.js로 꺼내 써요.",
+   "when": "움직임을 이름으로 설명할 때, 인스타 릴스",
+   "status": "쓸 수 있음",
+   "shot": {
+    "page": "templates/reel-motion/patterns.html",
+    "selector": "#frame",
+    "width": 1280,
+    "height": 1100,
+    "query": "?f=280"
+   },
+   "doc": "effects.md",
+   "fit": "cover"
+  },
+  {
    "id": "ref-h-01",
    "kind": "참고",
    "name": "작업 사진 쌓기",

@@ -108,3 +108,6 @@
 - `zoom.js` — 확대 자리 계산(`zoomAt` · `stepAt`). 값만 돌려줘서 Remotion과 HTML 어디서나 쓴다
 - `example.html` — 숫자 하나 → 하루 → 한 주 견본. 주소 끝에 `?f=38`을 붙이면 그 프레임에서 멈춘다
 - `node templates/reel-motion/zoom.test.js` — 양 끝이 꽉 차는지, 빈 곳이 안 보이는지 확인
+- `patterns.html` — **움직임 셋 릴스**(25초, 1080×1920): 끌려오는 단추 · 쌓이는 카드 · 이어지는 전환. 장면마다 이름 · 여백 판정 · AI에게 시킬 말. 영상은 `patterns.mp4`
+- `patterns.js` — 셋의 계산(`magnetic` · `stackAt` · `morphRect`). 웹 화면에 꺼내 쓸 때도 [`ui-dictionary.md`](ui-dictionary.md) §7 판정을 따른다. 시험: `node templates/reel-motion/patterns.test.js`
+- 영상 다시 만들기: `?bare=1`로 열고 프레임마다 `YBReel.draw(f)` → 찍기 → `ffmpeg -framerate 30`

@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Added — 움직임 셋 릴스 (2026-12-23)
+- [`templates/reel-motion/patterns.html`](templates/reel-motion/patterns.html) · `patterns.mp4` — 끌려오는 단추 · 쌓이는 카드 · 이어지는 전환을 25초 세로 영상으로. 계산은 `patterns.js`(+ 시험)로 꺼내 쓴다
+- `ui-dictionary.md` §7: 쌓이는 카드 Sticky stack 줄, 공유 요소 전환에 View Transition 이름. 근거: 자료함 `DhRmhE-hxGb`
+- `catalog/build.js` 찍을 때 주소 뒤 `query`(멈출 프레임) 지원, 모음 43개
+
 ### Added — 움직임 이름 · 차트 상호작용 이름 · 색 비율 (2026-12-19, 채택 R-066 ~ R-069)
 - `ui-dictionary.md` §7: 움직임 이름 12줄 추가(차례로 나타나기 · 나온 자리에서 열리기 · 바뀐 곳 알리기 · 마그네틱 버튼 등)와 칸마다 여백 판정. 원칙에 판정 질문 「이 움직임이 무엇을 알려 주나?」 (R-066)
 - `research/ai-tells.md` V10을 「이유 없는 움직임」으로 다듬고, 새 신호 V10-1 변화 맹시 (R-067)

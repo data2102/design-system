@@ -45,7 +45,7 @@ async function shoot(items) {
       await page.evaluate(() => document.fonts.ready);
       await page.locator("#stage").screenshot({ path: dst, type: "jpeg", quality: 82 });
     } else {
-      await page.goto(file(it.shot.page));
+      await page.goto(file(it.shot.page) + (it.shot.query || ""));   // query: 예) ?f=280 멈춘 프레임
       await page.waitForLoadState("networkidle");
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(400);

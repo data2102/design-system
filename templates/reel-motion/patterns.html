@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>움직임 셋 — 릴스 견본</title>
+<!-- 1080×1920 세로 영상 한 편. 글자 크기는 토큰 × 3(휴대폰에서 보는 크기), 자리만 px로 고정.
+     ?f=120 이면 그 프레임에서 멈춘 그림, ?bare=1 이면 영상 칸만(녹화용). 30fps, 750프레임 = 25초 -->
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  body { margin:0; background:var(--bg); color:var(--text-primary); font-family:var(--font-sans); padding:var(--sp-6); word-break:keep-all; }
+  body.bare { padding:0; }
+  .bare .chrome { display:none; }
+  h1 { font-size:var(--fs-title); margin:0 0 var(--sp-1); line-height:var(--lh-tight); }
+  p { margin:0 0 var(--sp-4); color:var(--text-secondary); font-size:var(--fs-body); line-height:var(--lh-body); max-width:40em; }
+  button { min-height:44px; padding:0 var(--sp-5); border:0; border-radius:var(--radius-md); background:var(--accent-strong); color:var(--on-accent); font:var(--fw-medium) var(--fs-body) var(--font-sans); margin:0 var(--sp-2) var(--sp-4) 0; cursor:pointer; }
+  button.sub { background:var(--surface); color:var(--text-primary); border:1px solid var(--border-strong); }
+  button:focus-visible { outline:none; box-shadow:var(--shadow-focus); }
+  .frame { width:min(540px, 100%); aspect-ratio:9/16; overflow:hidden; border-radius:var(--radius-xl); }
+  .bare .frame { width:1080px; border-radius:0; }
+
+  /* 영상 칸 1080×1920 */
+  .reel { --k:3; position:relative; width:1080px; height:1920px; background:var(--surface); transform-origin:0 0; overflow:hidden; }
+  .abs { position:absolute; }
+  .no { left:96px; top:140px; font-size:calc(var(--fs-caption) * var(--k)); color:var(--text-tertiary); font-variant-numeric:tabular-nums; }
+  .name { left:96px; top:200px; right:96px; font-size:calc(var(--fs-display) * var(--k)); font-weight:var(--fw-bold); letter-spacing:calc(var(--ls-tight) * var(--k)); line-height:var(--lh-tight); }
+  .en { left:96px; top:330px; font-size:calc(var(--fs-subhead) * var(--k)); color:var(--text-secondary); }
+  .stage { left:96px; top:460px; width:888px; height:1060px; background:var(--surface-sunken); border-radius:calc(var(--radius-xl) * 2); overflow:hidden; }
+  .foot { left:96px; right:96px; top:1580px; font-size:calc(var(--fs-caption) * var(--k)); line-height:var(--lh-body); color:var(--text-secondary); }
+  .foot b { color:var(--text-primary); font-weight:var(--fw-medium); }
+  .tag { display:inline-block; padding:0 var(--sp-4); border:2px solid var(--border-strong); border-radius:var(--radius-pill); color:var(--text-primary); margin-right:var(--sp-3); }
+  .demo-note { right:96px; top:140px; font-size:calc(var(--fs-footnote) * var(--k)); color:var(--text-tertiary); }
+
+  /* 1 끌려오는 단추 */
+  .cta { left:0; top:0; height:180px; padding:0 72px; display:flex; align-items:center; border-radius:calc(var(--radius-md) * 3); background:var(--accent-strong); color:var(--on-accent); font-size:calc(var(--fs-subhead) * var(--k)); font-weight:var(--fw-medium); white-space:nowrap; }
+  .ring { left:0; top:0; width:360px; height:360px; margin:-180px 0 0 -180px; border:3px dashed var(--border-strong); border-radius:50%; }
+  .ring-label { font-size:calc(var(--fs-footnote) * var(--k)); color:var(--text-tertiary); }
+  /* 2 쌓이는 카드 */
+  .card { left:40px; width:808px; height:560px; box-sizing:border-box; padding:64px; background:var(--surface); border:3px solid var(--border-strong); border-radius:calc(var(--radius-lg) * 3); transform-origin:50% 0; }
+  .card .n { font-size:calc(var(--fs-caption) * var(--k)); color:var(--text-tertiary); font-variant-numeric:tabular-nums; }
+  .card .t { margin-top:var(--sp-4); font-size:calc(var(--fs-title) * var(--k)); font-weight:var(--fw-bold); }
+  .card .d { margin-top:var(--sp-6); font-size:calc(var(--fs-body) * var(--k)); color:var(--text-secondary); line-height:var(--lh-body); }
+  /* 3 이어지는 전환 */
+  .row-t { font-size:calc(var(--fs-subhead) * var(--k)); font-weight:var(--fw-medium); }
+  .row-s { font-size:calc(var(--fs-caption) * var(--k)); color:var(--text-secondary); margin-top:var(--sp-2); }
+  .thumb { background:var(--border); overflow:hidden; }
+  .thumb i { position:absolute; left:12%; right:12%; bottom:0; height:46%; background:var(--border-strong); border-radius:calc(var(--radius-lg) * 2) calc(var(--radius-lg) * 2) 0 0; }
+  .detail-t { font-size:calc(var(--fs-title) * var(--k)); font-weight:var(--fw-bold); }
+  .line { height:28px; background:var(--border); border-radius:var(--radius-pill); }
+  .back { font-size:calc(var(--fs-caption) * var(--k)); color:var(--text-secondary); }
+  /* 4 정리 */
+  .sum { left:96px; right:96px; padding:56px 0; border-bottom:3px solid var(--border); }
+  .sum .t { font-size:calc(var(--fs-title) * var(--k)); font-weight:var(--fw-bold); }
+  .sum .s { margin-top:var(--sp-3); font-size:calc(var(--fs-caption) * var(--k)); color:var(--text-secondary); }
+  .press { width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:4px solid var(--accent-strong); }
+</style></head>
+<body>
+<div class="chrome">
+  <h1>움직임 셋 — 릴스 견본</h1>
+  <p>끌려오는 단추 · 쌓이는 카드 · 이어지는 전환을 25초 세로 영상으로 보여 줘요. 장면마다 이름, 여백에서 쓰는지, AI에게 시키는 말이 함께 나와요. 계산은 <code>patterns.js</code>에 있어서 화면에도 꺼내 쓸 수 있어요.</p>
+  <button id="play">재생</button><button id="stop" class="sub">멈추기</button>
+</div>
+<div class="frame" id="frame"><div class="reel" id="reel"></div></div>
+<script src="patterns.js"></script>
+<script>
+  var M = YBMotion, FPS = 30;
+  var SCENES = [
+    { len: 180, no: "1 / 3", name: "끌려오는 단추", en: "Magnetic hover", tag: "업무 화면엔 안 써요",
+      why: "누를 곳이 움직이면 겨누기 어려워요.", ask: "상담 단추에 마그네틱 호버, 세기 0.3, 범위 180px", draw: magnet },
+    { len: 210, no: "2 / 3", name: "쌓이는 카드", en: "Sticky stack", tag: "랜딩 한 곳만",
+      why: "「화면 효과 하나」 자리를 써요. 뒤 카드가 가려지니 목록엔 안 써요.", ask: "작업 순서 4장을 스티키 스택으로, 겹침 36px", draw: stack },
+    { len: 210, no: "3 / 3", name: "이어지는 전환", en: "View Transition · 공유 요소 전환", tag: "목록 → 상세만",
+      why: "누른 그것이 그대로 커질 때만 써요. 다른 것을 이으면 거짓 연결이에요.", ask: "목록 사진이 상세 화면 사진으로 이어지게 View Transition", draw: morph },
+    { len: 150, draw: summary }
+  ];
+  var TOTAL = SCENES.reduce(function (a, s) { return a + s.len; }, 0);
+  function seg(f, a, b) { return M.ease(M.clamp((f - a) / (b - a), 0, 1)); }   // a~b 프레임 사이 0→1
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function el(cls, style, html) { return '<div class="abs ' + cls + '" style="' + (style || "") + '">' + (html || "") + "</div>"; }
+  var CURSOR = '<svg class="abs" width="72" height="96" viewBox="0 0 24 32" style="left:%x%px;top:%y%px"><path d="M2 2 L2 26 L8 20 L12 30 L16 28 L12 18 L20 18 Z" fill="var(--text-primary)" stroke="var(--surface)" stroke-width="1.5"/></svg>';
+  function cursor(x, y) { return CURSOR.replace("%x%", x).replace("%y%", y); }
+
+  // 1 — 커서가 다가가면 단추가 끌려오고, 떠나면 제자리
+  function magnet(f) {
+    var W = 520, H = 180, cx = 444, cy = 470;   // 단추 가운데(무대 안)
+    var path = [[120, 940], [300, 640], [520, 520], [560, 430], [800, 200]];
+    var keys = [0, 30, 80, 120, 165];            // 처음 1초는 멈춘 그림
+    var x = path[0][0], y = path[0][1];
+    for (var i = 1; i < keys.length; i++) if (f >= keys[i - 1]) { var p = seg(f, keys[i - 1], keys[i]); x = lerp(path[i - 1][0], path[i][0], p); y = lerp(path[i - 1][1], path[i][1], p); }
+    var o = M.magnetic(x, y, cx, cy, { radius: 360, strength: 0.3 });
+    return el("ring", "left:" + cx + "px;top:" + cy + "px") +
+      el("ring-label", "left:" + (cx - 180) + "px;top:" + (cy + 200) + "px;width:360px;text-align:center", "끌리는 범위") +
+      el("cta", "left:" + (cx - W / 2 + o.x) + "px;top:" + (cy - H / 2 + o.y) + "px", "상담 신청하기") + cursor(x, y);
+  }
+
+  // 2 — 내리면 카드가 위에 붙어 겹쳐 쌓이고, 뒤 카드는 조금씩 작아짐
+  function stack(f) {
+    var cards = [["01", "이야기 듣기", "무엇을 팔고 누가 오는지부터 물어요."], ["02", "시안 두 개", "고를 수 있게 두 방향을 보여 드려요."],
+                 ["03", "만들기", "고른 쪽으로 쪽을 짜고 글을 다듬어요."], ["04", "넘겨 드리기", "고치는 법까지 함께 넘겨요."]];
+    var o = { cardH: 560, gap: 40, top: 40, peek: 36, count: cards.length, step: 0.05 };
+    var max = o.top + 3 * (o.cardH + o.gap) - (o.top + 3 * o.peek);
+    var scroll = seg(f, 30, 180) * max;
+    return cards.map(function (c, i) {
+      var v = M.stackAt(scroll, i, o);
+      return el("card", "top:" + v.y + "px;transform:scale(" + v.scale + ")", '<div class="n">' + c[0] + '</div><div class="t">' + c[1] + '</div><div class="d">' + c[2] + "</div>");
+    }).join("") + cursor(760, 860 - seg(f, 30, 180) * 60);
+  }
+
+  // 3 — 목록의 두 번째 사진을 누르면 그 사진이 상세 화면 머리로 커짐
+  function morph(f) {
+    var rows = [["창가 자리", "작은 카페 · 12평"], ["긴 책상", "책방 · 20평"], ["낮은 진열대", "빵집 · 9평"]];
+    var ROW = 300, TH = 220, pick = 1;
+    var p = seg(f, 90, 114);                       // 24프레임(0.8초) 움직임
+    var from = { x: 40, y: 40 + pick * ROW, w: TH, h: TH, r: 32 }, to = { x: 0, y: 0, w: 888, h: 560, r: 0 };
+    var r = M.morphRect(from, to, p), fade = 1 - seg(f, 90, 104), show = seg(f, 110, 130);
+    var list = rows.map(function (row, i) {
+      if (i === pick) return el("", "left:" + (40 + TH + 48) + "px;top:" + (40 + i * ROW + 50) + "px;opacity:" + fade, '<div class="row-t">' + row[0] + '</div><div class="row-s">' + row[1] + "</div>");
+      return el("thumb", "left:40px;top:" + (40 + i * ROW) + "px;width:" + TH + "px;height:" + TH + "px;border-radius:32px;opacity:" + fade, "<i></i>") +
+        el("", "left:" + (40 + TH + 48) + "px;top:" + (40 + i * ROW + 50) + "px;opacity:" + fade, '<div class="row-t">' + row[0] + '</div><div class="row-s">' + row[1] + "</div>");
+    }).join("");
+    var hero = el("thumb", "left:" + r.x + "px;top:" + r.y + "px;width:" + r.w + "px;height:" + r.h + "px;border-radius:" + r.r + "px", "<i></i>");
+    var detail = el("", "left:64px;top:620px;right:64px;opacity:" + show,
+      '<div class="detail-t">' + rows[pick][0] + '</div><div class="row-s">' + rows[pick][1] + '</div>' +
+      '<div class="line" style="margin-top:56px;width:100%"></div><div class="line" style="margin-top:28px;width:86%"></div><div class="line" style="margin-top:28px;width:64%"></div>');
+    var tapX = 40 + TH / 2, tapY = 40 + pick * ROW + TH / 2;
+    var cx = lerp(700, tapX, seg(f, 30, 75)), cy = lerp(980, tapY, seg(f, 30, 75));
+    var press = f >= 78 && f < 96 ? el("press", "left:" + tapX + "px;top:" + tapY + "px;opacity:" + (1 - seg(f, 78, 96))) : "";
+    return list + hero + detail + press + (f < 96 ? cursor(cx, cy) : "");
+  }
+
+  function summary() {
+    var html = el("no", "", "정리") + el("name", "", "이름으로 시켜요") +
+      el("en", "", "여백에서 쓰는 곳까지 함께");
+    SCENES.slice(0, 3).forEach(function (s, i) {
+      html += el("sum", "top:" + (500 + i * 300) + "px", '<div class="t">' + s.name + '</div><div class="s">' + s.en + '</div><div class="s"><span class="tag">' + s.tag + "</span></div>");
+    });
+    return html + el("foot", "", "꺼내 쓰기: <b>templates/reel-motion/patterns.js</b><br>이름과 판정: ui-dictionary.md §7");
+  }
+
+  function draw(f) {
+    f = Math.max(0, Math.min(TOTAL - 1, Math.round(f)));
+    var at = 0, s;
+    for (var i = 0; i < SCENES.length; i++) { s = SCENES[i]; if (f < at + s.len) break; at += s.len; }
+    var local = f - at, html;
+    if (!s.name) html = s.draw(local);
+    else html = el("no", "", s.no) + el("demo-note", "", "예시 화면") + el("name", "", s.name) + el("en", "", s.en) +
+      el("stage", "", s.draw(local)) +
+      el("foot", "", '<span class="tag">' + s.tag + "</span>" + s.why + "<br><b>AI에게</b> 「" + s.ask + "」");
+    document.getElementById("reel").innerHTML = html;
+  }
+
+  var q = new URLSearchParams(location.search), frame = document.getElementById("frame"), reel = document.getElementById("reel");
+  if (q.get("bare")) document.body.classList.add("bare");
+  function fit() { reel.style.transform = "scale(" + frame.clientWidth / 1080 + ")"; }
+  addEventListener("resize", fit); fit();
+  var raf;
+  function play() {
+    cancelAnimationFrame(raf);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return draw(TOTAL - 1);   // 움직임을 줄였으면 정리 장면만
+    var t0 = performance.now();
+    (function tick(now) { var f = (now - t0) / 1000 * FPS; draw(f); if (f < TOTAL) raf = requestAnimationFrame(tick); })(t0);
+  }
+  document.getElementById("play").onclick = play;
+  document.getElementById("stop").onclick = function () { cancelAnimationFrame(raf); };
+  window.YBReel = { draw: draw, TOTAL: TOTAL };
+  draw(+(q.get("f") || 0));
+</script>
+</body></html>
